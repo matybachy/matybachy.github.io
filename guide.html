@@ -180,7 +180,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
 <div class="nav-links">
-<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html" class="active">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a class="gh" href="https://github.com/matybachy">GitHub</a><button class="theme-btn" id="theme-toggle" type="button">Light</button>
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html" class="active">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a href="uses.html">Uses</a><a class="gh" href="https://github.com/matybachy">GitHub</a><button class="theme-btn" id="theme-toggle" type="button">Light</button>
 </div></div></nav>
 <main class="wrap">
 <header><p class="kicker">Guide</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Getting started.</h1></header><section id="guide">
@@ -190,6 +190,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
       <button class="tab active" data-tab="t-opal">Opal Compat</button>
       <button class="tab" data-tab="t-dlss">Super Resolution VMR</button>
       <button class="tab" data-tab="t-arg">ArgentumForge</button>
+      <button class="tab" data-tab="t-cider">Cider plugin</button>
     </div>
     <div class="tab-panel active" id="t-opal">
       <ol class="steps">
@@ -216,6 +217,16 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
         <li><b>Opt in deliberately.</b> Set <code>enableExperimentalRenderer</code> and try <code>terrainMode=integrated</code>; the legacy overlay mode exists only for comparison.</li>
         <li><b>Run the smoke test</b> with <code>./gradlew runClient -PsmokeTest</code> to check terrain counters and the restore-to-vanilla path automatically.</li>
         <li><b>Expect an experiment.</b> 15 unit tests pass, but this revision has not been run in Minecraft yet and is untested with Dawn, FeatherOpt and OptiFine.</li>
+      </ol>
+    </div>
+    <div class="tab-panel" id="t-cider">
+      <ol class="steps">
+        <li><b>Get Cider.</b> Install the Cider Apple Music client and sign in with your Apple Music account. The plugin needs PluginKit 4.</li>
+        <li><b>Download the plugin.</b> Get <code>plugin.js</code> and <code>plugin.yml</code> from the <a href="https://github.com/matybachy/cider-immersive-motion-artwork">GitHub repository</a> (v5.5.1).</li>
+        <li><b>Install it.</b> Put both files in a folder named <code>local.immersive-motion-artwork</code> inside Cider's plugins directory, then restart Cider.</li>
+        <li><b>Enable and configure.</b> Turn the plugin on in Cider settings. Artwork sources, MiniPlayer, Custom EDM, instrumental countdown and interface fixes each have their own switches, with search and import/export.</li>
+        <li><b>Feed it artwork.</b> Upload your own animated artwork in Cider or let it use official Apple Music motion artwork. Priority: local animated, local static, Apple Music animated, default cover.</li>
+        <li><b>Know the status.</b> Smart lyrics provider selection is only partially installed in v5.5.1; everything else in the changelog is in. Full history on the <a href="cider-changelog.html">changelog page</a>.</li>
       </ol>
     </div>
   </div>

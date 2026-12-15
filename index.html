@@ -181,6 +181,10 @@ html[data-theme="light"] body::before{background:radial-gradient(900px 520px at 
 html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 .theme-btn{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
 .theme-btn:hover{color:var(--text)}
+header{position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:560px;height:560px;right:-160px;top:-120px;border-radius:50%;pointer-events:none;opacity:.35;background:repeating-radial-gradient(circle,#0000 0 3px,rgba(255,255,255,.07) 3px 4px),radial-gradient(circle,#1a1e2a 0 18%,#0d1017 19% 100%);animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){header::after{animation:none}}
 </style>
 </head>
 <body>
@@ -188,7 +192,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
 <div class="nav-links">
-<a href="index.html" class="active">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a class="gh" href="https://github.com/matybachy">GitHub</a><button class="theme-btn" id="theme-toggle" type="button">Light</button>
+<a href="index.html" class="active">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a href="uses.html">Uses</a><a class="gh" href="https://github.com/matybachy">GitHub</a><button class="theme-btn" id="theme-toggle" type="button">Light</button>
 </div></div></nav>
 <main class="wrap">
 <header>
