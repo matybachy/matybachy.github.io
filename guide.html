@@ -33,7 +33,7 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(
 .nav-links{display:flex;gap:22px;font-size:.94rem}
 .nav-links a{color:var(--muted);text-decoration:none}
 .nav-links a:hover{color:var(--text)}
-@media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links a:nth-child(2){display:none}}
+@media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links{flex-wrap:wrap;justify-content:flex-end}}
 header{padding:84px 0 54px}
 .eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 h1{font-family:Sora,sans-serif;font-size:clamp(2.7rem,7vw,4.9rem);line-height:1.02;letter-spacing:-.035em;margin:.35em 0 .25em}
@@ -167,14 +167,14 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 ::selection{background:rgba(255,122,69,.45)}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
-.links a.active{color:var(--accent);font-weight:700}
+.nav-links a.active{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
-<div class="links">
+<div class="nav-links">
 <a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html" class="active">Guide</a><a href="about.html">About &amp; vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
 </div></div></nav>
 <main class="wrap">
