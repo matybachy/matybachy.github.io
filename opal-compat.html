@@ -168,6 +168,11 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .nav-links a.active{color:var(--accent);font-weight:700}
+html[data-theme="light"]{--bg:#f4f5f8;--bg2:#eceef3;--card:#ffffff;--card2:#f7f8fb;--text:#141824;--muted:#4a5468;--faint:#6b768c;--line:rgba(20,24,36,.12)}
+html[data-theme="light"] body::before{background:radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.16),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.14),transparent 60%),linear-gradient(180deg,#fafbfc,#f4f5f8 40%)}
+html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
+.theme-btn{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
+.theme-btn:hover{color:var(--text)}
 </style>
 </head>
 <body>
@@ -175,14 +180,14 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
 <div class="nav-links">
-<a href="index.html">Home</a><a href="projects.html" class="active">Projects</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+<a href="index.html">Home</a><a href="projects.html" class="active">Projects</a><a href="guide.html">Guide</a><a href="about.html">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
 </div></div></nav>
 <main class="wrap">
 <p><a href="projects.html">← All projects</a> · <a href="opal-changelog.html">Changelog</a></p><section><article class="project reveal" data-cat="downloadable alpha">
     <img class="hero" src="https://github.com/user-attachments/assets/68c7d665-9f54-4949-aff9-34d2304b9228" alt="Minecraft with a shader pack running through Opal Compat">
     <div class="p-body">
       <div class="p-top"><h3>Opal Compat</h3><span class="badge alpha">Alpha</span></div>
-      <p class="tagline">OptiFine and Iris shader packs, running on Vulkan.</p>
+      <p class="tagline">OptiFine and Iris shader packs, running on Vulkan.</p><p style="margin:18px 0"><a class="btn primary" href="https://github.com/matybachy/opal-shaders-compat/releases">Download v0.8.0-alpha</a> <a class="btn" href="https://github.com/matybachy/opal-shaders-compat">GitHub repo</a> <a class="btn" href="opal-changelog.html">Changelog</a></p>
       <p>Opal Compat runs OptiFine- and Iris-format shader packs on <strong>VulkanMod Reforged</strong> for Minecraft 1.21.1 with NeoForge, and makes Opal Shaders, Vectors, Distant Horizons, Create and Mekanism work with it. Client-side only. It is alpha software, tested mainly on one GPU — an RTX 5060 Ti — and a handful of shader packs, so expect bugs.</p>
       <div class="cols">
         <div>
@@ -244,5 +249,5 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
 </script>
-</body>
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var b=document.getElementById('theme-toggle');function label(){b.textContent=document.documentElement.dataset.theme==='light'?'Dark':'Light';}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);label();});})();</script></body>
 </html>

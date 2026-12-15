@@ -168,14 +168,19 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .nav-links a.active{color:var(--accent);font-weight:700}
-.changelog{list-style:none;padding:0}.changelog li{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.changelog time{font-family:"JetBrains Mono",monospace;white-space:nowrap}.changelog time a{color:var(--accent)}</style>
+.changelog{list-style:none;padding:0}.changelog li{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.changelog time{font-family:"JetBrains Mono",monospace;white-space:nowrap}.changelog time a{color:var(--accent)}html[data-theme="light"]{--bg:#f4f5f8;--bg2:#eceef3;--card:#ffffff;--card2:#f7f8fb;--text:#141824;--muted:#4a5468;--faint:#6b768c;--line:rgba(20,24,36,.12)}
+html[data-theme="light"] body::before{background:radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.16),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.14),transparent 60%),linear-gradient(180deg,#fafbfc,#f4f5f8 40%)}
+html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
+.theme-btn{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
+.theme-btn:hover{color:var(--text)}
+</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
 <div class="nav-links">
-<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About</a><a href="vinyl.html">Vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About</a><a href="vinyl.html">Vinyl</a><a href="setup.html">Setup</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
 </div></div></nav>
 <main class="wrap">
 <header><p class="kicker">Opal Compat</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Changelog</h1>
@@ -405,5 +410,5 @@ document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
 addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
 
 </script>
-</body>
+<script>(function(){var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;var b=document.getElementById('theme-toggle');function label(){b.textContent=document.documentElement.dataset.theme==='light'?'Dark':'Light';}label();b.addEventListener('click',function(){var n=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=n;localStorage.setItem('theme',n);label();});})();</script></body>
 </html>
