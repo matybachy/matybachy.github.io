@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Development history of ArgentumForge, the experimental Forge 1.8.9 rendering port.">
+<title>ArgentumForge changelog — Maty Bachy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#10131b; --card:#141824; --card2:#191e2d;
+  --text:#f2f4f8; --muted:#a7b0c2; --faint:#778196;
+  --line:rgba(255,255,255,.09); --accent:#ff7a45; --accent2:#8b7cff; --green:#43d68a; --amber:#ffc24d;
+  --radius:22px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.20),transparent 60%),
+  radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.13),transparent 60%),
+  linear-gradient(180deg,#0d1017,#0b0d12 40%)}
+a{color:inherit}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:.94rem}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links{flex-wrap:wrap;justify-content:flex-end}}
+header{padding:84px 0 54px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Sora,sans-serif;font-size:clamp(2.7rem,7vw,4.9rem);line-height:1.02;letter-spacing:-.035em;margin:.35em 0 .25em}
+h1 .grad{background:linear-gradient(92deg,var(--accent),#ffb35c 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:720px;font-size:1.16rem;color:var(--muted)}
+.lead strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)}
+.btn.primary{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px 0 8px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:Sora,sans-serif;font-size:1.35rem;letter-spacing:-.02em}
+.stat span{color:var(--faint);font-size:.88rem}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:22px}
+h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em;margin:0}
+.sec-head p{color:var(--faint);margin:0;max-width:420px}
+.project{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.project img.hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:#0e1119}
+@media(max-width:640px){.project img.hero{aspect-ratio:16/10}}
+.p-body{padding:28px}
+@media(max-width:640px){.p-body{padding:21px}}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+h3{font-family:Sora,sans-serif;font-size:1.65rem;letter-spacing:-.025em;margin:0}
+.badge{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid}
+.badge.alpha{color:var(--amber);border-color:rgba(255,194,77,.45);background:rgba(255,194,77,.08)}
+.badge.exp{color:var(--accent2);border-color:rgba(139,124,255,.5);background:rgba(139,124,255,.1)}
+.badge.personal{color:var(--green);border-color:rgba(67,214,138,.45);background:rgba(67,214,138,.08)}
+.tagline{font-size:1.08rem;color:var(--text);margin:.2em 0 .6em}
+.p-body p{color:var(--muted);max-width:860px}
+.cols{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;margin-top:18px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+h4{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+ul{margin:0;padding-left:1.15em;color:var(--muted)}
+li{margin:.38em 0}
+li::marker{color:var(--accent)}
+.spec{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.93rem}
+.spec dt{color:var(--faint)} .spec dd{margin:0;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03)}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{border-left:3px solid var(--amber);padding:2px 0 2px 14px;color:var(--muted);margin-top:18px}
+.code-panel{aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(620px 320px at 20% 0%,rgba(139,124,255,.28),transparent 60%),
+  radial-gradient(620px 320px at 90% 110%,rgba(255,122,69,.22),transparent 60%),#0e1119;
+  font-family:"JetBrains Mono",monospace;color:#c9d2e8;font-size:clamp(.78rem,2vw,.95rem);padding:24px;overflow:hidden}
+.code-panel pre{margin:0;line-height:1.75}
+.code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.mini h3{font-size:1.22rem}
+.mini p{color:var(--muted);font-size:.96rem}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel p{color:var(--muted)}
+footer{padding:56px 0 44px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:12px;margin:22px 0}
+.flow .node{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.flow .node b{font-family:Sora,sans-serif;display:block;margin-bottom:4px}
+.flow .node span{color:var(--muted);font-size:.9rem}
+.flow .arrow{align-self:center;color:var(--accent);font-size:1.4rem}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.timeline div{position:relative;padding:0 0 20px}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,69,.18)}
+.timeline b{font-family:Sora,sans-serif}.timeline span{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.8rem;margin-left:8px}
+.timeline p{color:var(--muted);margin:.25em 0 0}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted)}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,36,.92);color:var(--text);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:0 0 16px 48px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,69,.14);border:1px solid rgba(255,122,69,.5);color:var(--accent);font-family:"JetBrains Mono",monospace;font-weight:600}
+.steps b{color:var(--text)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#ffd9c7}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-weight:600}
+.tab.active{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 16px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.kv{grid-template-columns:1fr}}
+.gallery img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(5,6,10,.92);display:none;place-items:center;z-index:60;padding:24px}
+#lightbox.open{display:grid}
+#lightbox img{max-width:min(1100px,96vw);max-height:90vh;border-radius:16px}
+
+/* v4 polish */
+body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(94,234,212,.10),transparent 55%),var(--bg)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,122,69,.22),transparent);filter:blur(30px);pointer-events:none}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.02em}
+.project,.mini,.panel{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.project:hover,.mini:hover{transform:translateY(-4px);border-color:rgba(255,122,69,.55);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,122,69,.28)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:8px 0 4px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:"JetBrains Mono",monospace;color:var(--faint);white-space:nowrap}
+.marquee b{color:var(--accent);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.album{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.album:last-child{border-bottom:none}
+.album b{font-family:Sora,sans-serif}.album span{color:var(--muted);text-align:right}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cta{text-align:center;padding:54px 28px;background:linear-gradient(135deg,rgba(255,122,69,.14),rgba(94,234,212,.08));border:1px solid rgba(255,122,69,.4);border-radius:22px}
+.cta h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 10px}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+::selection{background:rgba(255,122,69,.45)}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.nav-links a.active{color:var(--accent);font-weight:700}
+.changelog{list-style:none;padding:0}.changelog li{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.changelog time{font-family:"JetBrains Mono",monospace;white-space:nowrap}.changelog time a{color:var(--accent)}</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav><div class="nav-in">
+<a class="logo" href="index.html">Maty<span>Bachy</span></a>
+<div class="nav-links">
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About &amp; vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+</div></div></nav>
+<main class="wrap">
+<header><p class="kicker">ArgentumForge</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Changelog</h1>
+<p class="lede">Development history of ArgentumForge, the experimental Forge 1.8.9 rendering port.</p>
+<p><a class="btn ghost" href="argentumforge.html">Back to project</a></p></header>
+<section><div class="panel">
+<p>Built from the project's commit history on GitHub. Version commits are marked; merge and documentation-only commits are omitted.</p>
+<h3 style="margin-top:30px">2026-10-27</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/c96330b22a6f3dc5fe9ae4983eff5a2de173424a">c96330b</a></time><span><b>Add OptiFine integration without Mixin</b><br><span style="color:var(--muted)">- Add an &quot;ArgentumForge...&quot; button to OptiFine&#x27;s Video Settings through
+  GuiScreenEvent.InitGuiEvent; it opens the ArgentumForge pages without
+  the vanilla options, which OptiFine&#x27;s screen already shows
+- allowIntegratedTerrainWithOptiFine (default false, reload option):
+  experimental opt-in for the integrated terrain path with OptiFine
+- Keep the weather renderer and cloud layer off with OptiF</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/c34e9a37162704a23e8d0c6945ab8f8cd3fef82d">c34e9a3</a></time><span><b>Add ArgentumForge video settings screen and startup status log</b><br><span style="color:var(--muted)">- Replace Options &gt; Video Settings (exact GuiVideoSettings class only)
+  through GuiOpenEvent, without Mixin; off with replaceVideoSettingsScreen
+  and never when OptiFine is detected
+- Main page with vanilla video options, the master switch and terrainMode,
+  plus Effects, Terrain, Details, Performance, Particles and Other pages
+  bound directly to the Forge config properties
+- Apply reload optio</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/8a7c8d91f17cf3f68bef0d0342711ded40f43f10">8a7c8d9</a></time><span><b>Drop Mixin and add Dawn Client compatibility</b><br><span style="color:var(--muted)">Remove the embedded Mixin 0.7.11, the Mixin tweaker, the coremod and both
+mixins (particle frustum culling, FontRenderer width cache): Dawn requires
+Mixin 0.8.2+ without bundling it and patches FontRenderer and EntityFX
+itself. The Mixin build is kept on the mixin-variant branch.
+
+- Detect Dawn (mod id &quot;dawn&quot; or its FeatherTweaker class), memoized
+- disableExperimentalRendererWithDawn: turns off o</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/dddb3f32eb9ef1dadf392d1d02c5befef32e23dd">dddb3f3</a></time><span><b>Build ArgentumForge as a working Forge 1.8.9 mod with Mixin hooks</b><br><span style="color:var(--muted)">Bring the experimental port into the Mixin-capable ForgeGradle 2.1 build
+and get it compiling, tested and running in the dev client.
+
+- Fix compile errors against Forge 2318 / stable_22 and stale unit tests
+- Add coremod entry and Mixin setup (manifest + dev run args); keep the
+  @Mod jar loadable in dev, where FML skips reparseable coremods
+- Particle frustum culling (EffectRenderer mixin)
+- Font</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-10-14</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/6f75c6c9cfd683b1b72a759d07da9e2cf039aeb0">6f75c6c</a></time><span><b>Add opt-in non-living entity distance culling; document remaining blockers</b><br><span style="color:var(--muted)">- Wrap exact vanilla RenderArrow, RenderXPOrb and RenderSnowball instances in
+  RenderManager.entityRenderMap; wrapper adds a distance limit to
+  shouldRender and delegates drawing unchanged; restored on disable
+- New config: enableNonLivingEntityCulling, nonLivingEntityCullingDistance
+- Document why particle, font/HUD and glint work needs a coremod and was not
+  added under the no-build rule; rec</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/42e179799fca2bb78b6e95060e4d85cba8e8e28f">42e1797</a></time><span><b>Cut hot-path compat checks and idle weather passes; document PR #18 review</b><br><span style="color:var(--muted)">- Memoize FeatherOpt/OptiFine class detection (was Class.forName per
+  snapshot reservation, throwing for absent classes)
+- Skip the rain or snow weather pass when no cached column needs it
+- Record why each PR #18 proposal (async legacy mesher, 11-float VBO,
+  FontAndGlintOptimization, no-op TE/entity loops) was rejected
+
+No Gradle, compilation, test or Minecraft launch was performed.
+
+Co-Authore</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/f96b73629c2b3d94216a404cc374bde8ef48567a">f96b736</a></time><span><b>Harden snapshot terrain path and extend safe optimizations</b><br><span style="color:var(--muted)">- Construct SnapshotRegionRenderCache on the client thread so the
+  ChunkCache constructor&#x27;s live world reads never run on workers; verify
+  task/world/from/to/subtract before use
+- Read only loaded chunks during capture, skip unloaded sections, store no
+  arrays for empty sections, read ExtendedBlockStorage directly
+- Release pending snapshots on client world unload and renderer restore
+- Per-lay</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/366ab748cc5d7988ae7e32bc3ad1bda7c84ede28">366ab74</a></time><span><b>Implement missing ArgentumForge rendering optimizations</b><br><span style="color:var(--muted)">- Integrate a snapshot-based section compiler into RenderGlobal&#x27;s real chunk
+  lifecycle (custom IRenderChunkFactory/RenderChunk subclasses and render
+  containers) instead of the late overlay; overlay kept as terrainMode=overlay
+- Immutable client-thread section snapshots consumed by vanilla worker threads
+  through Forge&#x27;s createRegionRenderCache hook, with budget, cap and fallback
+- Second-stag</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/9d906f555b7cdb59346289d19d8d6555f2e506d3">9d906f5</a></time><span><b>Improve FeatherOpt coexistence compatibility</b><br><span style="color:var(--muted)">Make ArgentumForge coexist with the independent FeatherOpt Forge 1.8.9
+coremod without a hard dependency or shared code.
+
+Verified against upstream FeatherOpt (commit 899a92b): FeatherOpt uses
+SpongePowered Mixin on Minecraft/Forge internals (World, RenderGlobal,
+Minecraft, BlockModelRenderer, ChunkCache, Entity, etc.), while
+ArgentumForge uses Forge events and public APIs only and declares no
+cor</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/8c8e1675bf201a093f52f8561fab49b1cfd5cb59">8c8e167</a></time><span><b>Add camera-plane culling to terrain overlay</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/1648d1f1635c4e9564dd7f8b23471a77f7f858cd">1648d1f</a></time><span><b>Complete safe rendering optimization paths</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/71987c4db50e4ce177c271ba229726e8b79e7a5e">71987c4</a></time><span><b>Reconcile PR #9 with current main and remove remaining conflict divergence</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/995107c31670cffb2a8437f2bb5c5db12176899f">995107c</a></time><span><b>Fix PR #9 compile blockers and guarantee renderer fallback cleanup</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/b738fa019c9ef2c967ea9838cec5d09b5b5c45ed">b738fa0</a></time><span><b>Resolve PR #9 weather and post-processing conflicts with main fallback behavior</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/37f9216ddc09a892082becd6be6201590d54f3ba">37f9216</a></time><span><b>Fix merged test to remove unavailable compatibility helper</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/83d8d9f3ae6f9ffb46a2e84dfd8482c789d461e3">83d8d9f</a></time><span><b>Harden FeatherOpt-safe framebuffer fallback and document validation status</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/bb9eb1f4b0c4f536b751b5aaeb01e5033b46fede">bb9eb1f</a></time><span><b>Protect framebuffer and GL state across renderer failures</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/1959d6c7b7d48fbb52026f14d89423b374f8e985">1959d6c</a></time><span><b>Changes before error encountered</b><br><span style="color:var(--muted)">Agent-Logs-Url: https://github.com/matybachy/argentumforge-port/sessions/5faa5d83-76ab-409a-a910-48111d1f026d
+
+Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/9e461d977c026bb013301978977f86b8868d173c">9e461d9</a></time><span><b>Add opt-in weather filtering renderer and improved post-effect pipeline</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/c7ac31207f711e72d8e0ff166455c7fb5633b92d">c7ac312</a></time><span><b>Add conservative entity and item optimization hooks</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/76039bce7d9fe4d0653442546badeca4d6dc83af">76039bc</a></time><span><b>Improve terrain, texture, optional-render, and effect fallbacks</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-10-13</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/41325e6144ef8fce0feb7d65d6c5ab734ed9cfd9">41325e6</a></time><span><b>Align Forge 1.8.9 build config and API usage</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/3ba1cba7294980292a2d527d7074c2c8c3365f2a">3ba1cba</a></time><span><b>Add opt-in render hooks and framebuffer fallback pipeline</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/b978cc874d023a52e5fe638f1522f4692d8d16b9">b978cc8</a></time><span><b>Report validation blocker status</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/d099cbabba422d255ae26028672b145a53911b62">d099cba</a></time><span><b>Refine culling, AO, and VBO reuse</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/2d92b68402299bdb0e0d12b6c710e0fd4bbc3ca8">2d92b68</a></time><span><b>Improve fluid meshing and chunk prioritization</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/daf622041eaba957f01e1f7e3e644970d99ec5ec">daf6220</a></time><span><b>Add baked-model meshing path with safe texture/math fallbacks</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/ca5ce8346008953ce775939f2f08ac4634307289">ca5ce83</a></time><span><b>Apply remaining changes</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/69efb32a8e860d799c6f283f151c5e72daed6af0">69efb32</a></time><span><b>Implement coherent Forge 1.8.9 renderer parity pass with safe fallbacks</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/6ea8dc71a8374217e2be5a92d6db00123db69d5a">6ea8dc7</a></time><span><b>Plan renderer parity implementation</b><br><span style="color:var(--muted)">Co-authored-by: matybachy &lt;189790632+matybachy@users.noreply.github.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/4845462f0d640e52dad3e86d7bdbf9e6b87dd212">4845462</a></time><span><b>Synchronize the renderer integration: add the three-layer ChunkMesh API, robust chunk lifecycle and sorting, boundary invalidation, and validated 9-float VBO handling.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/9090a34d66af310929ccf7fbf106646e45750a25">9090a34</a></time><span><b>Fix remaining terrain geometry issues: generate correctly oriented quads for all six block faces and improve opaque, cutout, and translucent neighbor occlusion.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/c1814f33b057da03107c5e8baad7f88fb6cd29d0">c1814f3</a></time><span><b>Add the next verified renderer phase: bounded rebuild scheduling, GL state isolation, and back-to-front sorting for translucent chunk meshes.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/176255f6e72e82380a326301c0bd29b4a5ab7faa">176255f</a></time><span><b>Complete the terrain vertex pipeline: update GlVbo for the 9-float position/UV/color layout used by opaque, cutout, and translucent meshes.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/4ce0440dcd8df6908675b3b1d6d82df55d9dd7a6">4ce0440</a></time><span><b>Add the missing render-layer pipeline: fix the vertex-layout mismatch, split opaque/cutout/translucent geometry, add alpha testing, and dispose replaced chunk VBOs safely.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/db0e8bcb48ffedf5d68332df5e246a557e333838">db0e8bc</a></time><span><b>Add the next renderer phase: basic block-light and face-light approximation so terrain faces are shaded based on block light and face orientation.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/7fc18a4ae257f5be8618d20727cb3d71f1c90480">7fc18a4</a></time><span><b>Add the phase-6 block classification layer: special blocks are classified by transparency/cutout, with UV atlas metadata and water-surface generation for the prototype renderer.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/b0e0a31ba0983d9ba21f8b72fde8d5a09739d7f1">b0e0a31</a></time><span><b>Phase 6: add special-block support and translucent handling for water-like and foliage-like blocks, while keeping the prototype render safe and chunk-local.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/02fcd38e86b5072807ec3befb5c3651457074c3c">02fcd38</a></time><span><b>Phase 5: implement two-pass rendering with solid-first then translucent pass and GL state handling for draw-batching and transparency stability.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/a064b2552d000674a75627772cd5db03bcdb8e9b">a064b25</a></time><span><b>Phase 3: add active-radius and neighbor-based dirty invalidation so the prototype chunk mesh manager updates when the player moves or a block changes.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/eb5fb53b467ff2d6d219c2feb5cda174ddb3239a">eb5fb53</a></time><span><b>Phase 2: add UV coordinates and simple face lighting to the prototype terrain mesh, and update the VBO layout to carry UV + color data.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/f9bf1a374c5098de65d29c680f4b1a3226e07915">f9bf1a3</a></time><span><b>Add a lightweight terrain-tracking utility to keep the prototype chunk rebuild flow aligned with the player and the current world coordinates.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/6aad48bc1cc1ed5a8d66e7372f73f0bacfb2a3a7">6aad48b</a></time><span><b>Add dirty-queue based chunk invalidation to the terrain prototype so rebuilds are scheduled and limited to the active chunk radius.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/8cd73f5f7274c82546f542d63dcf4e43b2825760">8cd73f5</a></time><span><b>Add a simple visibility-culling layer for the chunk renderer prototype and integrate it into the renderer loop.</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/d62666c857ca591f0bfcc166c01b82f80eb738c3">d62666c</a></time><span><b>Add a real split-layer chunk mesh prototype with solid/translucent VBO separation and render-layer handling</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/183ca6cd93bbb043bb99783c5283f3c84687e153">183ca6c</a></time><span><b>Add technical notes and update project docs to match the current stage of the Forge 1.8.9 terrain prototype</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/9798b6c3873fe8bd4e01c6d048fa66c81199c3da">9798b6c</a></time><span><b>Unify the experimental mesh manager lifecycle and add a render toggle to the next iteration of the terrain prototype</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/d4ada69f70a1aa6d788a3b93d1d67a5bdfb59792">d4ada69</a></time><span><b>Integrate mesh manager into client lifecycle and add block-face mesher to continue terrain prototype work</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/9ca0fc9349a563b0ca62e2b858db5c7a854cb858">9ca0fc9</a></time><span><b>Add VBO-based chunk mesh prototype: GlVbo, ChunkMesh, ChunkMeshManager, GLState helper</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/f22e9c5fc1f2c122028bdd7f72ccb8b211456736">f22e9c5</a></time><span><b>Replace direct field access with mc.getRenderViewEntity() to fix private access error in 1.8.9</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/3badef6f83df33aff3b13b6564af9cdab2dd4fab">3badef6</a></time><span><b>Fix 1.8.9 compatibility: adjust build.gradle mappings and replace renderer to use mc.renderViewEntity and GL11 immediate mode</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/d9f22ac09e98c44d968b3e54975dcddd6ea14c92">d9f22ac</a></time><span><b>Initialize Forge 1.8.9 experimental mod skeleton (argentumforge) with basic renderer and PORTING_STATUS.md</b></span></li>
+<li><time><a href="https://github.com/matybachy/argentumforge-port/commit/e6f3c6625974ccd50b39fe25ea9fd586019f072c">e6f3c66</a></time><span><b>Initial commit</b></span></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="foot">
+  <span>Maty Bachy · @matybachy</span>
+  <span><a href="https://github.com/matybachy">github.com/matybachy</a> · Vinyl and metal music lover</span>
+</div></footer>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const bar=document.getElementById('progress'),toTop=document.createElement('button');
+toTop.id='toTop';toTop.textContent='↑';toTop.title='Back to top';document.body.appendChild(toTop);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';toTop.classList.toggle('show',h.scrollTop>700)},{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+});
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('.gallery img,.project img.hero').forEach(img=>img.onclick=()=>{lb.querySelector('img').src=img.src;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('article.project').forEach(a=>{
+    a.style.display=(b.dataset.filter==='all'||(a.dataset.cat||'').includes(b.dataset.filter))?'':'none';
+  });
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+</script>
+</body>
+</html>

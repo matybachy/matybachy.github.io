@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Version history of Opal Compat, from the first Vulkan shader-pack work to 0.8.0-alpha.">
+<title>Opal Compat changelog — Maty Bachy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#10131b; --card:#141824; --card2:#191e2d;
+  --text:#f2f4f8; --muted:#a7b0c2; --faint:#778196;
+  --line:rgba(255,255,255,.09); --accent:#ff7a45; --accent2:#8b7cff; --green:#43d68a; --amber:#ffc24d;
+  --radius:22px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.20),transparent 60%),
+  radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.13),transparent 60%),
+  linear-gradient(180deg,#0d1017,#0b0d12 40%)}
+a{color:inherit}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:.94rem}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links{flex-wrap:wrap;justify-content:flex-end}}
+header{padding:84px 0 54px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Sora,sans-serif;font-size:clamp(2.7rem,7vw,4.9rem);line-height:1.02;letter-spacing:-.035em;margin:.35em 0 .25em}
+h1 .grad{background:linear-gradient(92deg,var(--accent),#ffb35c 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:720px;font-size:1.16rem;color:var(--muted)}
+.lead strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)}
+.btn.primary{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px 0 8px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:Sora,sans-serif;font-size:1.35rem;letter-spacing:-.02em}
+.stat span{color:var(--faint);font-size:.88rem}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:22px}
+h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em;margin:0}
+.sec-head p{color:var(--faint);margin:0;max-width:420px}
+.project{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.project img.hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:#0e1119}
+@media(max-width:640px){.project img.hero{aspect-ratio:16/10}}
+.p-body{padding:28px}
+@media(max-width:640px){.p-body{padding:21px}}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+h3{font-family:Sora,sans-serif;font-size:1.65rem;letter-spacing:-.025em;margin:0}
+.badge{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid}
+.badge.alpha{color:var(--amber);border-color:rgba(255,194,77,.45);background:rgba(255,194,77,.08)}
+.badge.exp{color:var(--accent2);border-color:rgba(139,124,255,.5);background:rgba(139,124,255,.1)}
+.badge.personal{color:var(--green);border-color:rgba(67,214,138,.45);background:rgba(67,214,138,.08)}
+.tagline{font-size:1.08rem;color:var(--text);margin:.2em 0 .6em}
+.p-body p{color:var(--muted);max-width:860px}
+.cols{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;margin-top:18px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+h4{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+ul{margin:0;padding-left:1.15em;color:var(--muted)}
+li{margin:.38em 0}
+li::marker{color:var(--accent)}
+.spec{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.93rem}
+.spec dt{color:var(--faint)} .spec dd{margin:0;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03)}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{border-left:3px solid var(--amber);padding:2px 0 2px 14px;color:var(--muted);margin-top:18px}
+.code-panel{aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(620px 320px at 20% 0%,rgba(139,124,255,.28),transparent 60%),
+  radial-gradient(620px 320px at 90% 110%,rgba(255,122,69,.22),transparent 60%),#0e1119;
+  font-family:"JetBrains Mono",monospace;color:#c9d2e8;font-size:clamp(.78rem,2vw,.95rem);padding:24px;overflow:hidden}
+.code-panel pre{margin:0;line-height:1.75}
+.code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.mini h3{font-size:1.22rem}
+.mini p{color:var(--muted);font-size:.96rem}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel p{color:var(--muted)}
+footer{padding:56px 0 44px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:12px;margin:22px 0}
+.flow .node{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.flow .node b{font-family:Sora,sans-serif;display:block;margin-bottom:4px}
+.flow .node span{color:var(--muted);font-size:.9rem}
+.flow .arrow{align-self:center;color:var(--accent);font-size:1.4rem}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.timeline div{position:relative;padding:0 0 20px}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,69,.18)}
+.timeline b{font-family:Sora,sans-serif}.timeline span{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.8rem;margin-left:8px}
+.timeline p{color:var(--muted);margin:.25em 0 0}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted)}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,36,.92);color:var(--text);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:0 0 16px 48px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,69,.14);border:1px solid rgba(255,122,69,.5);color:var(--accent);font-family:"JetBrains Mono",monospace;font-weight:600}
+.steps b{color:var(--text)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#ffd9c7}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-weight:600}
+.tab.active{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 16px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.kv{grid-template-columns:1fr}}
+.gallery img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(5,6,10,.92);display:none;place-items:center;z-index:60;padding:24px}
+#lightbox.open{display:grid}
+#lightbox img{max-width:min(1100px,96vw);max-height:90vh;border-radius:16px}
+
+/* v4 polish */
+body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(94,234,212,.10),transparent 55%),var(--bg)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,122,69,.22),transparent);filter:blur(30px);pointer-events:none}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.02em}
+.project,.mini,.panel{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.project:hover,.mini:hover{transform:translateY(-4px);border-color:rgba(255,122,69,.55);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,122,69,.28)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:8px 0 4px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:"JetBrains Mono",monospace;color:var(--faint);white-space:nowrap}
+.marquee b{color:var(--accent);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.album{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.album:last-child{border-bottom:none}
+.album b{font-family:Sora,sans-serif}.album span{color:var(--muted);text-align:right}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cta{text-align:center;padding:54px 28px;background:linear-gradient(135deg,rgba(255,122,69,.14),rgba(94,234,212,.08));border:1px solid rgba(255,122,69,.4);border-radius:22px}
+.cta h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 10px}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+::selection{background:rgba(255,122,69,.45)}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.nav-links a.active{color:var(--accent);font-weight:700}
+.changelog{list-style:none;padding:0}.changelog li{display:flex;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}.changelog time{font-family:"JetBrains Mono",monospace;white-space:nowrap}.changelog time a{color:var(--accent)}</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav><div class="nav-in">
+<a class="logo" href="index.html">Maty<span>Bachy</span></a>
+<div class="nav-links">
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About &amp; vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+</div></div></nav>
+<main class="wrap">
+<header><p class="kicker">Opal Compat</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Changelog</h1>
+<p class="lede">Version history of Opal Compat, from the first Vulkan shader-pack work to 0.8.0-alpha.</p>
+<p><a class="btn ghost" href="opal-compat.html">Back to project</a></p></header>
+<section><div class="panel">
+<p>Built from the project's commit history on GitHub. Version commits are marked; merge and documentation-only commits are omitted.</p>
+<h3 style="margin-top:30px">2026-11-20</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/e1d788eece1a2590639c04ca16f394c9f5f185df">e1d788e</a></time><span><b>0.8.0-alpha: cheaper derived stream for block entities</b> <span class="badge alpha">version</span><br><span style="color:var(--muted)">Rotating blocks drawn every frame (Create&#x27;s water wheels, Mekanism&#x27;s wind
+generators) sent thousands of vertices a frame, twice with the light&#x27;s map,
+through MeshDraw.derive, which took a fifth of the render thread. The stream
+is now written straight into mapped memory, a quad whose corners share a
+normal gets its tangent worked out once rather than four times, and only what
+the programs read is w</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/24973b6e4179f6ccb8a2698a80884b92cd1c351f">24973b6</a></time><span><b>Water in a waterlogged block carries the water&#x27;s id</b><br><span style="color:var(--muted)">VulkanMod Reforged&#x27;s BuildTask hands the builder the state of the block a
+fluid stands in, then draws the fluid. In a waterlogged block (glow lichen, a
+slab, a fence) the water took that block&#x27;s number, the pack did not know it
+for water and drew a flat blue quad amid shaded water. The fluid&#x27;s quads now
+carry fluidState.createLegacyBlock(), as Iris gives them (LiquidRendererMixin).
+
+Co-Authored-By</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/7221da378e8f8af2ecd788abde92c5c53c4cbfa8">7221da3</a></time><span><b>Translucent terrain reads the halves the deferred stage leaves</b><br><span style="color:var(--muted)">The chunk programs were bound by their file, and the schedule places every
+gbuffers file before the deferreds, while the translucent pass draws after
+them and already wrote the halves they leave. Complementary&#x27;s gbuffers_water
+then read the clouds&#x27; depth from the gaux2 composite1 left the frame before,
+not the one deferred1 had just written. r5.9 copied that depth there; r5.10
+writes its light sha</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-16</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/1058e68a3d8a6c11dcb4d9742d4fc8b30aeea39f">1058e68</a></time><span><b>0.6.1-alpha: cloud height setting</b> <span class="badge alpha">version</span><br><span style="color:var(--muted)">Cloud Height on the Shader Packs page of VulkanMod Reforged&#x27;s video
+settings (cloudHeight in config/opalcompat.properties, 0 for the
+dimension&#x27;s own 192). It goes in at DimensionSpecialEffects
+.getCloudHeight, where both the game&#x27;s clouds (LevelRenderer
+.renderClouds) and a shader pack&#x27;s cloudHeight uniform read it:
+Complementary places its layers at its altitude setting plus
+cloudHeight - 192, so</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-13</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/4cf7fc03cedb21653a7a62df3497115ab2cd0b65">4cf7fc0</a></time><span><b>0.6.0-alpha: viewWidth and viewHeight at the Render Scale</b> <span class="badge alpha">version</span><br><span style="color:var(--muted)">viewWidth and viewHeight were the game&#x27;s main target, which keeps the
+window&#x27;s size, while the pack draws into VulkanMod Reforged&#x27;s main pass
+at its Render Scale. Packs divide gl_FragCoord by them to find a pixel:
+Complementary&#x27;s dh_water looked up depthtex0 a third of the way in at
+33 %, found the world there and discarded the far water. The size is now
+the main pass&#x27;s colour image, which the pac</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/9641b0b8d00c657d8248778e91d7f334fd93d390">9641b0b</a></time><span><b>Take work off the render thread that changed nothing on screen</b><br><span style="color:var(--muted)">- GUI deferred state: VulkanMod Reforged looked up a ThreadLocal at both
+  ends of every BufferSource batch; answered from a field on the render
+  thread (GuiEntityDeferredStateMixin, GuiItemDeferredStateMixin).
+- Texture uploads copy only the rows a rectangle reads, not the whole
+  animation strip (TextureRows through VulkanImageMixin).
+- Mesh draws into the same targets are recorded in one rende</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-11</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/9069e95d7dc3a223875064d45fede7fca75b99eb">9069e95</a></time><span><b>README: links to Opal Shaders, Vectors and LibLibLib</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d6db571660bea8367d7925d993972e507d9b9796">d6db571</a></time><span><b>README: links to the required mods, settings, reporting problems, troubleshooting</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/22d60d2912ce551935f924f2def611ac84246d2b">22d60d2</a></time><span><b>Build sections vanilla&#x27;s way and draw dense sections with 32-bit quad indices</b><br><span style="color:var(--muted)">- ChunkReadiness: a section is built where vanilla would build it (four
+  neighbouring chunks present), not only where VulkanMod Reforged&#x27;s map of
+  ready columns says so; unlit columns wait for light at most five seconds
+- ChunkFlow: more rebuilds scheduled a frame while hundreds wait after
+  joining a world
+- TerrainIndices: VulkanMod Reforged draws terrain through 16-bit quad
+  indices, which r</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/a3976c1f606c6db78e4f051ce9a4f1d945cff98f">a3976c1</a></time><span><b>Work around Create addons crashing at startup on Ponder&#x27;s sprite maps</b><br><span style="color:var(--muted)">Ponder&#x27;s StitchedSprite.ALL and SpriteShifter.ENTRY_CACHE and Create&#x27;s
+CTSpriteShifter.ENTRY_CACHE are plain HashMaps filled from mod
+constructors, which NeoForge runs on several threads. Create Deco hit a
+ConcurrentModificationException in StitchedSprite.&lt;init&gt; and the game
+stopped at mod construction. Every read and write of the three, and the
+add to a sprite list, now goes through one lock; the</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/1e096ba89ea8c2c9452ff5e8f05c92e2d1e9f4f9">1e096ba</a></time><span><b>0.5.0: Distant Horizons on Vulkan, faster chunks, pack screens, diagnostics</b> <span class="badge alpha">version</span><br><span style="color:var(--muted)">- Distant Horizons 3.3.3: start crash fixed, far terrain drawn through Vulkan
+  with and without a shader pack (DistantPlain, LodAtlas), uploads from DH&#x27;s
+  own threads over the transfer queue (LodTransfer), patchDistantHorizons task
+- Chunk sections uploaded past VulkanMod Reforged&#x27;s ceiling while they wait,
+  sections near the player built and uploaded first (ChunkFlow)
+- Mesh programs and pipel</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-08</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/f46da04ad58e1fe243e956f270efadea0436e536">f46da04</a></time><span><b>History kept between frames, far water ahead of the world&#x27;s, pipeline cache</b><br><span style="color:var(--muted)">Nothing brought what a frame ended on in the alternate half back to the main one, so a pack&#x27;s history started every frame from its clear: temporal anti-aliasing had nothing to blend with and reflections read black. DH&#x27;s deferred water came after the world&#x27;s, because VulkanMod&#x27;s hook runs first, and discarded itself over the whole render distance, leaving a dark wall where the near water fades out.</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-04</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/df6823bb6c1bef4d4bfc4c85dea2ad9a20bb8de1">df6823b</a></time><span><b>Remove the Czech translation: English only</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/c62b04a578277db92ddb73367f3022f4a84ced38">c62b04a</a></time><span><b>Add a README and move the documentation to English</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/cf7ef1ed1b2ad2b5042dc4bf34ebbce0b54bfb67">cf7ef1e</a></time><span><b>Crashes of a large mod set: empty texture upload, Every Compat, DH with Chunky</b><br><span style="color:var(--muted)">Steam &#x27;n&#x27; Rails uploads to the block atlas before it has an image and VMR throws; OpenGL ignores that, now so does this. Every Compat walks its modules without the lock it takes to add them. DH binds to Chunky before Chunky exists. Tested on a copy of the 356 jars of the instance that crashed.
+
+Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-03</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/ae747752b6aecd4b0278acafe40c647f73af41b4">ae74775</a></time><span><b>One mod, opalcompat: Vitrail VK and Vitrail Bridge merged and renamed</b><br><span style="color:var(--muted)">What the user wants to install is one mod, under this name. The bridge&#x27;s code is the package compat. VulkanMod Reforged is
+now optional in the metadata, with its exact version kept where it is present: the Vulkan side starts from VulkanSide and
+its mixins apply only with it, and without it only Opal&#x27;s part for OpenGL runs. The old jars are declared incompatible, so
+the game says to remove them ins</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/59042a85851f5ae2cd482a23ee4fbc7c5c8b898b">59042a8</a></time><span><b>Vitrail Bridge and Vitrail VK 0.3.0: pack screens through Opal, notes, release script</b> <span class="badge alpha">version</span><br><span style="color:var(--muted)">With Opal in the game the buttons on VulkanMod&#x27;s page open its screens, which look like Vectors&#x27;, and what they save
+reaches the pack on Vulkan. A test closes screens its script did not open, and can pick a hotbar slot.
+
+PORTING.md has the results on Vulkan with the proof behind each fix and what was left out, BLOCKERS.md what needs another
+mod to change. scripts/release.py checks both jars and co</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/f20a6a6c6ab46cc756cb81f4a64e4cbbde4308e6">f20a6a6</a></time><span><b>Finite far plane and the real clip form for packs, shader kept for the sky</b><br><span style="color:var(--muted)">Debug output in a copy of Complementary Unbound showed why it drew no clouds: in the sky gbufferProjectionInverse gave a
+negative w, so the view ray pointed behind the camera. VulkanMod Reforged makes the far plane infinite and JOML builds that
+with an epsilon, which puts a depth of one past infinity. Its own mixin of getDepthFar returns first, so the plane is now
+set at the call in getProjectionM</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/9a2a6ab9c3c20f1f68aa673735f7cfd649dad5f2">9a2a6ab</a></time><span><b>New mod Vitrail Bridge: Opal stands down on Vulkan, one settings screen</b><br><span style="color:var(--muted)">bridge/ is a second mod, optional on everything. On VulkanMod Reforged Opal&#x27;s OpenGL renderer no longer starts: the
+emulation leaves out what it stands on and the draws lost the device. What Opal is asked to load goes to Vitrail VK
+instead, and both keep the same selection. On OpenGL Opal takes packs with more than seven custom images, with units
+per program, and Flywheel is told a pack is in use.</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d6a1a9c370fb6cda1d94b8ee623c8a50c7ce082c">d6a1a9c</a></time><span><b>First runs in a clean instance: test packs and BSL; results in PORTING</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/ec8cf20851bbe706b2a83943f88275cefd459c2e">ec8cf20</a></time><span><b>Fix the graphics queue lookup in pack image uploads; autotest fixes</b><br><span style="color:var(--muted)">Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/679a191741499f733ace70310ea435ff15d05933">679a191</a></time><span><b>Distant Horizons on Vulkan, block render types per Iris, autotest scripts</b><br><span style="color:var(--muted)">DH gets a render definition of its own: VMR buffers, terrain drawn by the pack&#x27;s
+dh_terrain, dh_water and dh_shadow, dhDepthTex0/1, no fork. Create runs with
+Flywheel off through BER; moving blocks now take gbuffers_block, shadow_cutout,
+shadow_water and shadow_block as under Iris, Mekanism&#x27;s shaders as under Iris.
+Autotest takes scripts, targets dump to PNG, scripts/instance.py makes a clean
+NeoF</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/fb7d65db521d3e7cfbeebea1361bbe65a1f0302d">fb7d65d</a></time><span><b>Shader pack GUI: selection, pack settings pages, errors, fallback to plain VMR</b><br><span style="color:var(--muted)">A button on VulkanMod&#x27;s video settings opens the list; the pack&#x27;s own pages come
+from the taken pack/menu model and write shaderpacks/&lt;pack&gt;.txt as Iris does. A
+pack that fails is switched off with a toast and its full error on the screen.
+Turning on from a game started without a pack asks for a restart.
+
+Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/f2374a99a31e0d50d3059df41c2e8f99307af856">f2374a9</a></time><span><b>Run compute programs: setup, shadow, shadowcomp, chained and standalone</b><br><span style="color:var(--muted)">Each at Iris&#x27;s moment, on the halves of the pass it hangs off, with its barriers.
+shadowcolorimg and indirect dispatch included. A compute that fails stays out by
+itself. The pack check no longer skips the graphics half of a path that also has
+a .csh. Hand and shadow walks verified against Iris: entities sorted by type,
+vanilla&#x27;s tick delta, the player&#x27;s vehicle and passengers.
+
+Co-Authored-By: Cl</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/e960015bbbb0c6f4b20a8cd8e4c41aa01e0d3fea">e960015</a></time><span><b>Finish the review: first-frame clears, Fabulous, shadow gating; move handoff notes into PORTING</b><br><span style="color:var(--muted)">Render type setup no longer runs inside a suspended pass (under Fabulous it would begin a pass of VMR&#x27;s
+inside ours). Targets that keep their contents are cleared once when created, as Iris does, so history
+buffers do not start from undefined memory. Casters are only walked where a shadow program exists, and
+the entity shadow distance directive is honoured. Missing or unsupported textures read as </span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d77379daa308f9e8ff2896cea32e7244f51c6b35">d77379d</a></time><span><b>Review of the Codex import: mesh path, sky and cloud capture, draw state</b><br><span style="color:var(--muted)">Dead code: VertexBufferMixin&#x27;s HEAD hooks ran after VMR&#x27;s, which cancel (a higher priority value is
+applied later, and the first applied at HEAD runs first), so the sky&#x27;s and clouds&#x27; buffers never reached
+the pack. Replaced by VboMixin on VMR&#x27;s VBO, drawing the buffers where they lie.
+
+Wrong: renderStage and the pass colour were never set (sun, moon and sky colour); the entity overlay was
+bound to</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/bed96bdf9a6869c8503db72052d188095ce16bf5">bed96bd</a></time><span><b>Import Codex work (codex-work 39fd05e) verbatim for review</b><br><span style="color:var(--muted)">The zip carried no .git; it was built on b65080c, so the tree difference is the whole of the work.
+Nothing is corrected here on purpose, so the review&#x27;s changes stay separate from what was imported.
+Unverified as imported: no part of this has run in the game.
+
+Co-Authored-By: Claude Opus 5.5 &lt;noreply@anthropic.com&gt;</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/39fd05ee56202893e95ebbe0673aaefff85c623e">39fd05e</a></time><span><b>Hand off shader renderer state and the next compute implementation step</b></span></li>
+</ul>
+<h3 style="margin-top:30px">2026-11-02</h3><ul class="changelog">
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/b9cb8a60d017bd132d7770d73436bf388a838968">b9cb8a6</a></time><span><b>Allocate and bind persistent pack storage images and SSBOs</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d0510c4514518b665a1a35de2c89897f1fbc7b6e">d0510c4</a></time><span><b>Upload and bind pack custom textures and translated volume atlases</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/37cec79dac5c1b137a73a76b66339733551e7f93">37cec79</a></time><span><b>Extend Vulkan images for volume textures and GENERAL layout barriers</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/993b2314dbaad264cc9af4f3926cccc0138e3267">993b231</a></time><span><b>Apply shadow composite mipmaps and fullscreen viewport directives</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/7ada11ea4ea360ff8f166a935fb303f966867c5f">7ada11e</a></time><span><b>Run shadow composite graphics with independent target flips</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/1e37b622f3b0f3af5da9d6ca67cc9a33545c9d30">1e37b62</a></time><span><b>Prepare shadow composite pipelines and target allocation; pass execution remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d132926990a010170482ae2958c6f1f574592070">d132926</a></time><span><b>Prepare paired shadow color targets and flip tracking</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/5b2e4ee8bc552a3350d1fb0118377c51c8c892b1">5b2e4ee</a></time><span><b>Load enabled shadow composite graphics programs; shadow target scheduling remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/f4677631abd31002e78185bd8e05d69974768746">f467763</a></time><span><b>Submit entity and block entity meshes during shadow stage; shadowcomp remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/efe95175e273bf9a8ec1e4eff2ee5bdf9372066f">efe9517</a></time><span><b>Prepare shadow mesh draws with attachment feedback guard; caster walk remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/c6bce41fd5825d8e1f26d21862ee58364fa54471">c6bce41</a></time><span><b>Prepare shadow entity pipeline variants; shadow draw remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/0616f7bbb57beab7c8309b7653b81f52693d2233">0616f7b</a></time><span><b>Generate requested shadow depth mip chains when supported; shadow entities remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d0570100eb51c4dda1490c3f9122e2770f85565c">d057010</a></time><span><b>Enable entity and particle families in chain plan; runtime verification remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d36f8fc0d02f1895f379722b3ab431cd0fdfc6bd">d36f8fc</a></time><span><b>Derive quad midpoint and tangent attributes; other primitives remain defaults</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d3cb236afbe7b8734008c21c8e9fdf87d0d1d400">d3cb236</a></time><span><b>Draw mixed entity and block entity batches in original triangle order</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/b93cd9eab08d94502cba8b4da392d04f47eb3150">b93cd9e</a></time><span><b>Prepare order-preserving entity batch partitioning; routing remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/97c849e4206f6cbb739240ab4eba4681a8d66a52">97c849e</a></time><span><b>Schedule opaque and translucent hands around deferred stage</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/9be15f301abc62d16639a997241a88a8f8a79626">9be15f3</a></time><span><b>Prepare separate opaque and translucent hand passes; scheduling remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/686af9b07eaa07246aa6591a443e230cc75087f3">686af9b</a></time><span><b>Capture item and block item IDs across buffered geometry</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/bf944ca98320a65a89c9358579be57dc84adc71b">bf944ca</a></time><span><b>Route homogeneous entity and block entity batches; mixed batches remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/751d0b0a40d58ed073c65d6ad3b381b1528c413e">751d0b0</a></time><span><b>Bind identifiers per vertex across batches; entity routing remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/4ede8b284905c6b552d3e5f780d6e2e4125f57f2">4ede8b2</a></time><span><b>Preserve entity identifiers per buffered vertex; binding remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/32191068ff415136085dc387884af79173ba0e14">3219106</a></time><span><b>Capture nested entity and block entity ID contexts; batching remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/8a49ce3e54d46535f1ffd9b83621d578fdd046e4">8a49ce3</a></time><span><b>Route captured static sky and cloud VBOs; entity meshes remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/127654600223a0c34e9a78cc1c8718f03863f490">1276546</a></time><span><b>Accept stored mesh buffers and draw matrices; VBO capture remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/5141c2bb181dc4f20c6af3cedb0a897560a45358">5141c2b</a></time><span><b>Route phase-scoped immediate meshes to pack passes; VBO and entities remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/7c6401e2d252c81b080df19151171c3d275c3d0c">7c6401e</a></time><span><b>Prepare mesh pass recording with Vulkan render state; draw hooks remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/d76219ae7be2f5839d0f452fbc1d974bb8cb2fc1">d76219a</a></time><span><b>Populate per-draw transform block; mesh routing remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/718043f90ff5851d250e0e50eb049a6dcff9b159">718043f</a></time><span><b>Prepare mesh program cache; draw routing and family plan remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/89eb121fbba242145788d10bdcf1f79281c3fb15">89eb121</a></time><span><b>Prepare missing mesh vertex attributes; draw integration remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/4a44b118f3b290de269fb3857cdbe8e6e61fe931">4a44b11</a></time><span><b>Track hand and particle phases; deferred hand split remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/45ea86cb51779f645a34f655e514091a5472cfa7">45ea86c</a></time><span><b>Track sky, cloud and weather phases; mesh hooks remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/0faeb5d1a9df45a049e7ca131b8ccadf967db0bf">0faeb5d</a></time><span><b>Stage immediate mesh vertices and indices; rendering hooks remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/ab5e14a4450201392f2ccc1e4af0fd2560cc824b">ab5e14a</a></time><span><b>Keep mesh arena allocations for the whole recorded frame</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/35a02a16b642062ea7247cf8442c25ebeba03bc4">35a02a1</a></time><span><b>Prepare entity, block and item identifiers; capture remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/07414e4c75b73d4bbbd04e556746b6a7cfe3afff">07414e4</a></time><span><b>Add frame-slot mesh staging arena; mesh draws remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/47dd982140ea8e254f4df39800b6bf7e6cbf1b23">47dd982</a></time><span><b>Defer failed pack cleanup until frame ends; mesh rendering remains</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/496a71ce377493902512f5b90f429c6d9be398bf">496a71c</a></time><span><b>Fix release jar build; rendering and compatibility remain</b></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/b65080c8a9124a5d9b3301788cd8df0b2ee5160a">b65080c</a></time><span><b>Shadow maps: terrain from the light, shadowtex0/1, shadowcolor and comparing sampler</b><br><span style="color:var(--muted)">The frame now opens before the sky: clears, begin passes, map, prepare passes. Sections come from
+VMR&#x27;s whole grid, culled by the light&#x27;s frustum and the pack&#x27;s distance. Shadow programs use the
+shadow geometry catalog.
+
+Not done: entities in the map (comes with the mesh families), shadowcomp, depth mipmaps.
+Not run: nothing was started or checked visually.
+
+Co-Authored-By: Claude Opus 5.5 &lt;norepl</span></span></li>
+<li><time><a href="https://github.com/matybachy/opal-shaders-compat/commit/f79800cb9087d66d73679cafccc59425a579bd25">f79800c</a></time><span><b>Restore project; pack runtime on VulkanMod Reforged with options, noise, mipmaps and blending</b><br><span style="color:var(--muted)">The previous project folder and its local history were lost; this restores M1-M5 from the
+references and the session: autotest loop, loader and translator from Vitrail, SPIR-V compilation
+and renumbering, full-screen chain, terrain programs on VMR&#x27;s chunk renderer.
+
+New: pack options and profile from config, noise texture, mip chains, per-buffer blend
+directives, device features, machine defines (</span></span></li>
+</ul>
+</div></section>
+</main>
+<footer><div class="foot">
+  <span>Maty Bachy · @matybachy</span>
+  <span><a href="https://github.com/matybachy">github.com/matybachy</a> · Vinyl and metal music lover</span>
+</div></footer>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const bar=document.getElementById('progress'),toTop=document.createElement('button');
+toTop.id='toTop';toTop.textContent='↑';toTop.title='Back to top';document.body.appendChild(toTop);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';toTop.classList.toggle('show',h.scrollTop>700)},{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+});
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('.gallery img,.project img.hero').forEach(img=>img.onclick=()=>{lb.querySelector('img').src=img.src;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('article.project').forEach(a=>{
+    a.style.display=(b.dataset.filter==='all'||(a.dataset.cat||'').includes(b.dataset.filter))?'':'none';
+  });
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+</script>
+</body>
+</html>
