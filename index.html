@@ -168,6 +168,14 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .nav-links a.active{color:var(--accent);font-weight:700}
+
+.card-img{width:100%;aspect-ratio:16/8;object-fit:cover;border-radius:12px;border:1px solid var(--line);margin-bottom:14px;display:block}
+.meta{font-family:"JetBrains Mono",monospace;font-size:.8rem;color:var(--faint);margin:.4em 0}
+.changelog{list-style:none;padding:0;margin:0}
+.changelog li{display:flex;gap:16px;padding:11px 0;border-bottom:1px solid var(--line)}
+.changelog li:last-child{border-bottom:none}
+.changelog time{font-family:"JetBrains Mono",monospace;color:var(--accent);white-space:nowrap;font-size:.85rem;padding-top:2px}
+.changelog span{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -199,9 +207,22 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 <section id="projects">
   <div class="sec-head"><h2>Featured projects</h2><p>Real status, no marketing: if something is alpha or an experiment, it says so. Open a project for the full story.</p></div>
   <div class="grid">
-    <div class="mini reveal"><h3>Opal Compat</h3><p>OptiFine and Iris shader packs running on Vulkan, with Distant Horizons, Create and Mekanism support.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">Downloadable</span></div><p><a class="btn" href="opal-compat.html">Read more</a></p></div>
-    <div class="mini reveal"><h3>Super Resolution VMR</h3><p>NVIDIA DLSS Super Resolution for Minecraft on Vulkan — render lower, reconstruct sharper.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">RTX only</span></div><p><a class="btn" href="super-resolution-vmr.html">Read more</a></p></div>
-    <div class="mini reveal"><h3>ArgentumForge</h3><p>Argentum rendering ideas ported to legacy Forge 1.8.9, opt-in and off by default.</p><div class="tags"><span class="tag">Experiment</span><span class="tag">Java 8</span></div><p><a class="btn" href="argentumforge.html">Read more</a></p></div>
+    <div class="mini reveal"><img class="card-img" src="https://github.com/user-attachments/assets/68c7d665-9f54-4949-aff9-34d2304b9228" alt="Minecraft with a shader pack running through Opal Compat"><h3>Opal Compat</h3><p class="meta">Since Nov 2026 · alpha · downloadable jar</p><p>OptiFine and Iris shader packs running on Vulkan, with Distant Horizons, Create and Mekanism support.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">Downloadable</span></div><p><a class="btn" href="opal-compat.html">Read more</a></p></div>
+    <div class="mini reveal"><img class="card-img" src="https://github.com/user-attachments/assets/d2388fc8-2270-450c-b9fb-51181630239f" alt="Minecraft upscaled with DLSS by Super Resolution VMR"><h3>Super Resolution VMR</h3><p class="meta">Since Nov 2026 · alpha · build from source</p><p>NVIDIA DLSS Super Resolution for Minecraft on Vulkan — render lower, reconstruct sharper.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">RTX only</span></div><p><a class="btn" href="super-resolution-vmr.html">Read more</a></p></div>
+    <div class="mini reveal"><div class="card-img" style="display:grid;place-items:center;background:linear-gradient(135deg,rgba(255,122,69,.18),rgba(94,234,212,.12));font-family:'JetBrains Mono',monospace;color:var(--muted)">enableExperimentalRenderer = false</div><h3>ArgentumForge</h3><p class="meta">Since Oct 2026 · experiment · 15 unit tests</p><p>Argentum rendering ideas ported to legacy Forge 1.8.9, opt-in and off by default.</p><div class="tags"><span class="tag">Experiment</span><span class="tag">Java 8</span></div><p><a class="btn" href="argentumforge.html">Read more</a></p></div>
+  </div>
+</section>
+
+<section id="updates">
+  <div class="sec-head"><h2>Recent updates</h2><p>Small numbers, honestly labelled — this is a work in progress, not a product launch.</p></div>
+  <div class="panel reveal">
+    <ul class="changelog">
+      <li><time>15 Dec 2026</time><span>Portfolio split into multiple pages, with a guide, per-project pages and a vinyl section.</span></li>
+      <li><time>Dec 2026</time><span>Cider plugin reached v5.5.1: animated artwork, Custom EDM lyrics and an instrumental countdown in one plugin.</span></li>
+      <li><time>Nov 2026</time><span>Super Resolution VMR: DLSS upscaling tested at 1280×720 → 2560×1440 on an RTX 5060 Ti. No jar yet.</span></li>
+      <li><time>Nov 2026</time><span>Opal Compat: shader packs on Vulkan, with Distant Horizons, Create and Mekanism support. Alpha, one GPU tested so far.</span></li>
+      <li><time>Oct 2026</time><span>ArgentumForge: 15 unit tests passing; the Mixin-free revision has not been run in game yet.</span></li>
+    </ul>
   </div>
 </section>
 <section id="music">
