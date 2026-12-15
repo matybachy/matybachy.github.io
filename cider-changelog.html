@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Complete changelog of the Immersive Motion Artwork Cider plugin, from v1.0.0 to v5.5.1.">
+<title>Cider plugin changelog — Maty Bachy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d12; --bg2:#10131b; --card:#141824; --card2:#191e2d;
+  --text:#f2f4f8; --muted:#a7b0c2; --faint:#778196;
+  --line:rgba(255,255,255,.09); --accent:#ff7a45; --accent2:#8b7cff; --green:#43d68a; --amber:#ffc24d;
+  --radius:22px; --max:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.20),transparent 60%),
+  radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.13),transparent 60%),
+  linear-gradient(180deg,#0d1017,#0b0d12 40%)}
+a{color:inherit}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:22px;font-size:.94rem}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+@media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links{flex-wrap:wrap;justify-content:flex-end}}
+header{padding:84px 0 54px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:Sora,sans-serif;font-size:clamp(2.7rem,7vw,4.9rem);line-height:1.02;letter-spacing:-.035em;margin:.35em 0 .25em}
+h1 .grad{background:linear-gradient(92deg,var(--accent),#ffb35c 45%,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:720px;font-size:1.16rem;color:var(--muted)}
+.lead strong{color:var(--text)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid var(--line);background:rgba(255,255,255,.04);transition:.18s}
+.btn:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)}
+.btn.primary{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:46px 0 8px}
+.stat{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:18px;padding:18px}
+.stat b{display:block;font-family:Sora,sans-serif;font-size:1.35rem;letter-spacing:-.02em}
+.stat span{color:var(--faint);font-size:.88rem}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
+section{padding:52px 0 8px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:18px;margin-bottom:22px}
+h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.03em;margin:0}
+.sec-head p{color:var(--faint);margin:0;max-width:420px}
+.project{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:26px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.project img.hero{width:100%;aspect-ratio:21/9;object-fit:cover;display:block;background:#0e1119}
+@media(max-width:640px){.project img.hero{aspect-ratio:16/10}}
+.p-body{padding:28px}
+@media(max-width:640px){.p-body{padding:21px}}
+.p-top{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+h3{font-family:Sora,sans-serif;font-size:1.65rem;letter-spacing:-.025em;margin:0}
+.badge{font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:999px;border:1px solid}
+.badge.alpha{color:var(--amber);border-color:rgba(255,194,77,.45);background:rgba(255,194,77,.08)}
+.badge.exp{color:var(--accent2);border-color:rgba(139,124,255,.5);background:rgba(139,124,255,.1)}
+.badge.personal{color:var(--green);border-color:rgba(67,214,138,.45);background:rgba(67,214,138,.08)}
+.tagline{font-size:1.08rem;color:var(--text);margin:.2em 0 .6em}
+.p-body p{color:var(--muted);max-width:860px}
+.cols{display:grid;grid-template-columns:1.35fr .85fr;gap:28px;margin-top:18px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+h4{font-size:.82rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);margin:0 0 10px}
+ul{margin:0;padding-left:1.15em;color:var(--muted)}
+li{margin:.38em 0}
+li::marker{color:var(--accent)}
+.spec{background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.spec dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 16px;font-size:.93rem}
+.spec dt{color:var(--faint)} .spec dd{margin:0;color:var(--text)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tag{font-family:"JetBrains Mono",monospace;font-size:.76rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.03)}
+.p-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.note{border-left:3px solid var(--amber);padding:2px 0 2px 14px;color:var(--muted);margin-top:18px}
+.code-panel{aspect-ratio:21/9;display:flex;align-items:center;justify-content:center;background:
+  radial-gradient(620px 320px at 20% 0%,rgba(139,124,255,.28),transparent 60%),
+  radial-gradient(620px 320px at 90% 110%,rgba(255,122,69,.22),transparent 60%),#0e1119;
+  font-family:"JetBrains Mono",monospace;color:#c9d2e8;font-size:clamp(.78rem,2vw,.95rem);padding:24px;overflow:hidden}
+.code-panel pre{margin:0;line-height:1.75}
+.code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.mini h3{font-size:1.22rem}
+.mini p{color:var(--muted);font-size:.96rem}
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+@media(max-width:820px){.about{grid-template-columns:1fr}}
+.panel{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.panel p{color:var(--muted)}
+footer{padding:56px 0 44px;color:var(--faint);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:24px}
+footer a{color:var(--muted)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in{opacity:1;transform:none}
+
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:12px;margin:22px 0}
+.flow .node{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center}
+.flow .node b{font-family:Sora,sans-serif;display:block;margin-bottom:4px}
+.flow .node span{color:var(--muted);font-size:.9rem}
+.flow .arrow{align-self:center;color:var(--accent);font-size:1.4rem}
+@media(max-width:760px){.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--faint);font-size:.78rem;letter-spacing:.1em;text-transform:uppercase}
+td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+@media(max-width:760px){.gallery{grid-template-columns:1fr}}
+.timeline{border-left:2px solid var(--line);margin-left:6px;padding-left:24px}
+.timeline div{position:relative;padding:0 0 20px}
+.timeline div::before{content:"";position:absolute;left:-31px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(255,122,69,.18)}
+.timeline b{font-family:Sora,sans-serif}.timeline span{color:var(--faint);font-family:"JetBrains Mono",monospace;font-size:.8rem;margin-left:8px}
+.timeline p{color:var(--muted);margin:.25em 0 0}
+details{border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:12px;background:rgba(255,255,255,.03)}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted)}
+
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));z-index:50}
+#toTop{position:fixed;right:20px;bottom:20px;z-index:40;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:rgba(20,24,36,.92);color:var(--text);font-size:1.15rem;cursor:pointer;opacity:0;pointer-events:none;transition:.2s}
+#toTop.show{opacity:1;pointer-events:auto}
+.steps{counter-reset:step;list-style:none;padding:0}
+.steps li{counter-increment:step;position:relative;padding:0 0 16px 48px}
+.steps li::before{content:counter(step);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,122,69,.14);border:1px solid rgba(255,122,69,.5);color:var(--accent);font-family:"JetBrains Mono",monospace;font-weight:600}
+.steps b{color:var(--text)}
+code{font-family:"JetBrains Mono",monospace;font-size:.88em;background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:#ffd9c7}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tab{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;font:inherit;font-weight:600}
+.tab.active{background:linear-gradient(92deg,var(--accent),#ff9a3d);color:#1a0e06;border:none}
+.tab-panel{display:none}.tab-panel.active{display:block}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:8px 0 16px}
+.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.kv{grid-template-columns:1fr}}
+.gallery img{cursor:zoom-in}
+#lightbox{position:fixed;inset:0;background:rgba(5,6,10,.92);display:none;place-items:center;z-index:60;padding:24px}
+#lightbox.open{display:grid}
+#lightbox img{max-width:min(1100px,96vw);max-height:90vh;border-radius:16px}
+
+/* v4 polish */
+body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),transparent 60%),radial-gradient(900px 500px at -10% 30%,rgba(94,234,212,.10),transparent 55%),var(--bg)}
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto -20% -55% -20%;height:70%;background:radial-gradient(closest-side,rgba(255,122,69,.22),transparent);filter:blur(30px);pointer-events:none}
+.hero h1{font-size:clamp(2.6rem,7vw,5rem);line-height:1.02;letter-spacing:-.02em}
+.project,.mini,.panel{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.project:hover,.mini:hover{transform:translateY(-4px);border-color:rgba(255,122,69,.55);box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(255,122,69,.28)}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:14px 0;margin:8px 0 4px;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee div{display:flex;gap:44px;width:max-content;animation:scroll 30s linear infinite;font-family:"JetBrains Mono",monospace;color:var(--faint);white-space:nowrap}
+.marquee b{color:var(--accent);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.album{display:flex;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.album:last-child{border-bottom:none}
+.album b{font-family:Sora,sans-serif}.album span{color:var(--muted);text-align:right}
+.filterbar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.cta{text-align:center;padding:54px 28px;background:linear-gradient(135deg,rgba(255,122,69,.14),rgba(94,234,212,.08));border:1px solid rgba(255,122,69,.4);border-radius:22px}
+.cta h2{font-family:Sora,sans-serif;font-size:clamp(1.7rem,4vw,2.6rem);margin:0 0 10px}
+.cta p{color:var(--muted);max-width:560px;margin:0 auto 22px}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+::selection{background:rgba(255,122,69,.45)}
+@media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.nav-links a.active{color:var(--accent);font-weight:700}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<nav><div class="nav-in">
+<a class="logo" href="index.html">Maty<span>Bachy</span></a>
+<div class="nav-links">
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About &amp; vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+</div></div></nav>
+<main class="wrap">
+<header><p class="kicker">Cider plugin</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Changelog</h1>
+<p class="lede">Immersive Motion Artwork — every version from v1.0.0 to v5.5.1.</p>
+<p><a class="btn" href="https://github.com/matybachy/cider-immersive-motion-artwork">GitHub repo</a> <a class="btn ghost" href="about.html">Back to About</a></p></header>
+<section><div class="panel">
+<h2 style="margin-top:44px">Version 1.x – Initial Release</h2>
+<h3>v1.0.0</h3>
+<ul>
+<li>Initial plugin release.</li>
+<li>Added MP4 artwork playback in Immersive View.</li>
+<li>Automatic artwork switching based on the currently playing album.</li>
+<li>Seamless, muted video looping.</li>
+<li>Preserved native playback controls and lyrics.</li>
+<li>Added fallback artwork rendering.</li>
+</ul>
+<h2 style="margin-top:44px">Version 2.x – Self-Uploaded Artwork</h2>
+<h3>v2.0.0</h3>
+<ul>
+<li>Completely redesigned the artwork-loading system.</li>
+<li>Removed bundled MP4 files.</li>
+<li>Removed the hardcoded LPU album list.</li>
+<li>Added automatic detection of self-uploaded animated artworks.</li>
+<li>Added detection through .animated.aa-ready and video elements.</li>
+<li>Introduced automatic album-to-artwork matching.</li>
+<li>Added local artwork persistence.</li>
+<li>Added diagnostic tools through window.__SELF_MOTION_ART__.</li>
+<li>Extended compatibility to albums from any artist.</li>
+</ul>
+<h2 style="margin-top:44px">Version 3.x – Animated Interface</h2>
+<h3>v3.0.0</h3>
+<ul>
+<li>Added animated album previews.</li>
+<li>Extended motion artwork support beyond Immersive View.</li>
+<li>Added animated Immersive backgrounds.</li>
+<li>Introduced visibility-based album card detection.</li>
+<li>Added a maximum of 12 simultaneously animated album previews.</li>
+</ul>
+<h3>v3.1.0</h3>
+<ul>
+<li>Added application-wide Immersive Background support.</li>
+<li>Integrated with Cider&#x27;s native ChromeArtworkBlurMap.</li>
+<li>Preserved animated album previews.</li>
+<li>Preserved Immersive View functionality.</li>
+</ul>
+<h3>v3.2.0</h3>
+<ul>
+<li>Fixed animated backgrounds in the standard Cider interface.</li>
+<li>Fixed background rendering in Immersive View.</li>
+<li>Preserved native background animations and visual filters.</li>
+</ul>
+<h3>v3.3.0</h3>
+<ul>
+<li>Fixed animated artwork rendering in Album View.</li>
+<li>Added support for .ri-shelf-item album containers.</li>
+<li>Improved album and artist metadata matching.</li>
+<li>Improved handling of album release years.</li>
+<li>Preserved Immersive Background functionality in both interface modes.</li>
+</ul>
+<h3>v3.4.0</h3>
+<ul>
+<li>Removed the previous limit of 12 animated album previews.</li>
+<li>Improved tolerance when matching album names.</li>
+<li>Improved artwork matching across different album metadata formats.</li>
+<li>Added automatic persistence of discovered animated artworks.</li>
+</ul>
+<h3>v3.5.0</h3>
+<ul>
+<li>Introduced native plugin settings through PluginKit&#x27;s SettingsElement.</li>
+<li>Expanded album card detection.</li>
+<li>Improved support for alternative album titles.</li>
+<li>Added improved Roman numeral matching.</li>
+<li>Improved detection of demo and LPU releases.</li>
+<li>Updated Immersive Background handling in both interface modes.</li>
+<li>Added optional importing of the original 18 LPU videos.</li>
+</ul>
+<h3>v3.6.0</h3>
+<ul>
+<li>Added detection of .animated-artwork-video elements.</li>
+<li>Added support for assets served through /customizations/assets/.</li>
+<li>Improved detection and persistence of paused artwork videos.</li>
+<li>Removed the override of nowPlayingExtended.</li>
+<li>Improved compatibility with Cider&#x27;s native playback state.</li>
+<li>Immersive Background issues remained partially unresolved.</li>
+</ul>
+<h3>v3.7.0</h3>
+<ul>
+<li>Introduced SHA-256-based recovery of existing LPU artwork uploads.</li>
+<li>Added the Recover existing LPU uploads function.</li>
+<li>Added support for recovering all 18 original LPU artwork uploads.</li>
+<li>Eliminated the need to manually upload existing artwork files again.</li>
+<li>Preserved original album metadata during artwork recovery.</li>
+</ul>
+<h3>v3.8.0</h3>
+<ul>
+<li>Added an AAC audio-quality indicator.</li>
+<li>Improved identification of 256 kbps AAC playback.</li>
+<li>Replaced incorrect or generic quality indicators for applicable streams.</li>
+</ul>
+<h3>v3.8.1</h3>
+<ul>
+<li>Updated the audio-quality tooltip to High Quality (AAC 256kbps).</li>
+<li>Preserved all working LPU artwork animations.</li>
+<li>Preserved Immersive View functionality.</li>
+<li>Preserved plugin settings and album title handling.</li>
+</ul>
+<h3>v3.9.0</h3>
+<ul>
+<li>Added official Apple Music Motion Art support.</li>
+<li>Added automatic fallback to Apple Music animated artwork when local animated artwork was unavailable.</li>
+<li>Introduced the following artwork priority:</li>
+</ul>
+<p>  1. Local animated artwork.</p>
+<p>  2. Apple Music animated artwork.</p>
+<p>  3. Static artwork.</p>
+<h2 style="margin-top:44px">Version 4.x – Native Artwork Integration</h2>
+<h3>v4.0.0</h3>
+<ul>
+<li>Added animated artwork support to MiniPlayer.</li>
+<li>Added support for both local and Apple Music animated artworks.</li>
+<li>Added support for Square and Compact MiniPlayer layouts.</li>
+<li>Added automatic MiniPlayer artwork switching.</li>
+<li>Preserved native MiniPlayer controls.</li>
+<li>Added corresponding settings toggles.</li>
+</ul>
+<h3>v4.1.0</h3>
+<ul>
+<li>Extended Apple Music animated artwork support to all visible albums.</li>
+<li>Added queued artwork processing.</li>
+<li>Added separate toggles for local and Apple Music motion artwork.</li>
+<li>Prioritized local animated artworks.</li>
+<li>Preserved MiniPlayer and Immersive View integration.</li>
+<li>Preserved the AAC audio-quality indicator.</li>
+</ul>
+<h3>v4.2.0</h3>
+<ul>
+<li>Added local static artwork support in Album View.</li>
+<li>Added separate settings for local static artwork.</li>
+<li>Updated the artwork priority system:</li>
+</ul>
+<p>  1. Local animated artwork.</p>
+<p>  2. Local static artwork.</p>
+<p>  3. Apple Music animated artwork.</p>
+<p>  4. Default static artwork.</p>
+<h3>v4.3.0</h3>
+<ul>
+<li>Added catalog ID resolution through the library index.</li>
+<li>Improved artwork detection for albums that had never been opened.</li>
+<li>Extended scanning to all supported Album View cards.</li>
+<li>Reduced dependence on manually opening individual albums.</li>
+</ul>
+<h3>v4.4.0</h3>
+<ul>
+<li>Added bulk scanning of the entire music library.</li>
+<li>Processed albums in batches of 20.</li>
+<li>Improved Apple Music catalog API integration.</li>
+<li>Added HLS and MP4 artwork processing.</li>
+<li>Added AVC video codec handling.</li>
+<li>Added retry handling for failed artwork requests.</li>
+<li>Preserved existing local artwork, MiniPlayer and audio-quality features.</li>
+</ul>
+<h3>v4.5.0</h3>
+<ul>
+<li>Integrated Cider&#x27;s native customization-store.</li>
+<li>Added native retrieval of local static and animated artworks.</li>
+<li>Integrated Cider&#x27;s native animatedArtwork.worker.</li>
+<li>Improved Apple Music HLS artwork processing.</li>
+<li>Improved artwork detection for unopened albums.</li>
+<li>Added improved support for newly uploaded artworks.</li>
+<li>Addressed previous HTTP 401 and 404 artwork retrieval errors.</li>
+<li>Updated Immersive Background rendering using stored artwork images.</li>
+</ul>
+<h3>v4.5.1</h3>
+<ul>
+<li>Expanded support for additional Album View containers.</li>
+<li>Improved matching against the local customization registry.</li>
+<li>Added fallback from resized artwork images to original images.</li>
+<li>Fixed artwork layering issues.</li>
+<li>Improved artwork rescanning.</li>
+<li>Extended diagnostic information.</li>
+<li>Improved restoration of existing local artworks.</li>
+</ul>
+<h3>v4.5.2</h3>
+<ul>
+<li>Added independent matching of Apple Music catalog IDs and library IDs.</li>
+<li>Improved artwork binding for uploaded albums without a catalog ID.</li>
+<li>Improved detection of locally customized album editions.</li>
+<li>Fixed artwork matching issues affecting albums such as Three Days Grace (Expanded Edition).</li>
+</ul>
+<h4>Additional 4.5.2-era changes</h4>
+<p>The following changes were made during the 4.5.2 development period, but their individual revision numbers could not be recovered:</p>
+<ul>
+<li>Added artwork mode switching between Apple Music Motion, Local Motion and Off.</li>
+<li>Added MiniPlayer artwork crossfading.</li>
+<li>Improved Preview artwork support.</li>
+<li>Fixed incorrect removal of the LP Underground – title prefix.</li>
+<li>Improved album grid alignment and centering.</li>
+<li>Added the ability to disable animated artwork on the album page.</li>
+<li>Improved plugin settings integration.</li>
+<li>Added PowerShell-based configuration controls.</li>
+<li>Improved instrumental lyrics countdown functionality.</li>
+<li>Added integration with the separate Meteora Artwork Fix.</li>
+<li>Added a Square MiniPlayer artwork visibility fix.</li>
+</ul>
+<h3>v4.5.3</h3>
+<ul>
+<li>No independently recoverable release notes.</li>
+<li>The existence of a separately released 4.5.3 build could not be verified.</li>
+</ul>
+<h3>v4.5.4</h3>
+<ul>
+<li>Improved local and Apple Music artwork integration.</li>
+<li>Improved Ghost Album hiding.</li>
+<li>Added experimental invalid-album detection.</li>
+<li>Improved centering of incomplete album grid rows.</li>
+<li>Integrated the Square MiniPlayer artwork fix.</li>
+<li>Added a customizable instrumental lyrics countdown.</li>
+<li>Fixed countdown timing to preserve the final second.</li>
+<li>Added countdown customization:</li>
+</ul>
+<p>  - Font size and weight.</p>
+<p>  - Color and opacity.</p>
+<p>  - Position and spacing.</p>
+<p>  - Display format.</p>
+<p>  - Glow and fade effects.</p>
+<ul>
+<li>Restored the default countdown size to 15 px.</li>
+<li>Improved settings layout.</li>
+<li>Improved dark-mode dropdown styling.</li>
+<li>Added plugin settings import and export.</li>
+</ul>
+<h2 style="margin-top:44px">Version 5.x – Unified Cider Enhancement Plugin</h2>
+<h3>v5.0.0 – Major Feature Update</h3>
+<ul>
+<li>Introduced Smart Artwork Fallback.</li>
+<li>Added per-album artwork controls.</li>
+<li>Added optional Smart Animation Pause.</li>
+<li>Added live Lyrics Countdown Preview.</li>
+<li>Added individual countdown profiles.</li>
+<li>Added plugin diagnostics.</li>
+<li>Introduced collapsible settings sections.</li>
+<li>Added optional static posters generated from local animated artworks.</li>
+<li>Improved settings organization and persistence.</li>
+</ul>
+<h4>v5.0.0 Unified</h4>
+<p>Merged four previously separate plugins into a single extension:</p>
+<ul>
+<li>Immersive Self-Uploaded Artwork.</li>
+<li>Custom EDM.</li>
+<li>Meteora Artwork Fix.</li>
+<li>Viewport Context Menus.</li>
+</ul>
+<p>Additional changes:</p>
+<ul>
+<li>Completely redesigned the settings interface.</li>
+<li>Introduced seven settings categories.</li>
+<li>Added settings search.</li>
+<li>Added persistent expanded and collapsed section states.</li>
+<li>Added individual module controls.</li>
+<li>Preserved existing plugin configuration.</li>
+<li>Preserved Ghost Album hiding.</li>
+<li>Preserved the Square MiniPlayer fix.</li>
+<li>Preserved the 15 px default lyrics countdown.</li>
+</ul>
+<h3>v5.1.0 – Artwork Management &amp; Customization</h3>
+<h4>Artwork</h4>
+<ul>
+<li>Added customizable artwork source priority.</li>
+<li>Added static video frame selection.</li>
+<li>Introduced Artwork Manager.</li>
+<li>Added artwork positioning and zoom controls.</li>
+<li>Added the option to pause artwork animations when music is paused.</li>
+<li>Added artwork cache management.</li>
+</ul>
+<h4>Custom EDM</h4>
+<ul>
+<li>Added Custom EDM Studio.</li>
+<li>Added adjustable effect intensity.</li>
+<li>Added blur controls.</li>
+<li>Added glow controls.</li>
+<li>Added animation speed controls.</li>
+</ul>
+<h4>Lyrics</h4>
+<ul>
+<li>Improved Lyric Sources integration.</li>
+<li>Prioritized genuine word-by-word synchronized lyrics.</li>
+<li>Added Apple Music lyrics fallback.</li>
+<li>Improved lyrics provider classification.</li>
+<li>Added duplicate request prevention.</li>
+<li>Improved failed-request handling.</li>
+<li>Added countdown timing offset.</li>
+</ul>
+<h4>Settings</h4>
+<ul>
+<li>Added Module Manager.</li>
+<li>Added settings presets.</li>
+<li>Added configuration backup tools.</li>
+</ul>
+<p>The Instrumental Progress Bar, artwork transition duration and artwork animation speed controls were excluded from the final patch.</p>
+<h3>v5.2.0 – Advanced Customization</h3>
+<h4>Artwork</h4>
+<ul>
+<li>Added a per-album artwork editor.</li>
+<li>Added crop and zoom customization.</li>
+<li>Added per-view motion overrides.</li>
+<li>Added artwork color controls.</li>
+<li>Extended bulk artwork importing.</li>
+</ul>
+<h4>Lyrics</h4>
+<ul>
+<li>Added lyrics typography controls.</li>
+<li>Added optional persistent lyrics caching.</li>
+<li>Added improved lyrics request retry handling.</li>
+<li>Added lyrics provider diagnostics.</li>
+<li>Added experimental recovery of the native provider menu trigger.</li>
+</ul>
+<h4>Immersive View</h4>
+<ul>
+<li>Added background appearance controls.</li>
+<li>Added artwork reflection effects.</li>
+<li>Added artwork glow controls.</li>
+<li>Added customizable artwork corner radius.</li>
+</ul>
+<h4>MiniPlayer</h4>
+<ul>
+<li>Added adjustable artwork size.</li>
+<li>Added artwork opacity controls.</li>
+<li>Added available audio stream information.</li>
+</ul>
+<h4>Library</h4>
+<ul>
+<li>Added library indicators.</li>
+<li>Added album grid customization.</li>
+<li>Added duplicate album detection.</li>
+<li>Added missing artwork detection.</li>
+<li>Added album track indicators.</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+<li>Added a configurable generated poster cache limit.</li>
+<li>Added compatibility diagnostics.</li>
+</ul>
+<h4>Settings</h4>
+<ul>
+<li>Introduced Basic and Advanced settings modes.</li>
+<li>Added favorite settings sections.</li>
+<li>Added individual setting resets.</li>
+<li>Added settings undo functionality.</li>
+<li>Added version history.</li>
+</ul>
+<p>Queue Duration, Album Release Year and Instrumental Progress Bar were excluded. Native per-song lyric timing and full native layout editing remained unfinished. Cider-5.2.0-PowerShell.txt</p>
+<h3>v5.3.0 – Bulk Artwork Manager</h3>
+<h4>Artwork management</h4>
+<ul>
+<li>Introduced Bulk Artwork Manager.</li>
+<li>Added bulk album selection.</li>
+<li>Added album search.</li>
+<li>Added exact artwork variant selection.</li>
+<li>Added bulk ZIP export.</li>
+<li>Added artwork importing from individual files and ZIP archives.</li>
+<li>Added manifest-based artwork matching.</li>
+<li>Added import previews.</li>
+<li>Added manual album assignment.</li>
+<li>Added artwork replacement options.</li>
+<li>Added import progress reporting.</li>
+<li>Added import cancellation and retry functionality.</li>
+<li>Added selection between official Apple Music and local artworks.</li>
+<li>Added optional static artwork fallback.</li>
+<li>Introduced alternate-edition motion artwork recovery.</li>
+<li>Added artist, album title and track-order validation when matching alternate editions.</li>
+<li>Added optional importing of recovered animations.</li>
+<li>Introduced plugin-owned artwork storage without modifying Cider&#x27;s native customization database.</li>
+</ul>
+<h4>Library</h4>
+<ul>
+<li>Added optional bold text for library content.</li>
+</ul>
+<h3>v5.4.0 – Sound Analysis &amp; Collection Tools</h3>
+<h4>Sound Analysis</h4>
+<ul>
+<li>Added Sound Analysis for confirmed personal iTunes cloud uploads.</li>
+<li>Added playback-based BPM estimation.</li>
+<li>Added musical key estimation.</li>
+<li>Added fade detection.</li>
+<li>Added optional analysis from original local audio files.</li>
+<li>Added integrated LUFS measurement for readable local audio files.</li>
+<li>Introduced a guarded adapter for Cider&#x27;s native Properties → Sound interface.</li>
+<li>Preserved native Apple Music audio-analysis data.</li>
+</ul>
+<h4>Artwork</h4>
+<ul>
+<li>Added advanced artwork recovery tools.</li>
+<li>Added an album edition browser.</li>
+<li>Added artwork variant quality comparison.</li>
+<li>Added artwork collection statistics.</li>
+</ul>
+<h4>Typography</h4>
+<ul>
+<li>Added adjustable library font weight.</li>
+<li>Added adjustable font size.</li>
+<li>Added adjustable line height.</li>
+</ul>
+<h4>Backup and diagnostics</h4>
+<ul>
+<li>Added manual local artwork backups.</li>
+<li>Added optional weekly backup download requests.</li>
+<li>Added an English version history.</li>
+<li>Added additional diagnostic controls.</li>
+</ul>
+<p>Native Sound integration was not fully verified, and advanced character and vocal analysis metrics were not implemented. Cider-5.4.0-PowerShell.txt</p>
+<h3>v5.4.1 – Batch Offline Sound Analysis</h3>
+<ul>
+<li>Added Batch Offline Sound Analysis.</li>
+<li>Added support for analyzing up to 100 readable personal audio files.</li>
+<li>Removed the playback requirement for offline analysis.</li>
+<li>Added library scanning for eligible personal uploads.</li>
+<li>Added automatic file-to-song matching.</li>
+<li>Added explicit pairing confirmation.</li>
+<li>Added batch analysis progress reporting.</li>
+<li>Added batch cancellation.</li>
+<li>Added persistent analysis results.</li>
+<li>Added offline BPM estimation.</li>
+<li>Added offline musical key estimation.</li>
+<li>Added integrated LUFS measurement.</li>
+<li>Added detectable fade analysis.</li>
+<li>Excluded catalog-linked songs and songs with existing native analysis.</li>
+<li>Added automatic analysis cancellation when the plugin stops. Cider-5.4.1-PowerShell.txt</li>
+</ul>
+<h3>v5.4.2 – Sound, Typography &amp; Artwork Improvements</h3>
+<h4>Typography</h4>
+<ul>
+<li>Fixed song title targeting in native ListItem rows.</li>
+<li>Fixed duration targeting.</li>
+<li>Added support for RichAlbumGridTrack rows.</li>
+<li>Separated album and artist card bolding into an independent setting.</li>
+<li>Preserved existing font weights when they were already equal to or higher than the selected weight.</li>
+</ul>
+<h4>Artwork</h4>
+<ul>
+<li>Added dedicated static-only ZIP export.</li>
+<li>Added detection of animated artwork across alternate album editions.</li>
+<li>Excluded albums with existing local animation from static-only export.</li>
+<li>Excluded albums with incomplete or unsuccessful edition searches.</li>
+</ul>
+<h4>Sound Analysis</h4>
+<ul>
+<li>Improved personal upload identity resolution.</li>
+<li>Improved Apple Music library API fallback.</li>
+<li>Improved playback analyzer selection.</li>
+<li>Added upload diagnostics.</li>
+<li>Added analyzer availability diagnostics.</li>
+<li>Updated the native Properties Sound adapter.</li>
+</ul>
+<h4>Settings</h4>
+<ul>
+<li>Expanded the English changelog.</li>
+<li>Added complete changelog clipboard export.</li>
+</ul>
+<p>Native compact song-page Sound integration remained unverified. Cider-5.4.2-PowerShell.txt</p>
+<h3>v5.5.0 – Major Cleanup &amp; Simplification</h3>
+<p>This release focused on removing unnecessary features and reducing plugin complexity.</p>
+<h4>Removed</h4>
+<ul>
+<li>Uploaded Tracks Sound Analysis.</li>
+<li>Batch Offline Sound Analysis.</li>
+<li>Local audio-analysis modules.</li>
+<li>Performance management modules.</li>
+<li>Background task management modules.</li>
+<li>Advanced album edition comparison.</li>
+<li>Lyrics prefetching.</li>
+<li>Background lyrics scanning.</li>
+<li>Unnecessary advanced diagnostics.</li>
+<li>Associated experimental settings.</li>
+</ul>
+<h4>Retained</h4>
+<ul>
+<li>Local animated artwork.</li>
+<li>Apple Music animated artwork.</li>
+<li>Static artwork handling.</li>
+<li>Immersive View artwork.</li>
+<li>Immersive Background.</li>
+<li>MiniPlayer artwork.</li>
+<li>AAC 256 kbps fallback indicator.</li>
+<li>Custom EDM.</li>
+<li>Instrumental Lyrics Countdown.</li>
+<li>Meteora Artwork Fix.</li>
+<li>Ghost Album hiding.</li>
+<li>Square MiniPlayer artwork fix.</li>
+<li>Essential library appearance improvements.</li>
+<li>Artwork importing and exporting in the initial cleanup build.</li>
+</ul>
+<h4>Technical changes</h4>
+<ul>
+<li>Simplified plugin architecture.</li>
+<li>Reduced the number of optional modules.</li>
+<li>Removed obsolete Sound integration.</li>
+<li>Added guarded restoration of Cider&#x27;s original native Sound adapter.</li>
+<li>Preserved existing Cider IndexedDB and Local Storage data.</li>
+<li>Added checksum validation to the installer. Install-Cider-5.5.0.txt</li>
+</ul>
+<h4>v5.5.0 – Artwork Simple Revision</h4>
+<p>A further simplification under the same version number.</p>
+<ul>
+<li>Removed Per-Album Motion settings.</li>
+<li>Removed Bulk Artwork Import.</li>
+<li>Removed Bulk Artwork Export.</li>
+<li>Removed Artwork Variants.</li>
+<li>Removed Import Artwork controls.</li>
+<li>Removed editions.js.</li>
+<li>Simplified the Artwork settings section.</li>
+<li>Retained nine essential artwork toggles.</li>
+<li>Removed unnecessary artwork management complexity.</li>
+</ul>
+<h3>v5.5.1 – Lyrics &amp; Interface Refinement</h3>
+<p>Last confirmed version</p>
+<h4>Smart Lyrics Provider Selection</h4>
+<ul>
+<li>Introduced improved automatic lyrics provider selection.</li>
+<li>Intended provider priority:</li>
+</ul>
+<p>  1. Genuine word-by-word synchronized lyrics.</p>
+<p>  2. Apple Music lyrics.</p>
+<p>  3. Other synchronized lyrics.</p>
+<p>  4. Unsynchronized lyrics.</p>
+<ul>
+<li>Intended to prevent delayed, lower-quality lyrics results from replacing better results.</li>
+<li>Intended to preserve manually selected lyrics providers.</li>
+</ul>
+<p>The provider-selection implementation was only partially installed because the existing Lyric Sources source code did not match the expected patch location.</p>
+<h4>Lyrics Provider Menu</h4>
+<ul>
+<li>Fixed the native lyrics provider menu trigger.</li>
+<li>Improved access to lyrics provider selection.</li>
+</ul>
+<h4>Independent Bold Text</h4>
+<ul>
+<li>Separated bold text from other typography modifications.</li>
+<li>Added independent bold text configuration.</li>
+</ul>
+<h4>Accurate Lyrics Countdown</h4>
+<ul>
+<li>Improved countdown timing.</li>
+<li>Improved handling of playback seeking.</li>
+<li>Improved pause and resume synchronization.</li>
+<li>Improved track-change handling.</li>
+<li>Improved lyrics-provider-change handling.</li>
+</ul>
+<h4>Sound Cleanup</h4>
+<ul>
+<li>Attempted to remove remaining obsolete Sound Analysis integration.</li>
+<li>Full native Sound cleanup remained incomplete because the installed Cider source differed from the expected version.</li>
+</ul>
+<h4>Final cleanup</h4>
+<ul>
+<li>Updated the plugin version to 5.5.1.</li>
+<li>Updated the English changelog.</li>
+<li>Subsequently removed the built-in changelog at the user&#x27;s request.</li>
+<li>Subsequently removed plugin backups at the user&#x27;s request.</li>
+</ul>
+</div></section>
+</main>
+<footer><div class="foot">
+  <span>Maty Bachy · @matybachy</span>
+  <span><a href="https://github.com/matybachy">github.com/matybachy</a> · Vinyl and metal music lover</span>
+</div></footer>
+</div>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+const bar=document.getElementById('progress'),toTop=document.createElement('button');
+toTop.id='toTop';toTop.textContent='↑';toTop.title='Back to top';document.body.appendChild(toTop);
+addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';toTop.classList.toggle('show',h.scrollTop>700)},{passive:true});
+toTop.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
+});
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+document.querySelectorAll('.gallery img,.project img.hero').forEach(img=>img.onclick=()=>{lb.querySelector('img').src=img.src;lb.classList.add('open')});
+lb.onclick=()=>lb.classList.remove('open');
+
+document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('[data-filter]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  document.querySelectorAll('article.project').forEach(a=>{
+    a.style.display=(b.dataset.filter==='all'||(a.dataset.cat||'').includes(b.dataset.filter))?'':'none';
+  });
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open')});
+
+</script>
+</body>
+</html>
