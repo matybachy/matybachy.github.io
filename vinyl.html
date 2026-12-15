@@ -168,6 +168,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .nav-links a.active{color:var(--accent);font-weight:700}
+.artist-group{margin:14px 0}.artist-group summary{cursor:pointer;font-size:1.25rem;font-weight:700;padding:10px 4px}.artist-group summary:hover{color:var(--accent,#f97316)}
 </style>
 </head>
 <body>
@@ -175,7 +176,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 <nav><div class="nav-in">
 <a class="logo" href="index.html">Maty<span>Bachy</span></a>
 <div class="nav-links">
-<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About &amp; vinyl</a><a href="vinyl.html">Vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+<a href="index.html">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html" class="active">About</a><a href="vinyl.html">Vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
 </div></div></nav>
 <main class="wrap">
 <section>
@@ -189,9 +190,32 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 </section>
 <section>
 <h2>The Prague shelf</h2>
+<p><button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=true)">Expand all</button> <button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=false)">Collapse all</button></p>
+<p>Every Linkin Park studio album lives here, from Hybrid Theory to From Zero Deluxe, plus the Unshatter live soundtrack on orange crush vinyl. The Hunting Party is my favourite Linkin Park album (9.8/10) and Meteora beats Hybrid Theory for me — no weak tracks except Nobody's Listening, and Don't Stay is as raw as they ever got. Hybrid Theory still belongs in the 10–20 best metal albums ever, whatever Rolling Stone's list says.</p>
+<details class="artist-group" open><summary>~80 titles</h3><p>51 in Prague, 29 at the second setup. Hard rock, heavy metal, alternative and nu metal, with a soft spot for Czechoslovak Supraphon and Slovak Opus pressings.</p></div>
+  <div class="mini reveal"><h3>Core bands</h3><p>Linkin Park first, then Iron Maiden and Three Days Grace. Around them: Pink Floyd, Dio, Rainbow, Black Sabbath, Scorpions, Guns N' Roses, U2, INXS, Citron and synthpop.</p></div>
+  <div class="mini reveal"><h3>What I check</h3><p>Pressing and cutting details, dynamic range, bonus tracks, remix and remaster differences, BPM. A 180 g sticker means nothing by itself.</p></div>
+</div>
+</section>
+<section>
+<h2>The Prague shelf</h2>
+<p><button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=true)">Expand all</button> <button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=false)">Collapse all</button></p>
+<p>Every Linkin Park studio album lives here, from Hybrid Theory to From Zero Deluxe, plus the Unshatter live soundtrack on orange crush vinyl. The Hunting Party is my favourite Linkin Park album (9.8/10) and Meteora beats Hybrid Theory for me — no weak tracks except Nobody's Listening, and Don't Stay is as raw as they ever got. Hybrid Theory still belongs in the 10–20 best metal albums ever, whatever Rolling Stone's list says.</p>
+<div class="grid">
+<div class="mini reveal"><h3>Linkin Park <span class="meta">(1)</span></summary><div class="grid">
+<div class="mini reveal"><h3>~80 titles</h3><p>51 in Prague, 29 at the second setup. Hard rock, heavy metal, alternative and nu metal, with a soft spot for Czechoslovak Supraphon and Slovak Opus pressings.</p></div>
+  <div class="mini reveal"><h3>Core bands</h3><p>Linkin Park first, then Iron Maiden and Three Days Grace. Around them: Pink Floyd, Dio, Rainbow, Black Sabbath, Scorpions, Guns N' Roses, U2, INXS, Citron and synthpop.</p></div>
+  <div class="mini reveal"><h3>What I check</h3><p>Pressing and cutting details, dynamic range, bonus tracks, remix and remaster differences, BPM. A 180 g sticker means nothing by itself.</p></div>
+</div>
+</section>
+<section>
+<h2>The Prague shelf</h2>
+<p><button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=true)">Expand all</button> <button class="btn ghost" onclick="document.querySelectorAll('.artist-group').forEach(d=>d.open=false)">Collapse all</button></p>
 <p>Every Linkin Park studio album lives here, from Hybrid Theory to From Zero Deluxe, plus the Unshatter live soundtrack on orange crush vinyl. The Hunting Party is my favourite Linkin Park album (9.8/10) and Meteora beats Hybrid Theory for me — no weak tracks except Nobody's Listening, and Don't Stay is as raw as they ever got. Hybrid Theory still belongs in the 10–20 best metal albums ever, whatever Rolling Stone's list says.</p>
 <div class="grid">
 <div class="mini reveal"><h3>Linkin Park – Hybrid Theory</h3><p class="meta">2000</p><p>The debut that defined nu metal for a generation: One Step Closer, Crawling, In the End. In my view one of the 10–20 best metal albums ever, whatever Rolling Stone&#x27;s list says.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Linkin Park <span class="meta">(8)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Linkin Park – Meteora</h3><p class="meta">2003</p><p>My favourite of the early era, ahead of Hybrid Theory: less screamy, no weak tracks except Nobody&#x27;s Listening, and Don&#x27;t Stay is as raw as they ever got. Somewhere I Belong, Numb, Faint.</p></div>
 <div class="mini reveal"><h3>Linkin Park – Minutes to Midnight</h3><p class="meta">2007</p><p>The turn away from nu metal toward alternative rock: What I&#x27;ve Done, Bleed It Out, Given Up. Rick Rubin production, bigger choruses, less rapping.</p></div>
 <div class="mini reveal"><h3>Linkin Park – A Thousand Suns</h3><p class="meta">2010</p><p>The concept album about nuclear fear, built from speeches, interludes and electronics. The Catalyst and Waiting for the End; the most divisive record in the catalogue and one of the most interesting.</p></div>
@@ -200,70 +224,148 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 <div class="mini reveal"><h3>Linkin Park – One More Light</h3><p class="meta">2017</p><p>The pop record, and the most dramatic mastering story on my shelf: CD measures DR5, the vinyl DR11. Heavy and the title track hit differently since Chester&#x27;s death.</p></div>
 <div class="mini reveal"><h3>Linkin Park – From Zero</h3><p class="meta">2024</p><p>The comeback with Emily Armstrong. Deluxe edition. Casualty is my standout track; the vinyl measures DR8 against the digital DR4.</p></div>
 <div class="mini reveal"><h3>Linkin Park – Unshatter (Live in São Paulo)</h3><p class="meta">2025</p><p>Live soundtrack 2LP on orange crush limited vinyl, bought for 909 Kč. Sixteen tracks on the vinyl, no intro or interlude tracks.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Iron Maiden <span class="meta">(4)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Iron Maiden – The Number of the Beast</h3><p class="meta">1982</p><p>Bruce Dickinson&#x27;s debut with the band: Run to the Hills, Hallowed Be Thy Name. 2014 Parlophone 1LP, limited, analogue mastering.</p></div>
 <div class="mini reveal"><h3>Iron Maiden – Powerslave</h3><p class="meta">1984</p><p>Aces High, 2 Minutes to Midnight and the Rime of the Ancient Mariner epic. 40th Anniversary black vinyl edition from 2024.</p></div>
 <div class="mini reveal"><h3>Iron Maiden – Somewhere in Time</h3><p class="meta">1986</p><p>The synth-guitar experiment: Wasted Years, Stranger in a Strange Land, Alexander the Great. 2024 Parlophone remaster.</p></div>
 <div class="mini reveal"><h3>Iron Maiden – Fear of the Dark</h3><p class="meta">1992</p><p>The title track became the live anthem; Be Quick or Be Dead opens at full speed. 25th Anniversary gatefold remastered 2LP, Parlophone 2017.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Pink Floyd <span class="meta">(3)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Pink Floyd – The Dark Side of the Moon</h3><p class="meta">1973</p><p>The studio landmark: Time, Money, Us and Them. The 2016 Grundman remasters give a real but modest dynamic advantage.</p></div>
 <div class="mini reveal"><h3>Pink Floyd – Wish You Were Here</h3><p class="meta">1975</p><p>Shine On You Crazy Diamond framing the title track and Have a Cigar. The album about absence that still sounds like a single piece.</p></div>
 <div class="mini reveal"><h3>Pink Floyd – The Wall</h3><p class="meta">1979</p><p>The double-album rock opera: Another Brick in the Wall, Comfortably Numb. Comparing the 2016 and 2025 editions is still on my list.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Black Sabbath <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Black Sabbath – Paranoid</h3><p class="meta">1970</p><p>War Pigs, Iron Man, Paranoid: the blueprint for heavy metal in eight tracks.</p></div>
 <div class="mini reveal"><h3>Black Sabbath – Heaven and Hell</h3><p class="meta">1980</p><p>The Dio era begins: Neon Knights and the title track. Supraphon Czechoslovak pressing, moved to Prague.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Ozzy Osbourne <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Ozzy Osbourne – Blizzard of Ozz</h3><p class="meta">1980</p><p>Crazy Train and Mr. Crowley, with Randy Rhoads rewriting what a metal guitarist could do.</p></div>
 <div class="mini reveal"><h3>Ozzy Osbourne – No More Tears</h3><p class="meta">1991</p><p>2LP. The title track&#x27;s bassline and Mama, I&#x27;m Coming Home; Ozzy&#x27;s early-90s peak with Zakk Wylke.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Dio <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Dio – Holy Diver</h3><p class="meta">1983</p><p>Rainbow in the Dark, Stand Up and Shout, the title track. Ronnie James Dio&#x27;s solo debut and still the reference point.</p></div>
 <div class="mini reveal"><h3>Dio – The Last in Line</h3><p class="meta">1984</p><p>We Rock and the title track; the follow-up that kept the standard of the debut.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Rainbow <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Rainbow – Down to Earth</h3><p class="meta">1979</p><p>The Graham Bonnet era: Since You Been Gone and All Night Long, pop hooks over hard rock muscle.</p></div>
 <div class="mini reveal"><h3>Rainbow – The Best of Rainbow</h3><p class="meta">1981</p><p>2LP, 16 tracks across the Dio, Bonnet and Joe Lynn Turner eras, from All Night Long to Starstruck. Bought in London for £10.</p></div>
+</div></details>
+<details class="artist-group" open><summary>AC/DC <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>AC/DC – Highway to Hell</h3><p class="meta">1979</p><p>Bon Scott&#x27;s last album: the title track, Girls Got Rhythm, Touch Too Much.</p></div>
 <div class="mini reveal"><h3>AC/DC – Back in Black</h3><p class="meta">1980</p><p>Brian Johnson&#x27;s debut and one of the best-selling albums ever: Hells Bells, You Shook Me All Night Long, the title track.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Guns N&#x27; Roses <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Guns N&#x27; Roses – Appetite for Destruction</h3><p class="meta">1987</p><p>Welcome to the Jungle, Sweet Child o&#x27; Mine, Paradise City. European 180 g gatefold reissue, 1LP.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Helloween <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Helloween – Keeper of the Seven Keys Part I</h3><p class="meta">1987</p><p>Power metal&#x27;s founding document: Future World, Halloween. The BMG/Sanctuary 2015 reissues measure DR9 against DR11–12 on originals, so the vinyl advantage here is minimal.</p></div>
 <div class="mini reveal"><h3>Helloween – Keeper of the Seven Keys Part II</h3><p class="meta">1988</p><p>I Want Out, Eagle Fly Free, the Keeper of the Seven Keys epic. Same reissue mastering caveat as Part I.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Europe <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Europe – The Final Countdown</h3><p class="meta">1986</p><p>The synth riff everyone knows, plus Rock the Night and Carrie. Swedish arena rock at its peak.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Def Leppard <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Def Leppard – Hysteria</h3><p class="meta">1987</p><p>Pour Some Sugar on Me, Love Bites, Animal. The Supraphon 1LP squeezes ~31 minutes per side, far past the safe limit, so the cut is quiet with reduced bass; the 2017 2LP is the fix.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Scorpions <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Scorpions – Love at First Sting</h3><p class="meta">1984</p><p>Rock You Like a Hurricane and Still Loving You: the album that made them global.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Deep Purple <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Deep Purple – Machine Head</h3><p class="meta">1972</p><p>Smoke on the Water, Highway Star, Lazy. A new pressing; the riff is the least interesting thing on it.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Led Zeppelin <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Led Zeppelin – Led Zeppelin IV</h3><p class="meta">1971</p><p>Black Dog, Rock and Roll, Stairway to Heaven, When the Levee Breaks. No title, no name on the sleeve, nothing to prove.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Van Halen <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Van Halen – 5150</h3><p class="meta">1986</p><p>The Sammy Hagar era begins: Why Can&#x27;t This Be Love, Dreams. Supraphon Czechoslovak pressing.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Accept <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Accept – Balls to the Wall</h3><p class="meta">1983</p><p>German metal at its most direct: the title track and London Leatherboys. Music On Vinyl 180 g black 1LP.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Three Days Grace <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Three Days Grace – Life Starts Now</h3><p class="meta">2009</p><p>Break, The Good Life, Lost in You. One of my three core bands; Transit of Venus is still my favourite of theirs, ahead of Alienation.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Evanescence <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Evanescence – Fallen</h3><p class="meta">2003</p><p>Bring Me to Life and My Immortal. 20th Anniversary Deluxe gatefold 2LP on Craft, black vinyl.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Green Day <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Green Day – American Idiot</h3><p class="meta">2004</p><p>The punk rock opera: Boulevard of Broken Dreams, Wake Me Up When September Ends. 20th Anniversary red/black splatter; vinyl DR12 against digital DR5, one of the largest gaps I own.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Avril Lavigne <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Avril Lavigne – Let Go</h3><p class="meta">2002</p><p>Complicated, Sk8er Boi, I&#x27;m with You. 2024 turquoise 2LP reissue, standard edition.</p></div>
 <div class="mini reveal"><h3>Avril Lavigne – Under My Skin</h3><p class="meta">2004</p><p>My Happy Ending, Nobody&#x27;s Home. 20th Anniversary grey and black marble 1LP.</p></div>
+</div></details>
+<details class="artist-group" open><summary>U2 <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>U2 – The Joshua Tree</h3><p class="meta">1987</p><p>Where the Streets Have No Name, With or Without You. The 2017 vinyl measures the same DR10 as digital; the benefit is the 2LP format and bass reproduction.</p></div>
 <div class="mini reveal"><h3>U2 – All That You Can&#x27;t Leave Behind</h3><p class="meta">2000</p><p>Beautiful Day, Stuck in a Moment, Elevation. The 2LP is believed to be the 2020 20th Anniversary edition, 12 tracks ending with The Ground Beneath Her Feet.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Boston <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Boston – Third Stage</h3><p class="meta">1986</p><p>Amanda and We&#x27;re Ready; Tom Scholz&#x27;s perfectionism in gatefold form. 1986 MCA Records European gatefold LP.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Foreigner <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Foreigner – 4</h3><p class="meta">1981</p><p>Urgent, Waiting for a Girl Like You, Juke Box Hero. Arena rock produced to within an inch of its life, in a good way.</p></div>
 <div class="mini reveal"><h3>Foreigner – Agent Provocateur</h3><p class="meta">1984</p><p>I Want to Know What Love Is and That Was Yesterday; the ballad that swallowed the band&#x27;s identity.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Citron <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Citron – Plní energie</h3><p class="meta">1986</p><p>Czech heavy metal from Ostrava, original-era pressing. Radim Pařízek&#x27;s band at full power.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Elán <span class="meta">(3)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Elán – Hodina slovenčiny</h3><p class="meta">1985</p><p>Slovak pop-rock institution; original Opus edition.</p></div>
 <div class="mini reveal"><h3>Elán – Elán 3</h3><p class="meta">1983</p><p>Original Opus edition from the band&#x27;s classic run.</p></div>
 <div class="mini reveal"><h3>Elán – Nie sme zlí</h3><p class="meta">1982</p><p>Original Opus edition; early Elán before the stadium years.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Limahl <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Limahl – Colour All My Days</h3><p class="meta">1986</p><p>The Kajagoogoo singer solo; synthpop shelf, moved from the second collection to Prague.</p></div>
-</div>
+</div></details>
 </section>
 <section>
 <h2>The second shelf</h2>
 <p>The rest of the collection lives with the Sony reference setup. The named titles are below; the remaining records there are older Supraphon and Jugoton pressings from the original family collection.</p>
-<div class="grid">
+<details class="artist-group" open><summary>AC/DC <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>AC/DC – High Voltage</h3><p class="meta">1976</p><p>The international debut compilation: It&#x27;s a Long Way to the Top with bagpipes. Stays at the second setup.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Kiss <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Kiss – Lick It Up</h3><p class="meta">1983</p><p>The unmasked era begins; the title track is the anthem.</p></div>
+</div></details>
+<details class="artist-group" open><summary>INXS <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>INXS – X</h3><p class="meta">1990</p><p>Suicide Blonde, Disappear, By My Side. Michael Hutchence at his peak.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Deep Purple <span class="meta">(2)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Deep Purple – Perfect Strangers</h3><p class="meta">1984</p><p>The classic line-up reunion: Knocking at Your Back Door and the title track.</p></div>
 <div class="mini reveal"><h3>Deep Purple – The House of Blue Light</h3><p class="meta">1987</p><p>Bad Attitude and Call of the Wild; the reunion&#x27;s harder, stranger second chapter.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Dio <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Dio – Lock Up the Wolves</h3><p class="meta">1990</p><p>The Rowan Robertson era; Wild One and the title track.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Alice Cooper <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Alice Cooper – Trash</h3><p class="meta">1989</p><p>Poison and House of Fire: the glam-metal comeback, written with half of late-80s rock royalty.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Alphaville <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Alphaville – Forever Young</h3><p class="meta">1984</p><p>Big in Japan and the title track; German synthpop that never aged.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Slade <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Slade – Slayed?</h3><p class="meta">1972</p><p>Mama Weer All Crazee Now and Gudbuy T&#x27;Jane; glam rock with real muscle.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Dire Straits <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Dire Straits – Money for Nothing</h3><p class="meta">1988</p><p>The compilation: Sultans of Swing, Brothers in Arms, the title track. Kept at the Sony reference setup until the speaker upgrade.</p></div>
+</div></details>
+<details class="artist-group" open><summary>David Lee Roth <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>David Lee Roth – A Little Ain&#x27;t Enough</h3><p class="meta">1991</p><p>The Jason Becker album: guitar playing that still sounds impossible.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Jon Bon Jovi <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Jon Bon Jovi – Blaze of Glory</h3><p class="meta">1990</p><p>The Young Guns II soundtrack: Blaze of Glory and Santa Fe, with Jeff Beck on guitar.</p></div>
+</div></details>
+<details class="artist-group" open><summary>ZZ Top <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>ZZ Top – Recycler</h3><p class="meta">1990</p><p>The synths-and-guitars era: Doubleback, My Head&#x27;s in Mississippi.</p></div>
+</div></details>
+<details class="artist-group" open><summary>The Beatles <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>The Beatles – Abbey Road</h3><p class="meta">1969</p><p>Come Together, Something, the side-two medley. Gramofonový klub pressing from 1972, kept at the second setup.</p></div>
+</div></details>
+<details class="artist-group" open><summary>Hans Zimmer <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Hans Zimmer – The World of Hans Zimmer</h3><p class="meta">2019</p><p>Orchestral re-recordings of the film themes; the test record for the Sony system.</p></div>
-</div>
+</div></details>
 </section>
 <section>
 <h2>Two setups</h2>
