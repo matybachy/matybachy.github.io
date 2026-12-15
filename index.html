@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Maty Bachy — Minecraft graphics mods for Vulkan, shader packs and NVIDIA DLSS. Opal Compat, Super Resolution VMR and ArgentumForge.">
+<meta name="description" content="Maty Bachy builds Minecraft graphics mods — shader packs on Vulkan, DLSS upscaling, legacy rendering — and collects rock and metal on vinyl.">
 <title>Maty Bachy — Minecraft Graphics Mods</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -167,25 +167,23 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 ::selection{background:rgba(255,122,69,.45)}
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.links a.active{color:var(--accent);font-weight:700}
 </style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
 <nav><div class="nav-in">
-  <a class="logo" href="#top">Maty Bachy<span>.</span></a>
-  <div class="nav-links">
-    <a href="#projects">Projects</a><a href="#deep">Deep dive</a><a href="#guide">Guide</a><a href="#roadmap">Roadmap</a><a href="#skills">Skills</a><a href="#more">More work</a><a href="#music">Vinyl</a><a href="#about">About</a>
-    <a href="https://github.com/matybachy">GitHub</a>
-  </div>
-</div></nav>
-
-<div class="wrap" id="top">
+<a class="logo" href="index.html">Maty<span>Bachy</span></a>
+<div class="links">
+<a href="index.html" class="active">Home</a><a href="projects.html">Projects</a><a href="guide.html">Guide</a><a href="about.html">About &amp; vinyl</a><a class="gh" href="https://github.com/matybachy">GitHub</a>
+</div></div></nav>
+<main class="wrap">
 <header>
   <div class="eyebrow">@matybachy · Prague</div>
   <h1>Minecraft graphics,<br><span class="grad">pushed further.</span></h1>
   <p class="lead">I build <strong>Java mods that bring shader packs, Vulkan rendering and NVIDIA DLSS</strong> to Minecraft — the kind of graphics work the game was never designed for. Off the keyboard: vinyl records, metal, and an unhealthy interest in mastering and pressings.</p>
   <div class="actions">
-    <a class="btn primary" href="#projects">View projects</a>
+    <a class="btn primary" href="projects.html">View projects</a>
     <a class="btn" href="https://github.com/matybachy">GitHub profile</a>
   </div>
   <div class="stats">
@@ -196,326 +194,16 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
   </div>
 </header>
 
-<div class="marquee" aria-hidden="true"><div><span>VULKAN <b>✦</b> SHADER PACKS <b>✦</b> DLSS <b>✦</b> NEOFORGE <b>✦</b> JAVA <b>✦</b> DISTANT HORIZONS <b>✦</b> CREATE <b>✦</b> MEKANISM <b>✦</b> FORGE 1.8.9 <b>✦</b> VINYL <b>✦</b> LINKIN PARK <b>✦</b> QML <b>✦</b> RUST <b>✦</b></span><span>VULKAN <b>✦</b> SHADER PACKS <b>✦</b> DLSS <b>✦</b> NEOFORGE <b>✦</b> JAVA <b>✦</b> DISTANT HORIZONS <b>✦</b> CREATE <b>✦</b> MEKANISM <b>✦</b> FORGE 1.8.9 <b>✦</b> VINYL <b>✦</b> LINKIN PARK <b>✦</b> QML <b>✦</b> RUST <b>✦</b></span></div></div>
+<div class="marquee" aria-hidden="true"><div><span>VULKAN <b>✦</b> SHADER PACKS <b>✦</b> DLSS <b>✦</b> NEOFORGE <b>✦</b> JAVA <b>✦</b> DISTANT HORIZONS <b>✦</b> CREATE <b>✦</b> MEKANISM <b>✦</b> FORGE 1.8.9 <b>✦</b> VINYL <b>✦</b> LINKIN PARK <b>✦</b> WINDOWS <b>✦</b> RUST <b>✦</b></span><span>VULKAN <b>✦</b> SHADER PACKS <b>✦</b> DLSS <b>✦</b> NEOFORGE <b>✦</b> JAVA <b>✦</b> DISTANT HORIZONS <b>✦</b> CREATE <b>✦</b> MEKANISM <b>✦</b> FORGE 1.8.9 <b>✦</b> VINYL <b>✦</b> LINKIN PARK <b>✦</b> WINDOWS <b>✦</b> RUST <b>✦</b></span></div></div>
+
 <section id="projects">
-  <div class="sec-head"><h2>Featured projects</h2><p>Real status, no marketing: if something is alpha or an experiment, it says so.</p></div>
-
-  <div class="filterbar">
-<button class="tab active" data-filter="all">All</button>
-<button class="tab" data-filter="downloadable">Downloadable</button>
-<button class="tab" data-filter="alpha">Alpha</button>
-<button class="tab" data-filter="experiment">Experiment</button>
-</div>
-<article class="project reveal" data-cat="downloadable alpha">
-    <img class="hero" src="https://github.com/user-attachments/assets/68c7d665-9f54-4949-aff9-34d2304b9228" alt="Minecraft with a shader pack running through Opal Compat">
-    <div class="p-body">
-      <div class="p-top"><h3>Opal Compat</h3><span class="badge alpha">Alpha</span></div>
-      <p class="tagline">OptiFine and Iris shader packs, running on Vulkan.</p>
-      <p>Opal Compat runs OptiFine- and Iris-format shader packs on <strong>VulkanMod Reforged</strong> for Minecraft 1.21.1 with NeoForge, and makes Opal Shaders, Vectors, Distant Horizons, Create and Mekanism work with it. Client-side only. It is alpha software, tested mainly on one GPU — an RTX 5060 Ti — and a handful of shader packs, so expect bugs.</p>
-      <div class="cols">
-        <div>
-          <h4>What it does</h4>
-          <ul>
-            <li>Draws shader packs on Vulkan: G-buffers, shadow maps, deferred and composite passes, compute programs and custom textures.</li>
-            <li>Switches packs in game without a restart — and falls back to plain VulkanMod Reforged with a visible error if a pack fails.</li>
-            <li>Draws Distant Horizons LODs through the pack, and Create and Mekanism with pack lighting.</li>
-            <li>One settings screen: VulkanMod Reforged video settings gain a Shaders group, pack list and searchable pack settings.</li>
-            <li>Works around crashes in other mods, and fixes terrain sections that would otherwise render only partially.</li>
-          </ul>
-        </div>
-        <div class="spec"><h4>Requirements</h4><dl>
-          <dt>Minecraft</dt><dd>1.21.1, NeoForge 21.1.x</dd>
-          <dt>Java</dt><dd>21</dd>
-          <dt>VulkanMod</dt><dd>Reforged 0.3.5-ALPHA+1.21.1</dd>
-          <dt>Optional</dt><dd>Opal Shaders, Vectors, Distant Horizons 3.3.3, Create, Mekanism</dd>
-          <dt>Side</dt><dd>Client only</dd>
-        </dl></div>
-      </div>
-      <div class="tags"><span class="tag">Java</span><span class="tag">NeoForge</span><span class="tag">Vulkan</span><span class="tag">Shaders</span><span class="tag">Distant Horizons</span></div>
-      <div class="p-actions">
-        <a class="btn primary" href="https://github.com/matybachy/opal-shaders-compat/releases">Download</a>
-        <a class="btn" href="https://github.com/matybachy/opal-shaders-compat">GitHub</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="project reveal" data-cat="alpha">
-    <img class="hero" src="https://github.com/user-attachments/assets/d2388fc8-2270-450c-b9fb-51181630239f" alt="Minecraft upscaled with DLSS by Super Resolution VMR">
-    <div class="p-body">
-      <div class="p-top"><h3>Super Resolution VMR</h3><span class="badge alpha">Alpha</span></div>
-      <p class="tagline">NVIDIA DLSS Super Resolution for Minecraft on Vulkan.</p>
-      <p>DLSS renders the world at a lower resolution and reconstructs a sharper, full-size image, so the game can run faster without looking soft. Super Resolution VMR brings that to VulkanMod Reforged on Minecraft 1.21.1 NeoForge — with and without Opal Compat shader packs. Nothing of VulkanMod Reforged or Opal Compat is patched or copied; the mod hooks them with mixins and reflection.</p>
-      <div class="cols">
-        <div>
-          <h4>How it works</h4>
-          <ul>
-            <li>Sub-pixel camera jitter each frame, plus motion vectors and depth computed for DLSS.</li>
-            <li>Near and far terrain depth combined, so Distant Horizons scenery upscales correctly too.</li>
-            <li>Texture mip bias matched to the render scale, keeping the image sharp at low scales.</li>
-            <li>Render-scale presets per DLSS mode: Quality 65%, Balanced 60%, Performance 50%, Ultra Performance 33%.</li>
-            <li>Any failure turns DLSS off for the session and leaves the frame to VulkanMod Reforged.</li>
-          </ul>
-          <p class="note">Tested on an RTX 5060 Ti in Performance mode, 1280×720 upscaled to 2560×1440. Other GPUs, packs and settings are untried, and there is no downloadable jar yet — it is built from source.</p>
-        </div>
-        <div class="spec"><h4>Requirements</h4><dl>
-          <dt>Minecraft</dt><dd>1.21.1, NeoForge 21.1</dd>
-          <dt>VulkanMod</dt><dd>Reforged 0.3.5-ALPHA+1.21.1</dd>
-          <dt>GPU</dt><dd>NVIDIA GeForce RTX</dd>
-          <dt>OS</dt><dd>Windows x64</dd>
-          <dt>Optional</dt><dd>Opal Compat 0.5.0-alpha+</dd>
-        </dl></div>
-      </div>
-      <div class="tags"><span class="tag">Java</span><span class="tag">NeoForge</span><span class="tag">Vulkan</span><span class="tag">DLSS</span><span class="tag">NVIDIA NGX</span></div>
-      <div class="p-actions">
-        <a class="btn" href="https://github.com/matybachy/Super-resolution-neoforge-vulkan">GitHub</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="project reveal" data-cat="experiment">
-    <div class="code-panel" aria-hidden="true"><pre><span class="c">// ArgentumForge — everything is opt-in</span>
-<span class="k">enableExperimentalRenderer</span> = <span class="s">false</span>  <span class="c">// vanilla, unchanged</span>
-<span class="k">terrainMode</span> = <span class="s">"integrated"</span>
-<span class="c">// no Mixin · no coremod · plain Forge</span></pre></div>
-    <div class="p-body">
-      <div class="p-top"><h3>ArgentumForge</h3><span class="badge exp">Experiment</span></div>
-      <p class="tagline">Argentum rendering ideas, ported to legacy Forge 1.8.9.</p>
-      <p>An experimental Forge 1.8.9 / Java 8 port of Argentum rendering ideas, built as a separate mod. Every rendering change is opt-in behind one master switch — with it off, the vanilla renderer runs completely unchanged. It is plain Forge with events and reflection only: no Mixin, no coremod, so it does not compete with Mixin-based clients.</p>
-      <div class="cols">
-        <div>
-          <h4>Inside</h4>
-          <ul>
-            <li>An integrated terrain path: worker threads compile sections from immutable snapshots instead of live chunks.</li>
-            <li>Second-stage culling of section layers against the camera.</li>
-            <li>Optional distance culling for tile entities, living and non-living entities, dropped items and particles.</li>
-            <li>Optional cloud and weather renderers, plus in-game and video-settings screens.</li>
-            <li>OptiFine, FeatherOpt and Dawn Client detected at runtime, without class linkage.</li>
-          </ul>
-          <p class="note">Honest status: the build passes 15 unit tests, but this Mixin-free revision has not been run in Minecraft yet and is untested with Dawn, FeatherOpt and OptiFine. It does not reach full upstream Argentum parity.</p>
-        </div>
-        <div class="spec"><h4>Requirements</h4><dl>
-          <dt>Minecraft</dt><dd>Forge 1.8.9</dd>
-          <dt>Java</dt><dd>8 (JDK 8 to build)</dd>
-          <dt>Renderer</dt><dd>Opt-in, off by default</dd>
-          <dt>Tests</dt><dd>15 unit tests passing</dd>
-          <dt>Status</dt><dd>Experimental port</dd>
-        </dl></div>
-      </div>
-      <div class="tags"><span class="tag">Java 8</span><span class="tag">Forge 1.8.9</span><span class="tag">Rendering</span><span class="tag">LWJGL 2</span></div>
-      <div class="p-actions">
-        <a class="btn" href="https://github.com/matybachy/argentumforge-port">GitHub</a>
-      </div>
-    </div>
-  </article>
-</section>
-
-
-<section id="deep">
-  <div class="sec-head"><h2>How it fits together</h2><p>Two of the mods are designed as one stack, not as isolated experiments.</p></div>
-  <div class="panel reveal">
-    <div class="flow">
-      <div class="node"><b>VulkanMod Reforged</b><span>Minecraft rendered with Vulkan instead of OpenGL</span></div>
-      <div class="arrow">→</div>
-      <div class="node"><b>Opal Compat</b><span>OptiFine / Iris shader packs drawn on that Vulkan renderer</span></div>
-      <div class="arrow">→</div>
-      <div class="node"><b>Super Resolution VMR</b><span>DLSS reconstructs the final 1440p image</span></div>
-    </div>
-    <p>That chain is the point: shader packs were built for OpenGL, VulkanMod replaces the renderer, and DLSS needs depth, motion vectors and jitter that neither of them was designed to hand over. Each project fills one gap in that pipeline — and each one fails safely back to the layer below it when something goes wrong.</p>
-  </div>
-
-  <div class="about" style="margin-top:18px">
-    <div class="panel reveal">
-      <h3>DLSS modes in Super Resolution VMR</h3>
-      <table>
-        <tr><th>Mode</th><th>Render scale</th><th>At 1440p output</th></tr>
-        <tr><td>Quality</td><td>65%</td><td>1664 × 936 rendered</td></tr>
-        <tr><td>Balanced</td><td>60%</td><td>1536 × 864 rendered</td></tr>
-        <tr><td>Performance</td><td>50%</td><td>1280 × 720 rendered</td></tr>
-        <tr><td>Ultra Performance</td><td>33%</td><td>853 × 480 rendered</td></tr>
-      </table>
-      <p>Choosing a mode sets the matching render scale automatically, and DLSS picks the mode that fits a manually chosen scale. With a shader pack, the pack's own TAA should be turned off — DLSS does that job, and the two would jitter the picture against each other.</p>
-    </div>
-    <div class="panel reveal">
-      <h3>Compatibility, honestly</h3>
-      <table>
-        <tr><th>Project</th><th>Works with</th><th>Watch out</th></tr>
-        <tr><td>Opal Compat</td><td>Distant Horizons, Create, Mekanism, Opal Shaders, Vectors</td><td>Exact VulkanMod and Distant Horizons versions required</td></tr>
-        <tr><td>Super Resolution VMR</td><td>With or without Opal Compat shader packs</td><td>Windows + NVIDIA RTX only; build from source</td></tr>
-        <tr><td>ArgentumForge</td><td>Plain Forge, no Mixin clients conflict</td><td>Current revision not yet run in game</td></tr>
-      </table>
-      <p>Version pins are deliberate: these mods hook deep rendering internals, so refusing an untested version beats crashing a world.</p>
-    </div>
-  </div>
-
-  <div class="gallery" style="margin-top:18px">
-    <img class="reveal" src="https://github.com/user-attachments/assets/11f1a98c-5886-470a-96a3-3c9af00a06de" alt="Opal Compat banner artwork">
-    <img class="reveal" src="https://github.com/user-attachments/assets/ddcc9bdd-49e3-457b-b61e-8071270d50a9" alt="Super Resolution VMR banner artwork">
-  </div>
-</section>
-
-<section id="skills">
-  <div class="sec-head"><h2>Skills &amp; toolbox</h2><p>What the projects above actually required.</p></div>
+  <div class="sec-head"><h2>Featured projects</h2><p>Real status, no marketing: if something is alpha or an experiment, it says so. Open a project for the full story.</p></div>
   <div class="grid">
-    <div class="mini reveal"><h3>Java &amp; Minecraft internals</h3><p>NeoForge and legacy Forge modding, mixins and reflection, bytecode and JAR patching of other mods when no fixed release exists, Gradle builds from Java 8 to Java 21.</p><div class="tags"><span class="tag">Java 8–21</span><span class="tag">NeoForge</span><span class="tag">Forge</span><span class="tag">Mixin</span><span class="tag">Gradle</span></div></div>
-    <div class="mini reveal"><h3>Graphics programming</h3><p>Vulkan rendering pipelines, shader pack formats (OptiFine/Iris), G-buffers, shadow maps, compute passes, DLSS integration with motion vectors, depth and temporal jitter.</p><div class="tags"><span class="tag">Vulkan</span><span class="tag">GLSL</span><span class="tag">DLSS</span><span class="tag">Rendering</span></div></div>
-    <div class="mini reveal"><h3>Servers &amp; modpacks</h3><p>Running a NeoForge SMP with 500+ mods and a Paper BedWars server built from scratch — compatibility debugging at a scale where one bad mod can take the whole pack down.</p><div class="tags"><span class="tag">Paper</span><span class="tag">SMP admin</span><span class="tag">500+ mods</span></div></div>
-    <div class="mini reveal"><h3>Desktop &amp; Windows</h3><p>Qt/QML desktop widgets, Windows 11 shell integration such as a modern WinRAR context-menu shim, PowerShell tooling and deep application customisation.</p><div class="tags"><span class="tag">QML</span><span class="tag">C++</span><span class="tag">PowerShell</span><span class="tag">Windows 11</span></div></div>
-    <div class="mini reveal"><h3>Web &amp; app tweaks</h3><p>JavaScript and CSS plugins for the Cider music client, alternative Discord clients, Rust tooling, and this portfolio — one hand-written HTML file, no framework.</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Rust</span><span class="tag">HTML</span></div></div>
-    <div class="mini reveal"><h3>Audio &amp; vinyl</h3><p>Two turntable setups, cartridge and pressing comparisons, mastering and dynamic-range analysis across editions — the same attention to detail, applied to records instead of renderers.</p><div class="tags"><span class="tag">Vinyl</span><span class="tag">Mastering</span><span class="tag">Pressings</span></div></div>
-  </div>
-
-  <div class="about" style="margin-top:18px">
-    <div class="panel reveal">
-      <h3>Timeline</h3>
-      <div class="timeline">
-        <div><b>ArgentumForge</b><span>Oct 2026</span><p>Legacy Forge 1.8.9 rendering experiment begins.</p></div>
-        <div><b>Opal Compat</b><span>Nov 2026</span><p>Shader packs on VulkanMod Reforged, with Distant Horizons, Create and Mekanism support.</p></div>
-        <div><b>Super Resolution VMR</b><span>Nov 2026</span><p>DLSS upscaling layered on top of the Vulkan pipeline.</p></div>
-        <div><b>Cider plugin v5.5.1</b><span>Dec 2026</span><p>Animated artwork, Custom EDM lyrics and instrumental countdown in one plugin.</p></div>
-        <div><b>This portfolio</b><span>Dec 2026</span><p>Everything above, in one place.</p></div>
-      </div>
-    </div>
-    <div class="panel reveal">
-      <h3>Questions people ask</h3>
-      <details><summary>Is Opal Compat stable?</summary><p>It is alpha. It runs and is downloadable, but it has mainly been tested on one GPU and a handful of shader packs. Exact dependency versions are required on purpose.</p></details>
-      <details><summary>Can I download Super Resolution VMR?</summary><p>Not yet — there is no jar to download, it is built from source. It also needs Windows and an NVIDIA RTX card, because that is where DLSS runs.</p></details>
-      <details><summary>Does ArgentumForge replace my renderer?</summary><p>Only if you turn it on. The master switch defaults to off, and with it off the vanilla renderer runs unchanged.</p></details>
-      <details><summary>Why Minecraft graphics?</summary><p>Because it is a perfect stress test: a Java game, thousands of mods, shader packs written for a different graphics API — and players who notice every frame.</p></details>
-    </div>
+    <div class="mini reveal"><h3>Opal Compat</h3><p>OptiFine and Iris shader packs running on Vulkan, with Distant Horizons, Create and Mekanism support.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">Downloadable</span></div><p><a class="btn" href="opal-compat.html">Read more</a></p></div>
+    <div class="mini reveal"><h3>Super Resolution VMR</h3><p>NVIDIA DLSS Super Resolution for Minecraft on Vulkan — render lower, reconstruct sharper.</p><div class="tags"><span class="tag">Alpha</span><span class="tag">RTX only</span></div><p><a class="btn" href="super-resolution-vmr.html">Read more</a></p></div>
+    <div class="mini reveal"><h3>ArgentumForge</h3><p>Argentum rendering ideas ported to legacy Forge 1.8.9, opt-in and off by default.</p><div class="tags"><span class="tag">Experiment</span><span class="tag">Java 8</span></div><p><a class="btn" href="argentumforge.html">Read more</a></p></div>
   </div>
 </section>
-
-
-<section id="guide">
-  <div class="sec-head"><h2>Getting started</h2><p>Which project should you try first, and what does it need?</p></div>
-  <div class="panel reveal">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="t-opal">Opal Compat</button>
-      <button class="tab" data-tab="t-dlss">Super Resolution VMR</button>
-      <button class="tab" data-tab="t-arg">ArgentumForge</button>
-    </div>
-    <div class="tab-panel active" id="t-opal">
-      <ol class="steps">
-        <li><b>Install the base.</b> Minecraft 1.21.1 with NeoForge 21.1.x, Java 21, and exactly VulkanMod Reforged <code>0.3.5-ALPHA+1.21.1</code> — other versions are refused on purpose.</li>
-        <li><b>Add Opal Compat.</b> Download the jar from GitHub Releases and put it in your <code>mods</code> folder. Remove old <code>vitrailvk</code> and <code>vitrailbridge</code> jars if you have them.</li>
-        <li><b>Add a shader pack.</b> Put at least one OptiFine/Iris-format pack in <code>shaderpacks</code> before the first launch, otherwise turning a pack on needs a restart.</li>
-        <li><b>Optional, recommended:</b> FerriteCore for large mod sets; Distant Horizons exactly 3.3.3, Create 6.0.10 and Mekanism 10.7.19 are the tested versions.</li>
-        <li><b>Switch packs in game.</b> Use the Shaders group in video settings. If a pack fails, the game falls back safely and shows the error instead of crashing.</li>
-      </ol>
-    </div>
-    <div class="tab-panel" id="t-dlss">
-      <ol class="steps">
-        <li><b>Check the hardware.</b> Windows x64 and an NVIDIA GeForce RTX card — DLSS runs nowhere else, and elsewhere the mod simply stands aside.</li>
-        <li><b>Build it.</b> There is no jar to download yet, so the mod is built from source and the jar goes into <code>mods</code> next to VulkanMod Reforged.</li>
-        <li><b>Turn DLSS on.</b> In VulkanMod Reforged video settings, open the DLSS page, enable DLSS and pick a mode — Quality, Balanced, Performance or Ultra Performance sets the render scale for you.</li>
-        <li><b>With shader packs,</b> turn the pack's own TAA off. DLSS does temporal reconstruction itself, and two systems jittering against each other blur the image.</li>
-        <li><b>Know the limits.</b> Tested on an RTX 5060 Ti at 1280×720 → 2560×1440. If anything fails, DLSS switches off for the session and the game keeps running.</li>
-      </ol>
-    </div>
-    <div class="tab-panel" id="t-arg">
-      <ol class="steps">
-        <li><b>Build with JDK 8.</b> Forge 1.8.9 tooling does not run on newer Java: <code>./gradlew setupDecompWorkspace</code>, then <code>./gradlew build</code>.</li>
-        <li><b>Install the jar</b> from <code>build/libs</code> into a Forge 1.8.9 <code>mods</code> folder. Nothing changes yet — the renderer is off by default.</li>
-        <li><b>Opt in deliberately.</b> Set <code>enableExperimentalRenderer</code> and try <code>terrainMode=integrated</code>; the legacy overlay mode exists only for comparison.</li>
-        <li><b>Run the smoke test</b> with <code>./gradlew runClient -PsmokeTest</code> to check terrain counters and the restore-to-vanilla path automatically.</li>
-        <li><b>Expect an experiment.</b> 15 unit tests pass, but this revision has not been run in Minecraft yet and is untested with Dawn, FeatherOpt and OptiFine.</li>
-      </ol>
-    </div>
-  </div>
-
-  <div class="kv" style="margin-top:18px">
-    <div class="mini reveal"><h3>Project maturity</h3>
-      <p>Opal Compat — usable alpha</p><div class="meter"><i style="width:62%"></i></div>
-      <p>Super Resolution VMR — early alpha</p><div class="meter"><i style="width:45%"></i></div>
-      <p>ArgentumForge — experiment</p><div class="meter"><i style="width:30%"></i></div>
-      <p>Bars are a rough self-assessment, not a benchmark.</p></div>
-    <div class="mini reveal"><h3>Design principles</h3><ul>
-      <li>Fail safely: fall back to vanilla or the layer below, never take the world down.</li>
-      <li>Pin exact versions where internals are hooked.</li>
-      <li>Opt-in by default for experimental rendering.</li>
-      <li>Honest status labels — alpha means alpha.</li></ul></div>
-    <div class="mini reveal"><h3>Troubleshooting first steps</h3><ul>
-      <li>Wrong VulkanMod version? Opal Compat refuses it by design — match <code>0.3.5-ALPHA+1.21.1</code>.</li>
-      <li>Pack will not turn on? Make sure a pack was in <code>shaderpacks</code> at launch.</li>
-      <li>Blurry DLSS image? Turn the shader pack's TAA off.</li>
-      <li>Anything else: the log says what happened and why a feature stood down.</li></ul></div>
-  </div>
-</section>
-
-<section id="roadmap">
-  <div class="sec-head"><h2>Roadmap</h2><p>Where each project goes next — plans, not promises.</p></div>
-  <div class="grid">
-    <div class="mini reveal"><h3>Opal Compat</h3><ul>
-      <li>Broader shader-pack and GPU testing beyond one RTX card.</li>
-      <li>Verify the OpenGL-side features in game, not only statically.</li>
-      <li>Keep pace with VulkanMod Reforged and Distant Horizons releases.</li></ul></div>
-    <div class="mini reveal"><h3>Super Resolution VMR</h3><ul>
-      <li>A downloadable jar, so trying DLSS does not require building from source.</li>
-      <li>More GPUs, packs and render scales tested.</li>
-      <li>Before/after comparisons at each DLSS mode.</li></ul></div>
-    <div class="mini reveal"><h3>ArgentumForge</h3><ul>
-      <li>First real in-game run of the Mixin-free revision.</li>
-      <li>Compatibility checks with Dawn, FeatherOpt and OptiFine.</li>
-      <li>Closer parity with upstream Argentum ideas where 1.8.9 allows it.</li></ul></div>
-  </div>
-  <div class="panel reveal" style="margin-top:18px">
-    <h3>All projects at a glance</h3>
-    <table>
-      <tr><th>Project</th><th>Platform</th><th>Status</th><th>Get it</th></tr>
-      <tr><td>Opal Compat</td><td>Minecraft 1.21.1 · NeoForge · Vulkan</td><td>Alpha, downloadable</td><td><a href="https://github.com/matybachy/opal-shaders-compat/releases">Releases</a></td></tr>
-      <tr><td>Super Resolution VMR</td><td>Minecraft 1.21.1 · NeoForge · DLSS</td><td>Alpha, build from source</td><td><a href="https://github.com/matybachy/Super-resolution-neoforge-vulkan">GitHub</a></td></tr>
-      <tr><td>ArgentumForge</td><td>Minecraft 1.8.9 · Forge · Java 8</td><td>Experiment, tests pass</td><td><a href="https://github.com/matybachy/argentumforge-port">GitHub</a></td></tr>
-      <tr><td>Immersive Motion Artwork</td><td>Cider · JavaScript/CSS</td><td>Personal plugin, v5.5.1</td><td>—</td></tr>
-      <tr><td>Ava</td><td>Windows · Qt/QML</td><td>Personal project</td><td>—</td></tr>
-      <tr><td>2016</td><td>App prototype</td><td>Prototype</td><td>—</td></tr>
-    </table>
-  </div>
-</section>
-
-<section id="more">
-  <div class="sec-head"><h2>More work</h2><p>Not everything lives on GitHub — yet.</p></div>
-  <div class="grid">
-    <div class="mini reveal">
-      <div class="p-top"><h3>Immersive Motion Artwork</h3><span class="badge personal">Cider plugin</span></div>
-      <p>A plugin for the Cider Apple Music client: self-uploaded and official animated album artwork, static covers in the library, a custom EDM lyrics style, an instrumental countdown in sing-along view, and targeted fixes for the Mini Player and library.</p>
-      <div class="tags"><span class="tag">JavaScript</span><span class="tag">CSS</span><span class="tag">Cider</span></div>
-    </div>
-    <div class="mini reveal">
-      <div class="p-top"><h3>Ava</h3><span class="badge personal">Personal project</span></div>
-      <p>A Windows desktop widget built with Qt/QML: fullscreen detection, media display and Cider lyrics integration, living on the desktop instead of in a browser tab.</p>
-      <div class="tags"><span class="tag">QML</span><span class="tag">C++</span><span class="tag">Windows</span></div>
-    </div>
-    <div class="mini reveal">
-      <div class="p-top"><h3>2016</h3><span class="badge personal">Prototype</span></div>
-      <p>A nostalgia app prototype built around 2016: a camera with period filters, grain and date stamps, a chronological feed for a closed circle of friends, stories and a daily challenge.</p>
-      <div class="tags"><span class="tag">Prototype</span><span class="tag">Camera</span><span class="tag">Filters</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="sec-head"><h2>About</h2></div>
-  <div class="about">
-    <div class="panel reveal">
-      <h3>Graphics first, honestly labelled</h3>
-      <p>Most of my projects start with the same question: can this game or app look and run better than it does? That leads to Vulkan shader pipelines, DLSS integration, bytecode patching, and running a heavily modded Minecraft server — 500+ mods on NeoForge, plus a Paper BedWars server built from scratch.</p>
-      <p>When I am not doing that, I collect vinyl — about 80 records across two setups — with Linkin Park first, then Iron Maiden, Three Days Grace, Pink Floyd, Dio and the rest of the rock and metal shelf. Mastering, pressings and bonus tracks are not small print to me; they are the point.</p>
-    </div>
-    <div class="panel reveal">
-      <h3>Test setup</h3>
-      <div class="spec" style="border:none;padding:0;background:none"><dl>
-        <dt>GPU</dt><dd>RTX 5060 Ti 16 GB</dd>
-        <dt>CPU</dt><dd>Ryzen 7 5700</dd>
-        <dt>RAM</dt><dd>32 GB DDR4 3200</dd>
-        <dt>Display</dt><dd>1440p, 180 Hz</dd>
-        <dt>Storage</dt><dd>2 TB NVMe SSD</dd>
-        <dt>Turntable</dt><dd>Audio-Technica AT-LP3XBT</dd>
-      </dl></div>
-    </div>
-  </div>
-</section>
-
-
 <section id="music">
   <div class="sec-head"><h2>Off the screen: vinyl</h2><p>About 99% of my listening is on vinyl. Two turntable setups, 80 records and counting, and strong opinions about pressings.</p></div>
   <div class="about">
@@ -534,8 +222,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
       <div class="tags"><span class="tag">80 records</span><span class="tag">2 setups</span><span class="tag">Rock &amp; metal</span><span class="tag">Pressing comparisons</span></div>
     </div>
   </div>
-</section>
-<section>
+</section><section>
   <div class="cta reveal">
     <h2>Want to see the code?</h2>
     <p>Every featured project is public on GitHub, with honest status notes in each README — what works, what is alpha, and what has not been tested yet.</p>
@@ -543,6 +230,8 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
     <a class="btn ghost" href="https://github.com/matybachy/opal-shaders-compat/releases">Download Opal Compat</a>
   </div>
 </section>
+
+</main>
 <footer><div class="foot">
   <span>Maty Bachy · @matybachy</span>
   <span><a href="https://github.com/matybachy">github.com/matybachy</a> · Vinyl and metal music lover</span>
