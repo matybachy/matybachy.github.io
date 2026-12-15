@@ -168,7 +168,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 @media(prefers-reduced-motion:reduce){.marquee div{animation:none}.project:hover,.mini:hover,.btn:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 .nav-links a.active{color:var(--accent);font-weight:700}
-.artist-group{margin:14px 0}.artist-group summary{cursor:pointer;font-size:1.25rem;font-weight:700;padding:10px 4px}.artist-group summary:hover{color:#f97316}.artist-group .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-flow:dense}
+.artist-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 28px;align-items:start}.artist-group{margin:6px 0}.artist-group summary{cursor:pointer;font-size:1.25rem;font-weight:700;padding:10px 4px}.artist-group summary:hover{color:#f97316}.artist-group .grid{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));grid-auto-flow:dense}
 </style>
 </head>
 <body>
@@ -196,6 +196,7 @@ document.getElementById('expand-all').addEventListener('click',function(){docume
 document.getElementById('collapse-all').addEventListener('click',function(){document.querySelectorAll('details.artist-group').forEach(function(d){d.open=false;});});
 </script>
 <p>Every Linkin Park studio album lives here, from Hybrid Theory to From Zero Deluxe, plus the Unshatter live soundtrack on orange crush vinyl. The Hunting Party is my favourite Linkin Park album (9.8/10) and Meteora beats Hybrid Theory for me — no weak tracks except Nobody's Listening, and Don't Stay is as raw as they ever got. Hybrid Theory still belongs in the 10–20 best metal albums ever, whatever Rolling Stone's list says.</p>
+<div class="artist-cols">
 <details class="artist-group" open><summary>Linkin Park <span class="meta">(9)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Linkin Park – Hybrid Theory</h3><p class="meta">2000</p><p>The debut that defined nu metal for a generation: One Step Closer, Crawling, In the End. In my view one of the 10–20 best metal albums ever, whatever Rolling Stone&#x27;s list says.</p><p>Recorded with producer Don Gilmore after years of label rejection, it pairs Chester Bennington&#x27;s screams with Mike Shinoda&#x27;s rapping over downtuned guitars and turntable scratches. Papercut, Points of Authority and A Place for My Head show how tight the formula already was. On vinyl the catalogue consistently measures 3–6 DR more than digital, so the choruses breathe instead of hitting a limiter wall.</p></div>
 <div class="mini reveal"><h3>Linkin Park – Meteora</h3><p class="meta">2003</p><p>My favourite of the early era, ahead of Hybrid Theory: less screamy, no weak tracks except Nobody&#x27;s Listening, and Don&#x27;t Stay is as raw as they ever got. Somewhere I Belong, Numb, Faint.</p><p>Made under enormous pressure to repeat Hybrid Theory, it is heavier and more polished at once: Lying from You, Hit the Floor, Easier to Run and the instrumental Session. The strings on Breaking the Habit were a first for the band. For me it has no filler, which is why it beats the debut.</p></div>
@@ -301,10 +302,12 @@ document.getElementById('collapse-all').addEventListener('click',function(){docu
 <details class="artist-group"><summary>Limahl <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Limahl – Colour All My Days</h3><p class="meta">1986</p><p>The Kajagoogoo singer solo; synthpop shelf, moved from the second collection to Prague.</p><p>Limahl after Kajagoogoo: synthpop with a melancholy streak. Moved to Prague from the second collection in December 2026.</p></div>
 </div></details>
+</div>
 </section>
 <section>
 <h2>The second shelf</h2>
 <p>The rest of the collection lives with the Sony reference setup. The named titles are below; the remaining records there are older Supraphon and Jugoton pressings from the original family collection.</p>
+<div class="artist-cols">
 <details class="artist-group"><summary>AC/DC <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>AC/DC – High Voltage</h3><p class="meta">1976</p><p>The international debut compilation: It&#x27;s a Long Way to the Top with bagpipes. Stays at the second setup.</p><p>T.N.T., The Jack, Live Wire, Can I Sit Next to You Girl. The international debut that introduced Bon Scott&#x27;s grin to the world.</p></div>
 </div></details>
@@ -348,6 +351,7 @@ document.getElementById('collapse-all').addEventListener('click',function(){docu
 <details class="artist-group"><summary>Hans Zimmer <span class="meta">(1)</span></summary><div class="grid">
 <div class="mini reveal"><h3>Hans Zimmer – The World of Hans Zimmer</h3><p class="meta">2019</p><p>Orchestral re-recordings of the film themes; the test record for the Sony system.</p><p>Gladiator, Pirates of the Caribbean, Inception, The Dark Knight themes re-recorded with orchestra. A system-test record: dynamics, bass, hall ambience.</p></div>
 </div></details>
+</div>
 </section>
 <section>
 <h2>Two setups</h2>
