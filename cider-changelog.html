@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="description" content="Complete changelog of the Immersive Motion Artwork Cider plugin, from v1.0.0 to v5.5.1.">
+<meta name="description" content="About Maty Bachy: Minecraft graphics mods, servers, skills, test setup and a rock and metal vinyl collection.">
 <title>Cider plugin changelog — Maty Bachy</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -179,562 +179,1326 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 </div></div></nav>
 <main class="wrap">
 <header><p class="kicker">Cider plugin</p><h1 style="font-family:Sora,sans-serif;font-size:clamp(2.2rem,6vw,4rem);margin:.1em 0">Changelog</h1>
-<p class="lede">Immersive Motion Artwork — every version from v1.0.0 to v5.5.1.</p>
+<p class="lede">Immersive Motion Artwork — the complete version history, from v1.0.0 to v5.5.1.</p>
 <p><a class="btn" href="https://github.com/matybachy/cider-immersive-motion-artwork">GitHub repo</a> <a class="btn ghost" href="about.html">Back to About</a></p></header>
 <section><div class="panel">
-<h2 style="margin-top:44px">Version 1.x – Initial Release</h2>
-<h3>v1.0.0</h3>
+<h2 style="margin-top:48px">1.x – Initial Release</h2>
+<h3 style="margin-top:34px">v1.0.0 – Initial Motion Artwork Engine</h3>
+<h4>Added</h4>
 <ul>
-<li>Initial plugin release.</li>
-<li>Added MP4 artwork playback in Immersive View.</li>
-<li>Automatic artwork switching based on the currently playing album.</li>
-<li>Seamless, muted video looping.</li>
-<li>Preserved native playback controls and lyrics.</li>
-<li>Added fallback artwork rendering.</li>
+<li>Initial release of the Immersive Motion Artwork plugin.</li>
+<li>Custom animated album artwork support.</li>
+<li>MP4 video playback within Immersive View.</li>
+<li>Automatic artwork selection based on the currently playing album.</li>
+<li>Automatic artwork transitions when switching albums.</li>
+<li>Continuous video looping.</li>
+<li>Muted video playback to prevent interference with music.</li>
+<li>Support for PNG, SVG, JPG, WebP and MP4 assets.</li>
+<li>Static artwork fallback.</li>
+<li>Initial plugin configuration options.</li>
 </ul>
-<h2 style="margin-top:44px">Version 2.x – Self-Uploaded Artwork</h2>
-<h3>v2.0.0</h3>
+<h4>Compatibility</h4>
 <ul>
-<li>Completely redesigned the artwork-loading system.</li>
-<li>Removed bundled MP4 files.</li>
-<li>Removed the hardcoded LPU album list.</li>
-<li>Added automatic detection of self-uploaded animated artworks.</li>
-<li>Added detection through .animated.aa-ready and video elements.</li>
-<li>Introduced automatic album-to-artwork matching.</li>
-<li>Added local artwork persistence.</li>
-<li>Added diagnostic tools through window.__SELF_MOTION_ART__.</li>
-<li>Extended compatibility to albums from any artist.</li>
+<li>Preserved native Cider playback controls.</li>
+<li>Preserved synchronized lyrics.</li>
+<li>Preserved the original Immersive View layout.</li>
+<li>Preserved standard artwork when no custom animation was available.</li>
 </ul>
-<h2 style="margin-top:44px">Version 3.x – Animated Interface</h2>
-<h3>v3.0.0</h3>
+<h4>Architecture</h4>
 <ul>
-<li>Added animated album previews.</li>
-<li>Extended motion artwork support beyond Immersive View.</li>
-<li>Added animated Immersive backgrounds.</li>
-<li>Introduced visibility-based album card detection.</li>
-<li>Added a maximum of 12 simultaneously animated album previews.</li>
+<li>Used locally bundled artwork assets.</li>
+<li>Used predefined album-to-artwork associations.</li>
+<li>Introduced the initial custom artwork rendering engine.</li>
 </ul>
-<h3>v3.1.0</h3>
+<h4>Limitations</h4>
 <ul>
-<li>Added application-wide Immersive Background support.</li>
-<li>Integrated with Cider&#x27;s native ChromeArtworkBlurMap.</li>
-<li>Preserved animated album previews.</li>
-<li>Preserved Immersive View functionality.</li>
+<li>No automatic detection of newly uploaded artwork.</li>
+<li>No Apple Music editorial motion integration.</li>
+<li>No animated Album View previews.</li>
+<li>No MiniPlayer integration.</li>
 </ul>
-<h3>v3.2.0</h3>
+<h2 style="margin-top:48px">2.x – Dynamic Artwork Architecture</h2>
+<h3 style="margin-top:34px">v2.0.0 – Self-Uploaded Artwork Engine</h3>
+<h4>Added</h4>
 <ul>
-<li>Fixed animated backgrounds in the standard Cider interface.</li>
-<li>Fixed background rendering in Immersive View.</li>
-<li>Preserved native background animations and visual filters.</li>
+<li>Automatic detection of animated artwork uploaded directly through Cider.</li>
+<li>Dynamic album-to-artwork association.</li>
+<li>Automatic detection of supported video elements.</li>
+<li>Support for .animated.aa-ready artwork elements.</li>
+<li>Support for dynamically discovered video sources.</li>
+<li>Persistent artwork associations.</li>
+<li>Automatic restoration of previously discovered artwork.</li>
+<li>General compatibility with custom albums.</li>
+<li>Developer diagnostics through window.__SELF_MOTION_ART__.</li>
+<li>Artwork registry inspection through the browser developer console.</li>
 </ul>
-<h3>v3.3.0</h3>
+<h4>Changed</h4>
 <ul>
-<li>Fixed animated artwork rendering in Album View.</li>
-<li>Added support for .ri-shelf-item album containers.</li>
-<li>Improved album and artist metadata matching.</li>
-<li>Improved handling of album release years.</li>
-<li>Preserved Immersive Background functionality in both interface modes.</li>
+<li>Replaced predefined artwork associations with dynamic album matching.</li>
+<li>Replaced the bundled artwork architecture with Cider&#x27;s own uploaded artwork.</li>
+<li>Improved compatibility with custom music libraries.</li>
 </ul>
-<h3>v3.4.0</h3>
+<h4>Removed</h4>
 <ul>
-<li>Removed the previous limit of 12 animated album previews.</li>
-<li>Improved tolerance when matching album names.</li>
-<li>Improved artwork matching across different album metadata formats.</li>
-<li>Added automatic persistence of discovered animated artworks.</li>
+<li>Dependency on bundled video files.</li>
+<li>Dependency on a predefined album list.</li>
+<li>Requirement to manually add every supported album to the plugin source.</li>
 </ul>
-<h3>v3.5.0</h3>
+<h4>Technical significance</h4>
+<p>This release transformed the plugin into a general-purpose artwork extension capable of discovering and reusing artwork already available inside Cider.</p>
+<h2 style="margin-top:48px">3.x – Interface Expansion</h2>
+<h3 style="margin-top:34px">v3.0.0 – Animated Album Previews</h3>
+<h4>Added</h4>
 <ul>
-<li>Introduced native plugin settings through PluginKit&#x27;s SettingsElement.</li>
-<li>Expanded album card detection.</li>
-<li>Improved support for alternative album titles.</li>
-<li>Added improved Roman numeral matching.</li>
-<li>Improved detection of demo and LPU releases.</li>
-<li>Updated Immersive Background handling in both interface modes.</li>
-<li>Added optional importing of the original 18 LPU videos.</li>
+<li>Animated artwork previews in the main application interface.</li>
+<li>Motion artwork outside Immersive View.</li>
+<li>Animated background support.</li>
+<li>Detection of visible album cards.</li>
+<li>Support for up to 12 simultaneously animated album previews.</li>
 </ul>
-<h3>v3.6.0</h3>
+<h4>Improved</h4>
 <ul>
-<li>Added detection of .animated-artwork-video elements.</li>
-<li>Added support for assets served through /customizations/assets/.</li>
-<li>Improved detection and persistence of paused artwork videos.</li>
-<li>Removed the override of nowPlayingExtended.</li>
-<li>Improved compatibility with Cider&#x27;s native playback state.</li>
-<li>Immersive Background issues remained partially unresolved.</li>
-</ul>
-<h3>v3.7.0</h3>
-<ul>
-<li>Introduced SHA-256-based recovery of existing LPU artwork uploads.</li>
-<li>Added the Recover existing LPU uploads function.</li>
-<li>Added support for recovering all 18 original LPU artwork uploads.</li>
-<li>Eliminated the need to manually upload existing artwork files again.</li>
-<li>Preserved original album metadata during artwork recovery.</li>
-</ul>
-<h3>v3.8.0</h3>
-<ul>
-<li>Added an AAC audio-quality indicator.</li>
-<li>Improved identification of 256 kbps AAC playback.</li>
-<li>Replaced incorrect or generic quality indicators for applicable streams.</li>
-</ul>
-<h3>v3.8.1</h3>
-<ul>
-<li>Updated the audio-quality tooltip to High Quality (AAC 256kbps).</li>
-<li>Preserved all working LPU artwork animations.</li>
-<li>Preserved Immersive View functionality.</li>
-<li>Preserved plugin settings and album title handling.</li>
-</ul>
-<h3>v3.9.0</h3>
-<ul>
-<li>Added official Apple Music Motion Art support.</li>
-<li>Added automatic fallback to Apple Music animated artwork when local animated artwork was unavailable.</li>
-<li>Introduced the following artwork priority:</li>
-</ul>
-<p>  1. Local animated artwork.</p>
-<p>  2. Apple Music animated artwork.</p>
-<p>  3. Static artwork.</p>
-<h2 style="margin-top:44px">Version 4.x – Native Artwork Integration</h2>
-<h3>v4.0.0</h3>
-<ul>
-<li>Added animated artwork support to MiniPlayer.</li>
-<li>Added support for both local and Apple Music animated artworks.</li>
-<li>Added support for Square and Compact MiniPlayer layouts.</li>
-<li>Added automatic MiniPlayer artwork switching.</li>
-<li>Preserved native MiniPlayer controls.</li>
-<li>Added corresponding settings toggles.</li>
-</ul>
-<h3>v4.1.0</h3>
-<ul>
-<li>Extended Apple Music animated artwork support to all visible albums.</li>
-<li>Added queued artwork processing.</li>
-<li>Added separate toggles for local and Apple Music motion artwork.</li>
-<li>Prioritized local animated artworks.</li>
-<li>Preserved MiniPlayer and Immersive View integration.</li>
-<li>Preserved the AAC audio-quality indicator.</li>
-</ul>
-<h3>v4.2.0</h3>
-<ul>
-<li>Added local static artwork support in Album View.</li>
-<li>Added separate settings for local static artwork.</li>
-<li>Updated the artwork priority system:</li>
-</ul>
-<p>  1. Local animated artwork.</p>
-<p>  2. Local static artwork.</p>
-<p>  3. Apple Music animated artwork.</p>
-<p>  4. Default static artwork.</p>
-<h3>v4.3.0</h3>
-<ul>
-<li>Added catalog ID resolution through the library index.</li>
-<li>Improved artwork detection for albums that had never been opened.</li>
-<li>Extended scanning to all supported Album View cards.</li>
-<li>Reduced dependence on manually opening individual albums.</li>
-</ul>
-<h3>v4.4.0</h3>
-<ul>
-<li>Added bulk scanning of the entire music library.</li>
-<li>Processed albums in batches of 20.</li>
-<li>Improved Apple Music catalog API integration.</li>
-<li>Added HLS and MP4 artwork processing.</li>
-<li>Added AVC video codec handling.</li>
-<li>Added retry handling for failed artwork requests.</li>
-<li>Preserved existing local artwork, MiniPlayer and audio-quality features.</li>
-</ul>
-<h3>v4.5.0</h3>
-<ul>
-<li>Integrated Cider&#x27;s native customization-store.</li>
-<li>Added native retrieval of local static and animated artworks.</li>
-<li>Integrated Cider&#x27;s native animatedArtwork.worker.</li>
-<li>Improved Apple Music HLS artwork processing.</li>
-<li>Improved artwork detection for unopened albums.</li>
-<li>Added improved support for newly uploaded artworks.</li>
-<li>Addressed previous HTTP 401 and 404 artwork retrieval errors.</li>
-<li>Updated Immersive Background rendering using stored artwork images.</li>
-</ul>
-<h3>v4.5.1</h3>
-<ul>
-<li>Expanded support for additional Album View containers.</li>
-<li>Improved matching against the local customization registry.</li>
-<li>Added fallback from resized artwork images to original images.</li>
-<li>Fixed artwork layering issues.</li>
-<li>Improved artwork rescanning.</li>
-<li>Extended diagnostic information.</li>
-<li>Improved restoration of existing local artworks.</li>
-</ul>
-<h3>v4.5.2</h3>
-<ul>
-<li>Added independent matching of Apple Music catalog IDs and library IDs.</li>
-<li>Improved artwork binding for uploaded albums without a catalog ID.</li>
-<li>Improved detection of locally customized album editions.</li>
-<li>Fixed artwork matching issues affecting albums such as Three Days Grace (Expanded Edition).</li>
-</ul>
-<h4>Additional 4.5.2-era changes</h4>
-<p>The following changes were made during the 4.5.2 development period, but their individual revision numbers could not be recovered:</p>
-<ul>
-<li>Added artwork mode switching between Apple Music Motion, Local Motion and Off.</li>
-<li>Added MiniPlayer artwork crossfading.</li>
-<li>Improved Preview artwork support.</li>
-<li>Fixed incorrect removal of the LP Underground – title prefix.</li>
-<li>Improved album grid alignment and centering.</li>
-<li>Added the ability to disable animated artwork on the album page.</li>
-<li>Improved plugin settings integration.</li>
-<li>Added PowerShell-based configuration controls.</li>
-<li>Improved instrumental lyrics countdown functionality.</li>
-<li>Added integration with the separate Meteora Artwork Fix.</li>
-<li>Added a Square MiniPlayer artwork visibility fix.</li>
-</ul>
-<h3>v4.5.3</h3>
-<ul>
-<li>No independently recoverable release notes.</li>
-<li>The existence of a separately released 4.5.3 build could not be verified.</li>
-</ul>
-<h3>v4.5.4</h3>
-<ul>
-<li>Improved local and Apple Music artwork integration.</li>
-<li>Improved Ghost Album hiding.</li>
-<li>Added experimental invalid-album detection.</li>
-<li>Improved centering of incomplete album grid rows.</li>
-<li>Integrated the Square MiniPlayer artwork fix.</li>
-<li>Added a customizable instrumental lyrics countdown.</li>
-<li>Fixed countdown timing to preserve the final second.</li>
-<li>Added countdown customization:</li>
-</ul>
-<p>  - Font size and weight.</p>
-<p>  - Color and opacity.</p>
-<p>  - Position and spacing.</p>
-<p>  - Display format.</p>
-<p>  - Glow and fade effects.</p>
-<ul>
-<li>Restored the default countdown size to 15 px.</li>
-<li>Improved settings layout.</li>
-<li>Improved dark-mode dropdown styling.</li>
-<li>Added plugin settings import and export.</li>
-</ul>
-<h2 style="margin-top:44px">Version 5.x – Unified Cider Enhancement Plugin</h2>
-<h3>v5.0.0 – Major Feature Update</h3>
-<ul>
-<li>Introduced Smart Artwork Fallback.</li>
-<li>Added per-album artwork controls.</li>
-<li>Added optional Smart Animation Pause.</li>
-<li>Added live Lyrics Countdown Preview.</li>
-<li>Added individual countdown profiles.</li>
-<li>Added plugin diagnostics.</li>
-<li>Introduced collapsible settings sections.</li>
-<li>Added optional static posters generated from local animated artworks.</li>
-<li>Improved settings organization and persistence.</li>
-</ul>
-<h4>v5.0.0 Unified</h4>
-<p>Merged four previously separate plugins into a single extension:</p>
-<ul>
-<li>Immersive Self-Uploaded Artwork.</li>
-<li>Custom EDM.</li>
-<li>Meteora Artwork Fix.</li>
-<li>Viewport Context Menus.</li>
-</ul>
-<p>Additional changes:</p>
-<ul>
-<li>Completely redesigned the settings interface.</li>
-<li>Introduced seven settings categories.</li>
-<li>Added settings search.</li>
-<li>Added persistent expanded and collapsed section states.</li>
-<li>Added individual module controls.</li>
-<li>Preserved existing plugin configuration.</li>
-<li>Preserved Ghost Album hiding.</li>
-<li>Preserved the Square MiniPlayer fix.</li>
-<li>Preserved the 15 px default lyrics countdown.</li>
-</ul>
-<h3>v5.1.0 – Artwork Management &amp; Customization</h3>
-<h4>Artwork</h4>
-<ul>
-<li>Added customizable artwork source priority.</li>
-<li>Added static video frame selection.</li>
-<li>Introduced Artwork Manager.</li>
-<li>Added artwork positioning and zoom controls.</li>
-<li>Added the option to pause artwork animations when music is paused.</li>
-<li>Added artwork cache management.</li>
-</ul>
-<h4>Custom EDM</h4>
-<ul>
-<li>Added Custom EDM Studio.</li>
-<li>Added adjustable effect intensity.</li>
-<li>Added blur controls.</li>
-<li>Added glow controls.</li>
-<li>Added animation speed controls.</li>
-</ul>
-<h4>Lyrics</h4>
-<ul>
-<li>Improved Lyric Sources integration.</li>
-<li>Prioritized genuine word-by-word synchronized lyrics.</li>
-<li>Added Apple Music lyrics fallback.</li>
-<li>Improved lyrics provider classification.</li>
-<li>Added duplicate request prevention.</li>
-<li>Improved failed-request handling.</li>
-<li>Added countdown timing offset.</li>
-</ul>
-<h4>Settings</h4>
-<ul>
-<li>Added Module Manager.</li>
-<li>Added settings presets.</li>
-<li>Added configuration backup tools.</li>
-</ul>
-<p>The Instrumental Progress Bar, artwork transition duration and artwork animation speed controls were excluded from the final patch.</p>
-<h3>v5.2.0 – Advanced Customization</h3>
-<h4>Artwork</h4>
-<ul>
-<li>Added a per-album artwork editor.</li>
-<li>Added crop and zoom customization.</li>
-<li>Added per-view motion overrides.</li>
-<li>Added artwork color controls.</li>
-<li>Extended bulk artwork importing.</li>
-</ul>
-<h4>Lyrics</h4>
-<ul>
-<li>Added lyrics typography controls.</li>
-<li>Added optional persistent lyrics caching.</li>
-<li>Added improved lyrics request retry handling.</li>
-<li>Added lyrics provider diagnostics.</li>
-<li>Added experimental recovery of the native provider menu trigger.</li>
-</ul>
-<h4>Immersive View</h4>
-<ul>
-<li>Added background appearance controls.</li>
-<li>Added artwork reflection effects.</li>
-<li>Added artwork glow controls.</li>
-<li>Added customizable artwork corner radius.</li>
-</ul>
-<h4>MiniPlayer</h4>
-<ul>
-<li>Added adjustable artwork size.</li>
-<li>Added artwork opacity controls.</li>
-<li>Added available audio stream information.</li>
-</ul>
-<h4>Library</h4>
-<ul>
-<li>Added library indicators.</li>
-<li>Added album grid customization.</li>
-<li>Added duplicate album detection.</li>
-<li>Added missing artwork detection.</li>
-<li>Added album track indicators.</li>
+<li>Artwork playback lifecycle.</li>
+<li>Handling of multiple animated albums.</li>
+<li>Separation between album previews and Immersive artwork.</li>
+<li>Reuse of previously discovered animation sources.</li>
 </ul>
 <h4>Performance</h4>
 <ul>
-<li>Added a configurable generated poster cache limit.</li>
-<li>Added compatibility diagnostics.</li>
+<li>Introduced an initial limit on simultaneous album animations to reduce resource consumption.</li>
 </ul>
-<h4>Settings</h4>
+<h3 style="margin-top:34px">v3.1.0 – Native Immersive Background</h3>
+<h4>Added</h4>
 <ul>
-<li>Introduced Basic and Advanced settings modes.</li>
-<li>Added favorite settings sections.</li>
-<li>Added individual setting resets.</li>
-<li>Added settings undo functionality.</li>
-<li>Added version history.</li>
+<li>Application-wide animated Immersive Background support.</li>
+<li>Integration with Cider&#x27;s native ChromeArtworkBlurMap.</li>
+<li>Animated backgrounds while browsing the standard application interface.</li>
 </ul>
-<p>Queue Duration, Album Release Year and Instrumental Progress Bar were excluded. Native per-song lyric timing and full native layout editing remained unfinished. Cider-5.2.0-PowerShell.txt</p>
-<h3>v5.3.0 – Bulk Artwork Manager</h3>
-<h4>Artwork management</h4>
+<h4>Improved</h4>
 <ul>
-<li>Introduced Bulk Artwork Manager.</li>
-<li>Added bulk album selection.</li>
-<li>Added album search.</li>
-<li>Added exact artwork variant selection.</li>
-<li>Added bulk ZIP export.</li>
-<li>Added artwork importing from individual files and ZIP archives.</li>
-<li>Added manifest-based artwork matching.</li>
-<li>Added import previews.</li>
-<li>Added manual album assignment.</li>
-<li>Added artwork replacement options.</li>
-<li>Added import progress reporting.</li>
-<li>Added import cancellation and retry functionality.</li>
-<li>Added selection between official Apple Music and local artworks.</li>
-<li>Added optional static artwork fallback.</li>
-<li>Introduced alternate-edition motion artwork recovery.</li>
-<li>Added artist, album title and track-order validation when matching alternate editions.</li>
-<li>Added optional importing of recovered animations.</li>
-<li>Introduced plugin-owned artwork storage without modifying Cider&#x27;s native customization database.</li>
+<li>Compatibility between custom artwork and native background rendering.</li>
+<li>Artwork visibility outside Immersive View.</li>
+<li>Preservation of animated album previews.</li>
+<li>Background integration with existing Cider visual effects.</li>
 </ul>
-<h4>Library</h4>
+<h3 style="margin-top:34px">v3.2.0 – Background Rendering Fixes</h3>
+<h4>Fixed</h4>
 <ul>
-<li>Added optional bold text for library content.</li>
+<li>Animated backgrounds failing to appear in the standard interface.</li>
+<li>Incorrect background rendering when entering Immersive View.</li>
+<li>Compatibility issues between custom video backgrounds and native artwork backgrounds.</li>
 </ul>
-<h3>v5.4.0 – Sound Analysis &amp; Collection Tools</h3>
-<h4>Sound Analysis</h4>
+<h4>Improved</h4>
 <ul>
-<li>Added Sound Analysis for confirmed personal iTunes cloud uploads.</li>
-<li>Added playback-based BPM estimation.</li>
-<li>Added musical key estimation.</li>
-<li>Added fade detection.</li>
-<li>Added optional analysis from original local audio files.</li>
-<li>Added integrated LUFS measurement for readable local audio files.</li>
-<li>Introduced a guarded adapter for Cider&#x27;s native Properties → Sound interface.</li>
-<li>Preserved native Apple Music audio-analysis data.</li>
+<li>Background switching.</li>
+<li>Preservation of native visual filters.</li>
+<li>Integration with the existing Immersive Background system.</li>
+<li>Consistency between standard and Immersive layouts.</li>
 </ul>
-<h4>Artwork</h4>
+<h3 style="margin-top:34px">v3.3.0 – Album View Compatibility</h3>
+<h4>Added</h4>
 <ul>
-<li>Added advanced artwork recovery tools.</li>
-<li>Added an album edition browser.</li>
-<li>Added artwork variant quality comparison.</li>
-<li>Added artwork collection statistics.</li>
+<li>Support for additional Album View containers.</li>
+<li>Detection of .ri-shelf-item elements.</li>
+<li>Improved album metadata extraction.</li>
 </ul>
-<h4>Typography</h4>
+<h4>Fixed</h4>
 <ul>
-<li>Added adjustable library font weight.</li>
-<li>Added adjustable font size.</li>
-<li>Added adjustable line height.</li>
+<li>Animated artwork failing to appear on supported album cards.</li>
+<li>Incorrect matching caused by differences in album titles.</li>
+<li>Artwork associations affected by inconsistent release-year metadata.</li>
 </ul>
-<h4>Backup and diagnostics</h4>
+<h4>Improved</h4>
 <ul>
-<li>Added manual local artwork backups.</li>
-<li>Added optional weekly backup download requests.</li>
-<li>Added an English version history.</li>
-<li>Added additional diagnostic controls.</li>
+<li>Album title matching.</li>
+<li>Artist metadata matching.</li>
+<li>Release-year handling.</li>
+<li>Compatibility with different library layouts.</li>
+<li>Preservation of animated backgrounds in both application modes.</li>
 </ul>
-<p>Native Sound integration was not fully verified, and advanced character and vocal analysis metrics were not implemented. Cider-5.4.0-PowerShell.txt</p>
-<h3>v5.4.1 – Batch Offline Sound Analysis</h3>
+<h3 style="margin-top:34px">v3.4.0 – Expanded Motion Artwork</h3>
+<h4>Changed</h4>
 <ul>
-<li>Added Batch Offline Sound Analysis.</li>
-<li>Added support for analyzing up to 100 readable personal audio files.</li>
-<li>Removed the playback requirement for offline analysis.</li>
-<li>Added library scanning for eligible personal uploads.</li>
-<li>Added automatic file-to-song matching.</li>
-<li>Added explicit pairing confirmation.</li>
-<li>Added batch analysis progress reporting.</li>
-<li>Added batch cancellation.</li>
-<li>Added persistent analysis results.</li>
-<li>Added offline BPM estimation.</li>
-<li>Added offline musical key estimation.</li>
-<li>Added integrated LUFS measurement.</li>
-<li>Added detectable fade analysis.</li>
-<li>Excluded catalog-linked songs and songs with existing native analysis.</li>
-<li>Added automatic analysis cancellation when the plugin stops. Cider-5.4.1-PowerShell.txt</li>
+<li>Removed the previous maximum of 12 simultaneously animated album previews.</li>
+<li>Expanded support for visible animated albums.</li>
+<li>Improved artwork persistence.</li>
 </ul>
-<h3>v5.4.2 – Sound, Typography &amp; Artwork Improvements</h3>
-<h4>Typography</h4>
+<h4>Improved</h4>
 <ul>
-<li>Fixed song title targeting in native ListItem rows.</li>
-<li>Fixed duration targeting.</li>
-<li>Added support for RichAlbumGridTrack rows.</li>
-<li>Separated album and artist card bolding into an independent setting.</li>
-<li>Preserved existing font weights when they were already equal to or higher than the selected weight.</li>
+<li>Album title normalization.</li>
+<li>Matching across alternative album metadata formats.</li>
+<li>Recognition of previously discovered artwork.</li>
+<li>Automatic restoration of artwork associations.</li>
 </ul>
-<h4>Artwork</h4>
+<h4>Performance considerations</h4>
 <ul>
-<li>Added dedicated static-only ZIP export.</li>
-<li>Added detection of animated artwork across alternate album editions.</li>
-<li>Excluded albums with existing local animation from static-only export.</li>
-<li>Excluded albums with incomplete or unsuccessful edition searches.</li>
+<li>Allowing more simultaneous animations increased visual coverage but could increase GPU and video-decoding utilization in large libraries.</li>
 </ul>
-<h4>Sound Analysis</h4>
+<h3 style="margin-top:34px">v3.5.0 – Native Plugin Settings</h3>
+<h4>Added</h4>
 <ul>
-<li>Improved personal upload identity resolution.</li>
-<li>Improved Apple Music library API fallback.</li>
-<li>Improved playback analyzer selection.</li>
-<li>Added upload diagnostics.</li>
-<li>Added analyzer availability diagnostics.</li>
-<li>Updated the native Properties Sound adapter.</li>
+<li>Native settings integration through PluginKit&#x27;s SettingsElement.</li>
+<li>Additional artwork configuration controls.</li>
+<li>Optional importing of existing artwork files.</li>
+<li>Expanded album card detection.</li>
 </ul>
-<h4>Settings</h4>
+<h4>Improved</h4>
 <ul>
-<li>Expanded the English changelog.</li>
-<li>Added complete changelog clipboard export.</li>
+<li>Alternative album title recognition.</li>
+<li>Roman numeral normalization.</li>
+<li>Recognition of demo releases and alternative editions.</li>
+<li>Artwork matching when album metadata differed between views.</li>
+<li>Immersive Background functionality.</li>
+<li>Configuration persistence.</li>
 </ul>
-<p>Native compact song-page Sound integration remained unverified. Cider-5.4.2-PowerShell.txt</p>
-<h3>v5.5.0 – Major Cleanup &amp; Simplification</h3>
-<p>This release focused on removing unnecessary features and reducing plugin complexity.</p>
-<h4>Removed</h4>
+<h4>User experience</h4>
 <ul>
-<li>Uploaded Tracks Sound Analysis.</li>
-<li>Batch Offline Sound Analysis.</li>
-<li>Local audio-analysis modules.</li>
-<li>Performance management modules.</li>
-<li>Background task management modules.</li>
-<li>Advanced album edition comparison.</li>
-<li>Lyrics prefetching.</li>
-<li>Background lyrics scanning.</li>
-<li>Unnecessary advanced diagnostics.</li>
-<li>Associated experimental settings.</li>
+<li>Reduced reliance on developer console commands.</li>
+<li>Made artwork functionality more accessible through Cider&#x27;s settings interface.</li>
 </ul>
-<h4>Retained</h4>
+<h3 style="margin-top:34px">v3.6.0 – Improved Local Artwork Detection</h3>
+<h4>Added</h4>
+<ul>
+<li>Detection of .animated-artwork-video elements.</li>
+<li>Support for artwork assets served through /customizations/assets/.</li>
+<li>Improved discovery of paused animation elements.</li>
+<li>Improved persistence of detected artwork sources.</li>
+</ul>
+<h4>Changed</h4>
+<ul>
+<li>Removed the override of nowPlayingExtended.</li>
+<li>Reduced interference with Cider&#x27;s native playback state.</li>
+<li>Improved the separation between artwork rendering and playback information.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Artwork detection failing when the corresponding video was paused.</li>
+<li>Missing artwork associations caused by alternative video element structures.</li>
+</ul>
+<h4>Known limitations</h4>
+<ul>
+<li>Some Immersive Background rendering issues remained unresolved.</li>
+</ul>
+<h3 style="margin-top:34px">v3.7.0 – Existing Artwork Recovery</h3>
+<h4>Added</h4>
+<ul>
+<li>SHA-256-based recovery of previously uploaded artwork files.</li>
+<li>Dedicated artwork recovery functionality.</li>
+<li>Automatic identification of known artwork assets.</li>
+<li>Restoration of existing artwork associations without re-uploading media.</li>
+<li>Recovery diagnostics.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Persistent artwork storage.</li>
+<li>Restoration of previously customized albums.</li>
+<li>Matching between existing local files and album metadata.</li>
+<li>Compatibility with Cider&#x27;s local customization assets.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Previously uploaded artwork becoming unavailable after plugin updates.</li>
+<li>Missing associations between recognized local media files and library albums.</li>
+</ul>
+<h3 style="margin-top:34px">v3.8.0 – Audio Quality Indicator</h3>
+<h4>Added</h4>
+<ul>
+<li>AAC audio-quality identification.</li>
+<li>Recognition of applicable 256 kbps AAC streams.</li>
+<li>Custom high-quality audio indicator.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Incorrect or generic quality indicators for recognized AAC playback.</li>
+<li>Applicable streams appearing as unknown high-quality audio.</li>
+</ul>
+<h4>Compatibility</h4>
+<ul>
+<li>Preserved existing artwork rendering.</li>
+<li>Preserved Immersive View functionality.</li>
+<li>Preserved native indicators for other supported audio formats.</li>
+</ul>
+<h3 style="margin-top:34px">v3.8.1 – Audio Quality Tooltip</h3>
+<h4>Changed</h4>
+<ul>
+<li>Updated the applicable audio-quality tooltip to High Quality (AAC 256kbps).</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Audio-quality information consistency.</li>
+<li>Presentation of recognized AAC streams.</li>
+</ul>
+<h4>Preserved</h4>
 <ul>
 <li>Local animated artwork.</li>
-<li>Apple Music animated artwork.</li>
-<li>Static artwork handling.</li>
-<li>Immersive View artwork.</li>
-<li>Immersive Background.</li>
-<li>MiniPlayer artwork.</li>
-<li>AAC 256 kbps fallback indicator.</li>
-<li>Custom EDM.</li>
-<li>Instrumental Lyrics Countdown.</li>
-<li>Meteora Artwork Fix.</li>
-<li>Ghost Album hiding.</li>
-<li>Square MiniPlayer artwork fix.</li>
-<li>Essential library appearance improvements.</li>
-<li>Artwork importing and exporting in the initial cleanup build.</li>
+<li>Album View previews.</li>
+<li>Immersive View.</li>
+<li>Existing plugin settings.</li>
+<li>Album title handling.</li>
+</ul>
+<h3 style="margin-top:34px">v3.9.0 – Apple Music Motion Art</h3>
+<h4>Added</h4>
+<ul>
+<li>Official Apple Music editorial motion artwork support.</li>
+<li>Automatic selection of Apple Music animations.</li>
+<li>Automatic fallback when local animated artwork was unavailable.</li>
+<li>Support for both user-provided and official motion artwork.</li>
+</ul>
+<h4>Artwork priority</h4>
+<ul>
+<li>Local animated artwork.</li>
+<li>Official Apple Music animated artwork.</li>
+<li>Static artwork.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Artwork availability across the music library.</li>
+<li>Integration with Apple Music album metadata.</li>
+<li>Compatibility with albums containing official animated covers.</li>
+</ul>
+<h4>Technical significance</h4>
+<p>The plugin was no longer limited to locally uploaded animations. Official catalog motion artwork became an additional artwork source.</p>
+<h2 style="margin-top:48px">4.x – Native Artwork Integration</h2>
+<h3 style="margin-top:34px">v4.0.0 – Animated MiniPlayer</h3>
+<h4>Added</h4>
+<ul>
+<li>Animated artwork support inside MiniPlayer.</li>
+<li>Local animated artwork playback.</li>
+<li>Official Apple Music motion artwork playback.</li>
+<li>Support for Square MiniPlayer.</li>
+<li>Support for Compact MiniPlayer.</li>
+<li>Automatic artwork switching when changing tracks or albums.</li>
+<li>Dedicated MiniPlayer artwork settings.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Artwork synchronization between MiniPlayer and the main application.</li>
+<li>Video positioning inside MiniPlayer.</li>
+<li>Artwork scaling and container compatibility.</li>
+<li>Preservation of native MiniPlayer controls.</li>
+<li>Handling of albums without animated artwork.</li>
+</ul>
+<h4>Compatibility</h4>
+<ul>
+<li>Preserved existing Album View animations.</li>
+<li>Preserved Immersive View animations.</li>
+<li>Preserved native artwork as a fallback.</li>
+</ul>
+<h3 style="margin-top:34px">v4.1.0 – Library-Wide Apple Music Motion</h3>
+<h4>Added</h4>
+<ul>
+<li>Apple Music animated artwork support for all compatible visible album cards.</li>
+<li>Queued artwork request processing.</li>
+<li>Independent controls for local and Apple Music animated artwork.</li>
+<li>Expanded official artwork discovery.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Processing of multiple album artwork requests.</li>
+<li>Local artwork prioritization.</li>
+<li>Artwork availability across larger music libraries.</li>
+<li>Consistency between Album View, MiniPlayer and Immersive View.</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+<li>Introduced queued processing to reduce simultaneous artwork requests.</li>
+<li>Reduced unnecessary repeated artwork retrieval.</li>
+</ul>
+<h4>Preserved</h4>
+<ul>
+<li>Existing local motion artwork.</li>
+<li>MiniPlayer integration.</li>
+<li>Immersive backgrounds.</li>
+<li>AAC audio-quality indicator.</li>
+</ul>
+<h3 style="margin-top:34px">v4.2.0 – Local Static Artwork</h3>
+<h4>Added</h4>
+<ul>
+<li>Support for user-uploaded static artwork inside Album View.</li>
+<li>Detection of locally customized static album covers.</li>
+<li>Dedicated local static artwork settings.</li>
+<li>Static artwork fallback for albums without local animation.</li>
+</ul>
+<h4>Updated artwork priority</h4>
+<ul>
+<li>Local animated artwork.</li>
+<li>Local static artwork.</li>
+<li>Official Apple Music animated artwork.</li>
+<li>Default static artwork.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Recognition of manually customized albums.</li>
+<li>Consistency between customized artwork and native album cards.</li>
+<li>Handling of albums containing only static custom artwork.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Custom static covers being replaced by default catalog artwork.</li>
+<li>Artwork selection incorrectly ignoring locally customized static covers.</li>
+</ul>
+<h3 style="margin-top:34px">v4.3.0 – Catalog Resolution</h3>
+<h4>Added</h4>
+<ul>
+<li>Catalog ID resolution through Cider&#x27;s library index.</li>
+<li>Artwork discovery for albums that had not previously been opened.</li>
+<li>Expanded scanning of supported album card containers.</li>
+<li>Automatic catalog lookup for compatible library albums.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Mapping between library albums and Apple Music catalog releases.</li>
+<li>Artwork discovery without manual navigation.</li>
+<li>Album identification across different application views.</li>
+<li>Retrieval of official motion artwork.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Official animated artwork appearing only after opening an album.</li>
+<li>Missing artwork caused by unavailable catalog IDs.</li>
+<li>Incomplete detection of visible library albums.</li>
+</ul>
+<h3 style="margin-top:34px">v4.4.0 – Bulk Library Scanning</h3>
+<h4>Added</h4>
+<ul>
+<li>Bulk artwork discovery across the music library.</li>
+<li>Album processing in batches of 20.</li>
+<li>Expanded Apple Music catalog API integration.</li>
+<li>HLS artwork processing.</li>
+<li>MP4 motion artwork processing.</li>
+<li>AVC video codec handling.</li>
+<li>Retry functionality for unsuccessful artwork requests.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Discovery of animated artwork across large libraries.</li>
+<li>Catalog request organization.</li>
+<li>Handling of temporary request failures.</li>
+<li>Compatibility with different official animation formats.</li>
+<li>Reuse of previously retrieved artwork information.</li>
+</ul>
+<h4>Performance</h4>
+<ul>
+<li>Reduced the need to manually open individual albums.</li>
+<li>Introduced batch-based processing instead of uncontrolled simultaneous requests.</li>
+</ul>
+<h3 style="margin-top:34px">v4.5.0 – Native Customization Architecture</h3>
+<h4>Added</h4>
+<ul>
+<li>Integration with Cider&#x27;s native customization-store.</li>
+<li>Native retrieval of local animated artwork.</li>
+<li>Native retrieval of local static artwork.</li>
+<li>Integration with Cider&#x27;s animatedArtwork.worker.</li>
+<li>Improved official HLS motion artwork handling.</li>
+<li>Expanded artwork asset retrieval.</li>
 </ul>
 <h4>Technical changes</h4>
 <ul>
-<li>Simplified plugin architecture.</li>
-<li>Reduced the number of optional modules.</li>
-<li>Removed obsolete Sound integration.</li>
-<li>Added guarded restoration of Cider&#x27;s original native Sound adapter.</li>
-<li>Preserved existing Cider IndexedDB and Local Storage data.</li>
-<li>Added checksum validation to the installer. Install-Cider-5.5.0.txt</li>
+<li>Improved communication with Cider&#x27;s local customization service.</li>
+<li>Added support for assets available through 127.0.0.1:10767/customizations.</li>
+<li>Improved processing of stored artwork records and associated pieces.</li>
+<li>Reduced dependence on discovering artwork exclusively through rendered DOM elements.</li>
 </ul>
-<h4>v5.5.0 – Artwork Simple Revision</h4>
-<p>A further simplification under the same version number.</p>
+<h4>Improved</h4>
 <ul>
-<li>Removed Per-Album Motion settings.</li>
-<li>Removed Bulk Artwork Import.</li>
-<li>Removed Bulk Artwork Export.</li>
-<li>Removed Artwork Variants.</li>
-<li>Removed Import Artwork controls.</li>
-<li>Removed editions.js.</li>
-<li>Simplified the Artwork settings section.</li>
-<li>Retained nine essential artwork toggles.</li>
-<li>Removed unnecessary artwork management complexity.</li>
+<li>Detection of newly uploaded artwork.</li>
+<li>Detection of previously customized albums.</li>
+<li>Artwork restoration after restarting Cider.</li>
+<li>Recognition of albums that had never been opened.</li>
+<li>Immersive Background rendering using stored artwork images.</li>
 </ul>
-<h3>v5.5.1 – Lyrics &amp; Interface Refinement</h3>
-<p>Last confirmed version</p>
-<h4>Smart Lyrics Provider Selection</h4>
+<h4>Fixed</h4>
 <ul>
-<li>Introduced improved automatic lyrics provider selection.</li>
-<li>Intended provider priority:</li>
+<li>Previous HTTP 401 artwork retrieval errors.</li>
+<li>Selected HTTP 404 artwork retrieval errors.</li>
+<li>Missing local artwork caused by incomplete asset discovery.</li>
+<li>Incorrect artwork retrieval from the customization system.</li>
 </ul>
-<p>  1. Genuine word-by-word synchronized lyrics.</p>
-<p>  2. Apple Music lyrics.</p>
-<p>  3. Other synchronized lyrics.</p>
-<p>  4. Unsynchronized lyrics.</p>
+<h3 style="margin-top:34px">v4.5.1 – Artwork Registry Improvements</h3>
+<h4>Added</h4>
 <ul>
-<li>Intended to prevent delayed, lower-quality lyrics results from replacing better results.</li>
-<li>Intended to preserve manually selected lyrics providers.</li>
+<li>Expanded support for additional album card structures.</li>
+<li>Extended artwork registry diagnostics.</li>
+<li>Original-resolution artwork fallback.</li>
+<li>Improved artwork rescanning functionality.</li>
 </ul>
-<p>The provider-selection implementation was only partially installed because the existing Lyric Sources source code did not match the expected patch location.</p>
-<h4>Lyrics Provider Menu</h4>
+<h4>Improved</h4>
 <ul>
-<li>Fixed the native lyrics provider menu trigger.</li>
-<li>Improved access to lyrics provider selection.</li>
+<li>Matching between customization records and library albums.</li>
+<li>Handling of associated artwork pieces.</li>
+<li>Detection of existing local animations.</li>
+<li>Restoration of previously customized artwork.</li>
+<li>Compatibility with different album card layouts.</li>
 </ul>
-<h4>Independent Bold Text</h4>
+<h4>Fixed</h4>
 <ul>
-<li>Separated bold text from other typography modifications.</li>
-<li>Added independent bold text configuration.</li>
+<li>Missing artwork caused by unavailable resized images.</li>
+<li>Selected artwork layering problems.</li>
+<li>Artwork detection inconsistencies between library views.</li>
+<li>Incomplete restoration of previously uploaded artwork.</li>
 </ul>
-<h4>Accurate Lyrics Countdown</h4>
+<h4>Diagnostics</h4>
 <ul>
-<li>Improved countdown timing.</li>
-<li>Improved handling of playback seeking.</li>
-<li>Improved pause and resume synchronization.</li>
+<li>Added improved visibility into customization records.</li>
+<li>Added information about matched and unmatched artwork.</li>
+<li>Improved reporting of available animated and static assets.</li>
+</ul>
+<h3 style="margin-top:34px">v4.5.2 – Independent Artwork Identity Matching</h3>
+<h4>Added</h4>
+<ul>
+<li>Independent matching of library IDs and Apple Music catalog IDs.</li>
+<li>Improved support for uploaded albums without corresponding catalog IDs.</li>
+<li>Expanded support for locally customized album editions.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Artwork binding for personal music uploads.</li>
+<li>Matching of albums with multiple identifiers.</li>
+<li>Detection of custom album editions.</li>
+<li>Compatibility with albums containing local artwork but no official catalog association.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Artwork failing to appear when a catalog ID was unavailable.</li>
+<li>Incorrect assumptions that every library album had a corresponding catalog release.</li>
+<li>Artwork matching issues affecting expanded editions.</li>
+<li>Selected local artwork associations being ignored.</li>
+</ul>
+<h4>Additional changes from the 4.5.2 development period</h4>
+<ul>
+<li>Added Apple Music Motion / Local Motion / Off selection.</li>
+<li>Added MiniPlayer artwork crossfading.</li>
+<li>Improved artwork rendering in Preview.</li>
+<li>Improved album grid alignment.</li>
+<li>Added centering of incomplete album rows.</li>
+<li>Added independent Album View animation controls.</li>
+<li>Improved plugin settings accessibility.</li>
+<li>Added PowerShell-based configuration functionality.</li>
+<li>Improved local static artwork detection.</li>
+<li>Integrated additional artwork compatibility fixes.</li>
+</ul>
+<p>The exact revision numbers of these additional changes could not be recovered.</p>
+<h3 style="margin-top:34px">v4.5.3 – Unverified Version</h3>
+<p>No independently recoverable source snapshot or release notes are available. It cannot be confirmed whether this version was distributed separately.</p>
+<h3 style="margin-top:34px">v4.5.4 – Lyrics Countdown &amp; Interface Refinement</h3>
+<h4>Artwork</h4>
+<ul>
+<li>Preserved local animated artwork support.</li>
+<li>Preserved official Apple Music animated artwork.</li>
+<li>Preserved local static artwork handling.</li>
+<li>Preserved artwork previews.</li>
+<li>Preserved Immersive View and MiniPlayer integration.</li>
+</ul>
+<h4>Library</h4>
+<ul>
+<li>Improved Ghost Album hiding.</li>
+<li>Added optional experimental invalid-album detection.</li>
+<li>Improved centering of incomplete album grid rows.</li>
+<li>Improved the appearance of libraries with partially filled final rows.</li>
+</ul>
+<h4>MiniPlayer</h4>
+<ul>
+<li>Integrated Square MiniPlayer artwork visibility fixes.</li>
+<li>Improved artwork compatibility with the square layout.</li>
+<li>Preserved the native MiniPlayer interface.</li>
+</ul>
+<h4>Lyrics Countdown</h4>
+<ul>
+<li>Added instrumental countdown functionality.</li>
+<li>Added independent countdown enable/disable control.</li>
+<li>Added configurable countdown font size.</li>
+<li>Added configurable font weight.</li>
+<li>Added custom text color.</li>
+<li>Added opacity controls.</li>
+<li>Added position adjustments.</li>
+<li>Added configurable spacing.</li>
+<li>Added countdown display formats.</li>
+<li>Added glow effects.</li>
+<li>Added fade controls.</li>
+</ul>
+<h4>Fixed</h4>
+<ul>
+<li>Countdown disappearing before the final second.</li>
+<li>Incorrect countdown timing near the end of instrumental sections.</li>
+<li>Incorrect default countdown size.</li>
+</ul>
+<h4>Settings</h4>
+<ul>
+<li>Restored the default countdown font size to 15 px.</li>
+<li>Improved settings organization.</li>
+<li>Improved dropdown appearance in dark mode.</li>
+<li>Added plugin settings export.</li>
+<li>Added plugin settings import.</li>
+</ul>
+<h4>Technical significance</h4>
+<p>This is the earliest later-generation source snapshot explicitly documented by the embedded changelog recovered from the 5.4.2 installation patch.</p>
+<h2 style="margin-top:48px">5.x – Unified Cider Enhancement Platform</h2>
+<h3 style="margin-top:34px">v5.0.0 – Smart Artwork &amp; Configuration</h3>
+<h4>Artwork</h4>
+<h4>Added</h4>
+<ul>
+<li>Smart Artwork Fallback.</li>
+<li>Per-album animation controls.</li>
+<li>Optional Smart Animation Pause.</li>
+<li>Static poster generation from local animated artwork.</li>
+<li>Optional use of generated posters inside the library.</li>
+<li>More granular artwork configuration.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Artwork selection when multiple sources were available.</li>
+<li>Handling of unavailable animated artwork.</li>
+<li>Transitions between animated and static artwork.</li>
+<li>Control over individual album animations.</li>
+</ul>
+<h4>Lyrics Countdown</h4>
+<h4>Added</h4>
+<ul>
+<li>Live countdown preview.</li>
+<li>Separate countdown configuration profiles.</li>
+<li>Improved countdown customization workflow.</li>
+</ul>
+<h4>Settings</h4>
+<h4>Added</h4>
+<ul>
+<li>Collapsible settings sections.</li>
+<li>Additional diagnostic tools.</li>
+<li>Improved organization of artwork and lyrics settings.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Settings accessibility.</li>
+<li>Configuration management.</li>
+<li>Separation between individual functionality categories.</li>
+</ul>
+<h4>Excluded from the final release</h4>
+<ul>
+<li>Artwork Context Menu.</li>
+<li>Lyrics Highlight Color.</li>
+<li>Artwork Preloading.</li>
+</ul>
+<h3 style="margin-top:34px">v5.0.0 Unified – Module Integration</h3>
+<h4>Major architectural update</h4>
+<p>Merged four previously independent extensions into a single plugin:</p>
+<p>Module — Functionality</p>
+<p>Immersive Self-Uploaded Artwork — Local and official artwork rendering</p>
+<p>Custom EDM — Immersive karaoke effects</p>
+<p>Meteora Artwork Fix — Artwork-specific compatibility correction</p>
+<p>Viewport Context Menus — Context menu positioning</p>
+<h4>Settings architecture</h4>
+<h4>Added</h4>
+<ul>
+<li>Redesigned unified settings interface.</li>
+<li>Seven settings categories.</li>
+<li>Settings search.</li>
+<li>Collapsible settings groups.</li>
+<li>Persistent expanded/collapsed section state.</li>
+<li>Independent module controls.</li>
+<li>Module diagnostics.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Accessibility of individual features.</li>
+<li>Separation between artwork, lyrics and interface functionality.</li>
+<li>Management of settings previously distributed across multiple extensions.</li>
+</ul>
+<h4>Compatibility</h4>
+<h4>Preserved</h4>
+<ul>
+<li>Legacy plugin settings.</li>
+<li>Existing artwork associations.</li>
+<li>Local and official motion artwork.</li>
+<li>Ghost Album hiding.</li>
+<li>Square MiniPlayer artwork fixes.</li>
+<li>Existing Custom EDM configuration.</li>
+<li>Instrumental lyrics countdown.</li>
+<li>Default 15 px countdown font size.</li>
+</ul>
+<h4>Technical significance</h4>
+<p>The plugin transitioned from a dedicated artwork extension into a unified Cider customization platform.</p>
+<h3 style="margin-top:34px">v5.1.0 – Artwork Manager &amp; Custom EDM Studio</h3>
+<h4>Artwork management</h4>
+<h4>Added</h4>
+<ul>
+<li>Configurable artwork source priority.</li>
+<li>Artwork Manager.</li>
+<li>Static video frame selection.</li>
+<li>Artwork positioning controls.</li>
+<li>Artwork zoom controls.</li>
+<li>Artwork cache management.</li>
+<li>Option to pause artwork animations when music is paused.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Control over competing artwork sources.</li>
+<li>Static frame selection for animated albums.</li>
+<li>Artwork presentation inside supported application views.</li>
+<li>Management of cached artwork assets.</li>
+</ul>
+<h4>Custom EDM Studio</h4>
+<h4>Added</h4>
+<ul>
+<li>Custom EDM configuration interface.</li>
+<li>Adjustable effect intensity.</li>
+<li>Adjustable blur.</li>
+<li>Adjustable glow.</li>
+<li>Adjustable animation speed.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Customization of Immersive Sing Along effects.</li>
+<li>Integration with the existing Custom EDM motion style.</li>
+<li>Accessibility of visual effect configuration.</li>
+</ul>
+<h4>Lyrics</h4>
+<h4>Added</h4>
+<ul>
+<li>Lyrics countdown timing offset.</li>
+<li>Improved Lyric Sources integration.</li>
+<li>Improved provider classification.</li>
+<li>Improved automatic provider prioritization.</li>
+<li>Apple Music lyrics fallback.</li>
+<li>Duplicate request prevention.</li>
+<li>Improved retry handling.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Recognition of genuinely word-by-word synchronized lyrics.</li>
+<li>Handling of unavailable provider results.</li>
+<li>Prevention of unnecessary repeated lyrics requests.</li>
+<li>Compatibility between third-party lyrics sources and native lyrics.</li>
+</ul>
+<h4>Settings and management</h4>
+<h4>Added</h4>
+<ul>
+<li>Module Manager.</li>
+<li>Configuration presets.</li>
+<li>Backup functionality.</li>
+<li>Additional cache management controls.</li>
+</ul>
+<h4>Excluded from the final release</h4>
+<ul>
+<li>Instrumental Progress Bar.</li>
+<li>Artwork Transition Duration.</li>
+<li>Artwork Animation Speed.</li>
+</ul>
+<p>Custom EDM animation speed remained available independently of artwork video speed.</p>
+<h4>Limitations</h4>
+<ul>
+<li>Native per-track lyrics timing was not modified.</li>
+</ul>
+<h3 style="margin-top:34px">v5.2.0 – Advanced Customization Framework</h3>
+<h4>Artwork Editor</h4>
+<h4>Added</h4>
+<ul>
+<li>Per-album artwork editor.</li>
+<li>Individual crop controls.</li>
+<li>Individual zoom controls.</li>
+<li>Per-view motion overrides.</li>
+<li>Artwork color controls.</li>
+<li>Expanded bulk artwork importing.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Control over how artwork appears in different application views.</li>
+<li>Customization of album-specific artwork.</li>
+<li>Separation between global and per-album artwork behavior.</li>
+</ul>
+<h4>Lyrics</h4>
+<h4>Added</h4>
+<ul>
+<li>Lyrics typography customization.</li>
+<li>Optional persistent lyrics cache.</li>
+<li>Additional retry functionality.</li>
+<li>Lyrics provider diagnostics.</li>
+<li>Experimental native provider menu trigger recovery.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Handling of previously retrieved lyrics.</li>
+<li>Recovery from unsuccessful provider requests.</li>
+<li>Visibility into provider behavior.</li>
+<li>Integration with the separate Lyric Sources plugin.</li>
+</ul>
+<h4>Immersive View</h4>
+<h4>Added</h4>
+<ul>
+<li>Immersive Background appearance controls.</li>
+<li>Artwork reflection effects.</li>
+<li>Configurable artwork glow.</li>
+<li>Configurable artwork corner radius.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Customization of the Immersive artwork presentation.</li>
+<li>Control over background appearance.</li>
+<li>Visual consistency between artwork and surrounding interface elements.</li>
+</ul>
+<h4>MiniPlayer</h4>
+<h4>Added</h4>
+<ul>
+<li>Adjustable artwork size.</li>
+<li>Adjustable artwork opacity.</li>
+<li>Available audio stream information.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>MiniPlayer artwork presentation.</li>
+<li>Accessibility of supported stream information.</li>
+</ul>
+<h4>Library</h4>
+<h4>Added</h4>
+<ul>
+<li>Library indicators.</li>
+<li>Album grid customization.</li>
+<li>Duplicate album detection.</li>
+<li>Missing artwork detection.</li>
+<li>Album track indicators.</li>
+<li>Additional available audio information.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Identification of incomplete or duplicated library entries.</li>
+<li>Customization of library presentation.</li>
+<li>Visibility into album properties.</li>
+</ul>
+<h4>Performance and diagnostics</h4>
+<h4>Added</h4>
+<ul>
+<li>Configurable generated poster cache limit.</li>
+<li>Additional compatibility diagnostics.</li>
+</ul>
+<h4>Settings</h4>
+<h4>Added</h4>
+<ul>
+<li>Basic settings mode.</li>
+<li>Advanced settings mode.</li>
+<li>Favorite settings sections.</li>
+<li>Individual field reset functionality.</li>
+<li>Settings undo functionality.</li>
+<li>Integrated version history.</li>
+</ul>
+<h4>Installation improvements</h4>
+<ul>
+<li>SHA-256 verification of supported plugin source files.</li>
+<li>Verification of the Lyric Sources plugin before applying modifications.</li>
+<li>Backup of modified source files.</li>
+<li>Backup of the plugin manifest.</li>
+<li>Automatic rollback if installation failed.</li>
+</ul>
+<h4>Excluded from the final release</h4>
+<ul>
+<li>Queue Duration.</li>
+<li>Album Release Year.</li>
+<li>Instrumental Progress Bar.</li>
+</ul>
+<h4>Known limitations</h4>
+<ul>
+<li>Native provider menu trigger recovery remained experimental.</li>
+<li>Complete native layout editing was not implemented.</li>
+<li>Native per-song lyric timing modification was not completed.</li>
+</ul>
+<h4>Cider-5.2.0-PowerShell.txt</h4>
+<h3 style="margin-top:34px">v5.3.0 – Bulk Artwork Manager</h3>
+<h4>Album selection</h4>
+<h4>Added</h4>
+<ul>
+<li>Dedicated Bulk Artwork Manager.</li>
+<li>Bulk album selection.</li>
+<li>Album search.</li>
+<li>Selection of individual artwork variants.</li>
+<li>Selection between official and locally stored artwork.</li>
+</ul>
+<h4>Artwork export</h4>
+<h4>Added</h4>
+<ul>
+<li>Bulk ZIP artwork export.</li>
+<li>Export of selected album artworks.</li>
+<li>Exact artwork variant selection.</li>
+<li>Optional static artwork fallback.</li>
+<li>Artwork manifest generation.</li>
+</ul>
+<h4>Artwork import</h4>
+<h4>Added</h4>
+<ul>
+<li>Importing selected artwork files.</li>
+<li>ZIP archive importing.</li>
+<li>Manifest-based album matching.</li>
+<li>Artwork import preview.</li>
+<li>Manual album assignment.</li>
+<li>Existing artwork replacement options.</li>
+<li>Import progress reporting.</li>
+<li>Import cancellation.</li>
+<li>Retry functionality.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Assignment of imported artwork to existing library albums.</li>
+<li>Handling of multiple artwork files.</li>
+<li>Control over replacing previously customized artwork.</li>
+</ul>
+<h4>Alternate-edition artwork recovery</h4>
+<h4>Added</h4>
+<ul>
+<li>Searching for animated artwork in alternative Apple Music album editions.</li>
+<li>Artist identity validation.</li>
+<li>Album title validation.</li>
+<li>Track-order validation.</li>
+<li>Optional importing of recovered animations.</li>
+<li>Static artwork fallback when no animation was available.</li>
+</ul>
+<h4>Technical changes</h4>
+<ul>
+<li>Introduced plugin-owned storage for imported artwork.</li>
+<li>Avoided direct modifications to Cider&#x27;s native customization database during artwork importing.</li>
+<li>Added additional safeguards against incorrect album matching.</li>
+</ul>
+<h4>Library typography</h4>
+<h4>Added</h4>
+<ul>
+<li>Optional bold library text.</li>
+<li>Independent control over the library typography modification.</li>
+</ul>
+<h4>Installation</h4>
+<h4>Improved</h4>
+<ul>
+<li>Source checksum verification.</li>
+<li>Binary delta patch validation.</li>
+<li>Automatic backup before updating.</li>
+<li>Rollback protection.</li>
+<li>Validation of the updated plugin manifest.</li>
+</ul>
+<h3 style="margin-top:34px">v5.4.0 – Sound Analysis &amp; Collection Tools</h3>
+<h4>Personal cloud-upload Sound Analysis</h4>
+<h4>Added</h4>
+<ul>
+<li>Sound Analysis for confirmed personal cloud-uploaded songs.</li>
+<li>Playback-based audio analysis.</li>
+<li>BPM estimation.</li>
+<li>Musical key estimation.</li>
+<li>Detectable fade analysis.</li>
+<li>Optional original local audio file analysis.</li>
+<li>Integrated LUFS measurement for readable audio files.</li>
+</ul>
+<h4>Native integration</h4>
+<ul>
+<li>Added an adapter for Cider&#x27;s native Properties → Sound interface.</li>
+<li>Added conditional integration with supported SPA builds.</li>
+<li>Preserved native Apple Music audio-analysis information.</li>
+<li>Added local analysis only for eligible personal uploads.</li>
+</ul>
+<h4>Safeguards</h4>
+<ul>
+<li>Avoided replacing existing native catalog analysis.</li>
+<li>Restricted source modifications to verified application builds.</li>
+<li>Avoided generating unsupported character or vocal-analysis metrics.</li>
+</ul>
+<h4>Artwork collection tools</h4>
+<h4>Added</h4>
+<ul>
+<li>Advanced artwork recovery.</li>
+<li>Album edition browser.</li>
+<li>Artwork variant quality comparison.</li>
+<li>Artwork collection statistics.</li>
+<li>Inspection of actual catalog artwork variants.</li>
+<li>Recovery of uniquely matched animations.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Identification of alternative album artwork.</li>
+<li>Comparison of available artwork variants.</li>
+<li>Visibility into artwork collection coverage.</li>
+</ul>
+<h4>Library typography</h4>
+<h4>Added</h4>
+<ul>
+<li>Adjustable font weight.</li>
+<li>Adjustable font size.</li>
+<li>Adjustable line height.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Customization of library text appearance.</li>
+<li>Control over text density and readability.</li>
+</ul>
+<h4>Backup functionality</h4>
+<h4>Added</h4>
+<ul>
+<li>Manual local artwork backups.</li>
+<li>Optional weekly backup download requests.</li>
+<li>Additional backup configuration.</li>
+<li>Additional diagnostic functionality.</li>
+</ul>
+<h4>Settings</h4>
+<h4>Added</h4>
+<ul>
+<li>Dedicated artwork collection tools.</li>
+<li>Dedicated Sound Analysis settings.</li>
+<li>English version history.</li>
+<li>Expanded technical diagnostics.</li>
+</ul>
+<h4>Installation and compatibility</h4>
+<h4>Added</h4>
+<ul>
+<li>Guarded native SPA modifications.</li>
+<li>Native bundle checksum validation.</li>
+<li>Automatic backup of modified application files.</li>
+<li>Rollback protection for both plugin and supported native files.</li>
+</ul>
+<h4>Known limitations</h4>
+<ul>
+<li>Native Sound integration depended on the installed Cider build.</li>
+<li>Offline analysis required access to readable audio files.</li>
+<li>Advanced character and vocal-analysis metrics were unavailable.</li>
+<li>Complete native Sound integration was not verified.</li>
+</ul>
+<h4>Cider-5.4.0-PowerShell.txt</h4>
+<h3 style="margin-top:34px">v5.4.1 – Batch Offline Sound Analysis</h3>
+<h4>Offline analysis</h4>
+<h4>Added</h4>
+<ul>
+<li>Batch Offline Sound Analysis.</li>
+<li>Analysis of up to 100 readable personal audio files per batch.</li>
+<li>Library scanning for eligible uploads.</li>
+<li>Automatic file-to-song matching.</li>
+<li>Explicit confirmation of matched audio files.</li>
+<li>Batch progress reporting.</li>
+<li>Batch cancellation.</li>
+<li>Persistent analysis results.</li>
+</ul>
+<h4>Supported analysis</h4>
+<h4>BPM estimation</h4>
+<p>Estimated tempo of a readable audio recording.</p>
+<h4>Musical key estimation</h4>
+<p>Estimated tonal center and musical key.</p>
+<h4>Integrated LUFS</h4>
+<p>Measurement of integrated audio loudness.</p>
+<h4>Fade analysis</h4>
+<p>Detection of identifiable audio fades.</p>
+<h4>Improved</h4>
+<ul>
+<li>Removed the playback requirement for readable offline files.</li>
+<li>Improved analysis workflow for multiple personal uploads.</li>
+<li>Improved persistence of completed analysis results.</li>
+</ul>
+<h4>Safeguards</h4>
+<ul>
+<li>Excluded catalog-linked songs.</li>
+<li>Excluded songs already containing native audio analysis.</li>
+<li>Required explicit file-to-track pairing.</li>
+<li>Required readable original audio files.</li>
+</ul>
+<h4>Technical changes</h4>
+<ul>
+<li>Added batch job cancellation when the plugin stops.</li>
+<li>Added source checksum verification for the exact 5.4.0 baseline.</li>
+<li>Added dedicated offline analysis settings.</li>
+</ul>
+<h4>Cider-5.4.1-PowerShell.txt</h4>
+<h3 style="margin-top:34px">v5.4.2 – Sound, Typography &amp; Artwork Refinement</h3>
+<h4>Native typography fixes</h4>
+<h4>Fixed</h4>
+<ul>
+<li>Song title targeting within native ListItem rows.</li>
+<li>Song duration targeting.</li>
+<li>Typography targeting inside RichAlbumGridTrack rows.</li>
+<li>Incorrect treatment of selected album and artist card text.</li>
+</ul>
+<h4>Added</h4>
+<ul>
+<li>Independent album and artist card bolding.</li>
+<li>Separate opt-in configuration for card typography.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Preserved existing font weights equal to or greater than the selected value.</li>
+<li>Reduced unnecessary typography overrides.</li>
+<li>Improved distinction between track text and album card text.</li>
+</ul>
+<h4>Available typography values</h4>
+<p>Setting — Available values</p>
+<p>Font weight — 600, 650, 700, 750, 800</p>
+<p>Font size — 80–130%, in 10% increments</p>
+<p>Line height — Native, 100%, 120%, 140%, 160%, 180%</p>
+<h4>Static-only artwork export</h4>
+<h4>Added</h4>
+<ul>
+<li>Dedicated static-only ZIP export.</li>
+<li>Detection of official animated artwork in the current album edition.</li>
+<li>Detection of animated artwork in reachable alternative catalog editions.</li>
+<li>Additional checks before classifying an album as static-only.</li>
+</ul>
+<h4>Exclusions</h4>
+<ul>
+<li>Albums containing local animated artwork.</li>
+<li>Albums with available official animated artwork.</li>
+<li>Albums with incomplete edition searches.</li>
+<li>Albums with unsuccessful edition searches.</li>
+<li>Albums whose motion artwork availability could not be established.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Accuracy of static-only artwork exports.</li>
+<li>Prevention of incorrectly exporting static artwork for albums with available animations.</li>
+</ul>
+<h4>Sound Analysis</h4>
+<h4>Improved</h4>
+<ul>
+<li>Personal cloud-upload identity resolution.</li>
+<li>Apple Music library API fallback.</li>
+<li>Playback analyzer selection.</li>
+<li>Native Sound adapter compatibility.</li>
+<li>Detection of eligible uploaded songs.</li>
+</ul>
+<h4>Added</h4>
+<ul>
+<li>Personal upload diagnostics.</li>
+<li>Analyzer availability diagnostics.</li>
+<li>Additional troubleshooting information.</li>
+</ul>
+<h4>Version history</h4>
+<h4>Added</h4>
+<ul>
+<li>Expanded English changelog.</li>
+<li>Detailed individual version descriptions.</li>
+<li>Changelog clipboard export.</li>
+</ul>
+<h4>Installation</h4>
+<h4>Improved</h4>
+<ul>
+<li>Validation of supported native SPA builds.</li>
+<li>Compatibility with previously installed native Sound adapters.</li>
+<li>Automatic backup of modified files.</li>
+<li>Checksum verification and rollback safeguards.</li>
+</ul>
+<h4>Known limitations</h4>
+<ul>
+<li>Native compact song-page Sound integration remained unverified.</li>
+<li>Offline analysis still required readable audio.</li>
+<li>Unsupported character and vocal metrics were not fabricated.</li>
+</ul>
+<h4>Cider-5.4.2-PowerShell.txt</h4>
+<h2 style="margin-top:48px">5.5.x – Simplification &amp; Core Feature Refinement</h2>
+<h3 style="margin-top:34px">v5.5.0 – Major Cleanup</h3>
+<p>Release objective: reduce unnecessary complexity and return the plugin to its most useful artwork, lyrics and interface functionality.</p>
+<h4>Removed Sound Analysis functionality</h4>
+<ul>
+<li>Removed Uploaded Tracks Sound Analysis.</li>
+<li>Removed Batch Offline Sound Analysis.</li>
+<li>Removed local audio-analysis functionality.</li>
+<li>Removed plugin-generated BPM estimation.</li>
+<li>Removed plugin-generated musical key estimation.</li>
+<li>Removed plugin-generated LUFS measurements.</li>
+<li>Removed plugin-generated fade analysis.</li>
+<li>Removed associated personal-upload diagnostics.</li>
+<li>Removed associated Sound Analysis configuration.</li>
+<li>Removed experimental integration with native Sound properties.</li>
+</ul>
+<h4>Removed advanced functionality</h4>
+<ul>
+<li>Removed unnecessary performance management modules.</li>
+<li>Removed unnecessary background task management modules.</li>
+<li>Removed advanced edition comparison functionality.</li>
+<li>Removed lyrics prefetching.</li>
+<li>Removed background lyrics scanning.</li>
+<li>Removed unnecessary advanced diagnostics.</li>
+<li>Removed associated experimental settings.</li>
+</ul>
+<h4>Preserved artwork functionality</h4>
+<ul>
+<li>Local animated artwork.</li>
+<li>Official Apple Music motion artwork.</li>
+<li>Local static artwork.</li>
+<li>Album View artwork.</li>
+<li>Immersive View artwork.</li>
+<li>Application-wide Immersive Background.</li>
+<li>MiniPlayer artwork.</li>
+<li>Preview artwork.</li>
+<li>Artwork importing and exporting in the initial cleanup revision.</li>
+</ul>
+<h4>Preserved lyrics functionality</h4>
+<ul>
+<li>Custom EDM.</li>
+<li>Immersive Sing Along customization.</li>
+<li>Instrumental Lyrics Countdown.</li>
+<li>Existing countdown appearance configuration.</li>
+<li>Existing lyrics-related settings.</li>
+</ul>
+<h4>Preserved interface functionality</h4>
+<ul>
+<li>Ghost Album hiding.</li>
+<li>Centered incomplete album rows.</li>
+<li>Square MiniPlayer artwork fix.</li>
+<li>Meteora Artwork Fix.</li>
+<li>Essential library appearance improvements.</li>
+<li>Applicable AAC audio-quality fallback.</li>
+</ul>
+<h4>Technical cleanup</h4>
+<h4>Added</h4>
+<ul>
+<li>Restoration of Cider&#x27;s original native Sound adapter for recognized modified builds.</li>
+<li>SHA-256 verification of the installation package.</li>
+<li>Plugin manifest validation.</li>
+<li>Installation rollback safeguards.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Separation between the plugin and Cider&#x27;s native Sound implementation.</li>
+<li>Reduced plugin architecture complexity.</li>
+<li>Removed obsolete configuration and functionality.</li>
+</ul>
+<h4>Data preservation</h4>
+<ul>
+<li>Preserved Cider IndexedDB.</li>
+<li>Preserved Cider Local Storage.</li>
+<li>Avoided deleting native application data.</li>
+<li>Preserved existing artwork assets.</li>
+</ul>
+<h4>Compatibility</h4>
+<ul>
+<li>Native Sound restoration was restricted to verified source versions.</li>
+<li>Unknown or independently modified application bundles were not automatically overwritten.</li>
+</ul>
+<h4>Install-Cider-5.5.0.txt</h4>
+<h3 style="margin-top:34px">v5.5.0 Artwork Simple – Additional Cleanup</h3>
+<p>A separate development revision distributed under the same 5.5.0 version number.</p>
+<h4>Removed</h4>
+<ul>
+<li>Per-Album Motion configuration.</li>
+<li>Bulk Artwork Manager.</li>
+<li>Bulk Artwork Import.</li>
+<li>Bulk Artwork Export.</li>
+<li>Artwork Variants interface.</li>
+<li>Import Artwork controls.</li>
+<li>Advanced artwork edition selection.</li>
+<li>Associated editions.js module.</li>
+<li>Unnecessary artwork management settings.</li>
+</ul>
+<h4>Retained</h4>
+<ul>
+<li>Nine essential artwork settings toggles.</li>
+<li>Core local and official motion artwork functionality.</li>
+<li>Existing local static artwork functionality.</li>
+<li>Album View integration.</li>
+<li>Immersive View integration.</li>
+<li>Immersive Background integration.</li>
+<li>MiniPlayer integration.</li>
+<li>Existing artwork compatibility fixes.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Simplified Artwork settings.</li>
+<li>Reduced the number of advanced artwork management controls.</li>
+<li>Reduced unnecessary feature overlap.</li>
+<li>Improved separation between essential functionality and removed experimental modules.</li>
+</ul>
+<h4>Technical significance</h4>
+<p>This revision established the simplified artwork configuration intended to remain unchanged during subsequent lyrics and interface updates.</p>
+<h3 style="margin-top:34px">v5.5.1 – Lyrics &amp; Interface Refinement</h3>
+<p>The documented scope of this update consists of five main improvements. Some implementation changes were reported in development, but the complete final source is unavailable.</p>
+<ul>
+<li>Smart Lyrics Provider Selection</li>
+</ul>
+<h4>Intended functionality</h4>
+<ul>
+<li>Automatically select the best available lyrics source.</li>
+<li>Prioritize genuinely word-by-word synchronized lyrics.</li>
+<li>Prefer native Apple Music lyrics over lower-quality fallback results when appropriate.</li>
+<li>Prefer synchronized lyrics over unsynchronized lyrics.</li>
+<li>Prevent delayed, lower-quality provider results from replacing better results.</li>
+<li>Preserve manually selected lyrics providers.</li>
+</ul>
+<h4>Intended automatic priority</h4>
+<p>1</p>
+<h4>Genuine word-by-word lyrics</h4>
+<h4>Highest synchronization granularity</h4>
+<p>2</p>
+<h4>Apple Music lyrics</h4>
+<h4>Native provider preference</h4>
+<p>3</p>
+<h4>Other synchronized lyrics</h4>
+<h4>Alternative synchronized providers</h4>
+<p>4</p>
+<h4>Unsynchronized lyrics</h4>
+<h4>Last available fallback</h4>
+<h4>Implementation limitation</h4>
+<ul>
+<li>The existing Lyric Sources implementation did not fully match the expected patch location.</li>
+<li>Complete installation of the intended automatic provider-selection behavior could not be independently verified.</li>
+<li>Lyrics Provider Menu Fix</li>
+</ul>
+<h4>Intended fixes</h4>
+<ul>
+<li>Restore the native lyrics provider menu trigger.</li>
+<li>Improve accessibility of the provider selection menu.</li>
+<li>Resolve compatibility issues affecting opening the provider interface.</li>
+<li>Preserve manual lyrics source selection.</li>
+<li>Independent Bold Text</li>
+</ul>
+<h4>Added or requested</h4>
+<ul>
+<li>Independent Bold Text configuration.</li>
+<li>Separation of basic bold text functionality from advanced typography modifications.</li>
+<li>Simplified control over library text weight.</li>
+</ul>
+<h4>Improved</h4>
+<ul>
+<li>Reduced dependence on unnecessary font size and line-height modifications.</li>
+<li>More granular control over essential library appearance changes.</li>
+<li>Accurate Lyrics Countdown</li>
+</ul>
+<h4>Intended improvements</h4>
+<ul>
+<li>More accurate instrumental countdown synchronization.</li>
+<li>Improved countdown behavior when seeking within a track.</li>
+<li>Improved pause handling.</li>
+<li>Improved resume handling.</li>
 <li>Improved track-change handling.</li>
 <li>Improved lyrics-provider-change handling.</li>
+<li>Reduced countdown timing inconsistencies.</li>
 </ul>
-<h4>Sound Cleanup</h4>
+<h4>Preserved</h4>
 <ul>
-<li>Attempted to remove remaining obsolete Sound Analysis integration.</li>
-<li>Full native Sound cleanup remained incomplete because the installed Cider source differed from the expected version.</li>
+<li>Existing countdown customization.</li>
+<li>Existing countdown display formats.</li>
+<li>Existing font and appearance settings.</li>
+<li>Native Sound Cleanup</li>
 </ul>
-<h4>Final cleanup</h4>
+<h4>Intended changes</h4>
 <ul>
-<li>Updated the plugin version to 5.5.1.</li>
-<li>Updated the English changelog.</li>
-<li>Subsequently removed the built-in changelog at the user&#x27;s request.</li>
-<li>Subsequently removed plugin backups at the user&#x27;s request.</li>
+<li>Remove remaining obsolete Sound Analysis integration.</li>
+<li>Restore native Sound behavior.</li>
+<li>Remove remaining dependencies on previously removed audio-analysis modules.</li>
 </ul>
+<h4>Compatibility limitation</h4>
+<ul>
+<li>Some native Cider source files differed from the expected patch versions.</li>
+<li>Complete restoration of every independently modified native file could not be confirmed.</li>
+</ul>
+<h4>Preserved functionality</h4>
+<ul>
+<li>All nine existing artwork toggles.</li>
+<li>Local animated artwork.</li>
+<li>Official Apple Music motion artwork.</li>
+<li>Local static artwork.</li>
+<li>MiniPlayer artwork.</li>
+<li>Immersive View artwork.</li>
+<li>Immersive Background.</li>
+<li>Custom EDM.</li>
+<li>Essential interface fixes.</li>
+</ul>
+<h4>Excluded functionality</h4>
+<ul>
+<li>Remember Lyrics Provider per Track.</li>
+<li>Reintroduction of removed artwork management modules.</li>
+<li>Reintroduction of removed Sound Analysis functionality.</li>
+</ul>
+<h4>Subsequent housekeeping</h4>
+<ul>
+<li>Removal of the built-in changelog was requested.</li>
+<li>Removal of historical plugin backups was requested.</li>
+</ul>
+<p>The exact final state of these housekeeping operations cannot be independently verified from the surviving source files.</p>
 </div></section>
 </main>
 <footer><div class="foot">
