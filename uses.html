@@ -30,7 +30,7 @@ nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(
 .nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 .logo span{color:var(--accent)}
-.nav-links{display:flex;gap:22px;font-size:.94rem}
+.nav-links{display:flex;gap:22px;font-size:.94rem;align-items:center}
 .nav-links a{color:var(--muted);text-decoration:none}
 .nav-links a:hover{color:var(--text)}
 @media(max-width:640px){.nav-links{gap:14px;font-size:.88rem}.nav-links{flex-wrap:wrap;justify-content:flex-end}}
@@ -173,7 +173,7 @@ body{background:radial-gradient(1100px 520px at 85% -10%,rgba(255,122,69,.16),tr
 html[data-theme="light"]{--bg:#f4f5f8;--bg2:#eceef3;--card:#ffffff;--card2:#f7f8fb;--text:#141824;--muted:#4a5468;--faint:#6b768c;--line:rgba(20,24,36,.12)}
 html[data-theme="light"] body::before{background:radial-gradient(900px 520px at 85% -10%,rgba(139,124,255,.16),transparent 60%),radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.14),transparent 60%),linear-gradient(180deg,#fafbfc,#f4f5f8 40%)}
 html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
-.theme-btn{cursor:pointer;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
+.theme-btn{cursor:pointer;line-height:1;align-self:center;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 14px;font:inherit;font-size:.9rem}
 .theme-btn:hover{color:var(--text)}
 </style>
 </head>
@@ -190,23 +190,23 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 <p class="lead">The software behind the projects and the listening. Alternative and open-source where it is better, deep customisation everywhere, and tweaks that survive app updates.</p>
 </section>
 <section><h2>Music</h2><div class="grid">
-<div class="mini reveal"><h3>Cider</h3><p class="meta">Apple Music client</p><p>Digital listening with my own Immersive Motion Artwork plugin and custom CSS. Animated artwork in Immersive View, MiniPlayer and library grids.</p></div>
-<div class="mini reveal"><h3>Vinyl first</h3><p class="meta">~99% of listening</p><p>Two turntable setups, wet cleaning, and mastering checks before buying. The collection has its own page.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/applemusic/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Cider</h3><p class="meta">Apple Music client</p><p>Digital listening with my own Immersive Motion Artwork plugin and custom CSS. Animated artwork in Immersive View, MiniPlayer and library grids.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/discogs/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Vinyl first</h3><p class="meta">~99% of listening</p><p>Two turntable setups, wet cleaning, and mastering checks before buying. The collection has its own page.</p></div>
 </div></section>
 <section><h2>Minecraft</h2><div class="grid">
-<div class="mini reveal"><h3>GDLauncher Carbon</h3><p class="meta">Modpack launcher</p><p>Runs the NeoForge 1.21.1 SMP with 500+ mods. Bytecode and JAR patching when mods disagree, Sodium and Placebo included.</p></div>
-<div class="mini reveal"><h3>Paper</h3><p class="meta">BedWars server</p><p>A Paper 1.21.1 BedWars server built from scratch, plus Cities: Skylines II with 200+ mods on the side.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/minecraft/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">GDLauncher Carbon</h3><p class="meta">Modpack launcher</p><p>Runs the NeoForge 1.21.1 SMP with 500+ mods. Bytecode and JAR patching when mods disagree, Sodium and Placebo included.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/minecraft/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Paper</h3><p class="meta">BedWars server</p><p>A Paper 1.21.1 BedWars server built from scratch, plus Cities: Skylines II with 200+ mods on the side.</p></div>
 </div></section>
 <section><h2>Development</h2><div class="grid">
-<div class="mini reveal"><h3>Java / NeoForge / Forge</h3><p class="meta">Mods</p><p>Mixins, reflection and rendering internals from 1.8.9 to 1.21.1. Vulkan and DLSS through VulkanMod Reforged.</p></div>
-<div class="mini reveal"><h3>Rust</h3><p class="meta">Alternative clients</p><p>rustup, Cargo, NASM, LLVM and VS Build Tools. Alternative Discord clients like Serein and Gravecord, with my own tweaks.</p></div>
-<div class="mini reveal"><h3>JavaScript / CSS</h3><p class="meta">Plugins and web</p><p>Cider plugins, userscripts and this site. Vanilla DOM, no framework where none is needed.</p></div>
-<div class="mini reveal"><h3>PowerShell</h3><p class="meta">Windows tweaks</p><p>Context-menu shims, app tweaks and automation that survive updates. Windows 11 Insider, in English.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/openjdk/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Java / NeoForge / Forge</h3><p class="meta">Mods</p><p>Mixins, reflection and rendering internals from 1.8.9 to 1.21.1. Vulkan and DLSS through VulkanMod Reforged.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/rust/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Rust</h3><p class="meta">Alternative clients</p><p>rustup, Cargo, NASM, LLVM and VS Build Tools. Alternative Discord clients like Serein and Gravecord, with my own tweaks.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/javascript/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">JavaScript / CSS</h3><p class="meta">Plugins and web</p><p>Cider plugins, userscripts and this site. Vanilla DOM, no framework where none is needed.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/powershell/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">PowerShell</h3><p class="meta">Windows tweaks</p><p>Context-menu shims, app tweaks and automation that survive updates. Windows 11 Insider, in English.</p></div>
 </div></section>
 <section><h2>Everyday</h2><div class="grid">
-<div class="mini reveal"><h3>GitHub</h3><p class="meta">Code and releases</p><p>All projects live there, including this site on GitHub Pages.</p></div>
-<div class="mini reveal"><h3>iOS sideloading</h3><p class="meta">zsign + ideviceinstaller</p><p>IPA signing and USB installation from Windows, Gestalt tweaks and alternative clients on an older iPhone, no data wipes.</p></div>
-<div class="mini reveal"><h3>Wallpaper Engine</h3><p class="meta">Desktop</p><p>Animated wallpapers to match the animated album artwork.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/github/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">GitHub</h3><p class="meta">Code and releases</p><p>All projects live there, including this site on GitHub Pages.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/apple/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">iOS sideloading</h3><p class="meta">zsign + ideviceinstaller</p><p>IPA signing and USB installation from Windows, Gestalt tweaks and alternative clients on an older iPhone, no data wipes.</p></div>
+<div class="mini reveal"><h3><img src="https://cdn.simpleicons.org/steam/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Wallpaper Engine</h3><p class="meta">Desktop</p><p>Animated wallpapers to match the animated album artwork.</p></div>
 </div></section>
 </main>
 <footer><div class="foot">
