@@ -25,9 +25,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
   radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.13),transparent 60%),
   linear-gradient(180deg,#0d1017,#0b0d12 40%)}
 a{color:inherit}
-.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 22px}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 clamp(22px,6vw,72px)}
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px clamp(22px,6vw,72px);display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 .logo span{color:var(--accent)}
 .nav-links{display:flex;gap:22px;font-size:.94rem;align-items:center}
@@ -198,7 +198,7 @@ header::after{content:"";position:absolute;width:560px;height:560px;right:-160px
 <header>
   <div class="eyebrow">@matybachy · Prague</div>
   <h1>Minecraft graphics,<br><span class="grad">pushed further.</span></h1>
-  <p class="lead">I build <strong>Java mods that bring shader packs, Vulkan rendering and NVIDIA DLSS</strong> to Minecraft — the kind of graphics work the game was never designed for. Off the keyboard: vinyl records, metal, and an unhealthy interest in mastering and pressings.</p>
+  <p class="lead">I build <strong>Java mods that bring shader packs, Vulkan rendering and NVIDIA DLSS</strong> to Minecraft — the kind of graphics work the game was never designed for. Rendering pipelines, shader translation, DLSS integration and the unglamorous compatibility work that makes big modpacks run. Everything below is public, tested on my own hardware, and labelled honestly.</p>
   <div class="actions">
     <a class="btn primary" href="projects.html">View projects</a>
     <a class="btn" href="https://github.com/matybachy">GitHub profile</a>
@@ -226,9 +226,9 @@ header::after{content:"";position:absolute;width:560px;height:560px;right:-160px
   <div class="sec-head"><h2>Recent updates</h2><p>Small numbers, honestly labelled — this is a work in progress, not a product launch.</p></div>
   <div class="panel reveal">
     <ul class="changelog">
-      <li><time>15 Dec 2026</time><span>Cider plugin published on GitHub: <a href="https://github.com/matybachy/cider-immersive-motion-artwork">cider-immersive-motion-artwork</a>, with the full changelog from v1.0.0.</span></li>
-      <li><time>15 Dec 2026</time><span>Portfolio split into multiple pages, with a guide, per-project pages and a vinyl section.</span></li>
       <li><time>21 Dec 2026</time><span>Cider plugin v5.6.5 released: transparent Audio Settings and restyled dropdowns. Since v5.6.4 the lyrics providers are built in, so there is only one download.</span></li>
+      <li><time>15 Dec 2026</time><span>Cider plugin published on GitHub: <a href="https://github.com/matybachy/cider-immersive-motion-artwork">cider-immersive-motion-artwork</a>, with the full changelog from v1.0.0.</span></li>
+      <li><time>15 Dec 2026</time><span>Portfolio split into multiple pages, with a guide and per-project pages.</span></li>
       <li><time>Nov 2026</time><span>Super Resolution VMR: DLSS upscaling tested at 1280×720 → 2560×1440 on an RTX 5060 Ti. No jar yet.</span></li>
       <li><time>Nov 2026</time><span>Opal Compat: shader packs on Vulkan, with Distant Horizons, Create and Mekanism support. Alpha, one GPU tested so far.</span></li>
       <li><time>Oct 2026</time><span>ArgentumForge: 15 unit tests passing; the Mixin-free revision has not been run in game yet.</span></li>

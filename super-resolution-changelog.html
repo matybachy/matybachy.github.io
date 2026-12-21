@@ -25,9 +25,9 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;background:
   radial-gradient(800px 480px at -10% 22%,rgba(255,122,69,.13),transparent 60%),
   linear-gradient(180deg,#0d1017,#0b0d12 40%)}
 a{color:inherit}
-.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 22px}
+.wrap{position:relative;max-width:var(--max);margin:0 auto;padding:0 clamp(22px,6vw,72px)}
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(11,13,18,.78);border-bottom:1px solid var(--line)}
-.nav-in{max-width:var(--max);margin:0 auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px clamp(22px,6vw,72px);display:flex;align-items:center;justify-content:space-between;gap:18px}
 .logo{font-family:Sora,sans-serif;font-weight:800;letter-spacing:-.02em;text-decoration:none}
 .logo span{color:var(--accent)}
 .nav-links{display:flex;gap:22px;font-size:.94rem;align-items:center}
