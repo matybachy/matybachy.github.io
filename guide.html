@@ -6,6 +6,12 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Step-by-step installation guides for Opal Compat, Super Resolution VMR and ArgentumForge.">
 <title>Guide — Maty Bachy</title>
+<meta name="description" content="MatyBachy — Minecraft graphics mods, Vulkan shader packs, DLSS and a Cider plugin for animated artwork and smart lyrics.">
+<meta property="og:title" content="Guide — Maty Bachy">
+<meta property="og:description" content="Minecraft graphics, pushed further. Shader packs on Vulkan, DLSS, and a Cider plugin.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://github.com/user-attachments/assets/68c7d665-9f54-4949-aff9-34d2304b9228">
+
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23101218'/%3E%3Cpath d='M14 46V18l18 16 18-16v28' fill='none' stroke='%23ff7a45' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,7 +179,7 @@ html[data-theme="light"] body::before{background:radial-gradient(900px 520px at 
 html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 .theme-btn{cursor:pointer;display:inline-flex;align-items:center;height:30px;padding:0 14px;line-height:1;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;font:inherit;font-size:.9rem;align-self:center;margin:0;vertical-align:middle}
 .theme-btn:hover{color:var(--text)}
-</style>
+/*mobile-fix*/@media(max-width:640px){.nav-in{flex-direction:column;align-items:center;gap:8px}.nav-links{justify-content:center;flex-wrap:wrap}.grid{grid-template-columns:1fr!important}.stats{grid-template-columns:1fr 1fr}h1{font-size:2.4rem}.lead{font-size:1rem}section{padding:36px 0 8px}img{max-width:100%;height:auto}}</style>
 </head>
 <body>
 <div id="progress" aria-hidden="true"></div>
@@ -249,6 +255,9 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
       <li>Anything else: the log says what happened and why a feature stood down.</li></ul></div>
   </div>
 </section>
+<section><div class="panel"><h2>First time installing a mod?</h2>
+<p>Short version. Install Minecraft 1.21.1, then NeoForge for 1.21.1 from the NeoForge site. Start the game once, close it. A folder called <b>mods</b> appears in your Minecraft folder. Put the downloaded jar files in there, nothing to unzip. For Opal Compat you also need VulkanMod Reforged in the same folder. Start the game again and the mods are in. If it crashes, remove the last jar you added and read the log, it usually names the problem.</p>
+<p>For the Cider plugin: unzip it into Cider's plugins folder so the folder is named <b>local.immersive-motion-artwork</b>, restart Cider, done.</p></div></section>
 </main>
 <footer><div class="foot">
   <span>Maty Bachy · @matybachy</span>
@@ -269,7 +278,7 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab-panel').forEach(x=>x.classList.remove('active'));
   t.classList.add('active');document.getElementById(t.dataset.tab).classList.add('active');
 });
-const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+const lb=document.createElement('div');lb.id='lightbox';lb.innerHTML='<img loading="lazy" decoding="async" alt="">';document.body.appendChild(lb);
 document.querySelectorAll('.gallery img,.project img.hero').forEach(img=>img.onclick=()=>{lb.querySelector('img').src=img.src;lb.classList.add('open')});
 lb.onclick=()=>lb.classList.remove('open');
 
