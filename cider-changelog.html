@@ -92,6 +92,7 @@ li::marker{color:var(--accent)}
 .code-panel pre{margin:0;line-height:1.75}
 .code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.quad{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.quad,.duo-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .mini h3{font-size:1.22rem}
@@ -195,7 +196,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 <section><div class="panel">
 <h2 style="margin-top:48px">v5.6.6</h2>
 <p class="meta">21 December 2026</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Glass panel</h3><p>Audio Settings is transparent with a soft blur behind it. Artwork colors show through as they are.</p></div>
 <div class="mini reveal"><h3>No tints</h3><p>The black, gray and blue backgrounds that kept creeping in are gone. No dimming outside the panel either.</p></div>
 <div class="mini reveal"><h3>Instant</h3><p>Styling applies on plugin load, no flash of the old look, and it survives reopening the menu.</p></div>
@@ -203,7 +204,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.5</h2>
 <p class="meta">21 December 2026</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Transparent panel</h3><p>Audio Settings has a lighter, 30% transparent background, with its own toggle under Interface.</p></div>
 <div class="mini reveal"><h3>No restart</h3><p>Changes apply immediately and the preference sticks.</p></div>
 <div class="mini reveal"><h3>Dropdowns</h3><p>Rounded corners, accent highlights, translucent menus. They look like part of Cider now.</p></div>
@@ -211,7 +212,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.4</h2>
 <p class="meta">21 December 2026</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>One plugin</h3><p>Lyric Sources lives inside the plugin now. No second install next to it anymore.</p></div>
 <div class="mini reveal"><h3>One panel</h3><p>Provider order, priority settings and the lyrics cache are all in the same settings.</p></div>
 <div class="mini reveal"><h3>Cache controls</h3><p>Clear the local lyrics cache when something stale gets stuck.</p></div>
@@ -219,7 +220,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.3</h2>
 <p class="meta">21 December 2026</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Fixed</h3><p>Desktop Player had the same wrong Meteora artwork as the MiniPlayer did. Fixed there too.</p></div>
 <div class="mini reveal"><h3>Embedded</h3><p>Square Meteora artwork is inside the plugin now, so it looks the same in every window.</p></div>
 <div class="mini reveal"><h3>Local artwork</h3><p>A loading compatibility issue with local artwork is fixed.</p></div>
@@ -227,7 +228,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.2 – Meteora MiniPlayer Artwork Fix</h2>
 <p class="meta">21 December 2026 · Artwork fix</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Fixed</h3><p>MiniPlayer showed the wrong cover for Meteora (20th Anniversary Edition). Not anymore.</p></div>
 <div class="mini reveal"><h3>Added</h3><p>The correct artwork is embedded in the plugin now, so it works for everyone, not just on my PC.</p></div>
 <div class="mini reveal"><h3>Improved</h3><p>Both MiniPlayer layouts finally agree on what they show.</p></div>
@@ -235,7 +236,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.1 – Bold Playlist Titles</h2>
 <p class="meta">21 December 2026 · Typography update</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Added</h3><p>Playlist song titles are bold now, same as in the library.</p></div>
 <div class="mini reveal"><h3>Improved</h3><p>Long titles scroll with a marquee in Cider and kept losing the styling. Handled.</p></div>
 <div class="mini reveal"><h3>Consistency</h3><p>Rows that scroll into view used to come in unstyled. They match the rest now.</p></div>
@@ -243,7 +244,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </div>
 <h2 style="margin-top:48px">v5.6.0 – Lyrics Integration &amp; Desktop Lyrics Overhaul</h2>
 <p class="meta">20 December 2026 · Feature update</p>
-<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+<div class="quad">
 <div class="mini reveal"><h3>Added</h3><p>The plugin picks the lyrics source itself now, by how well the timing is synced. Desktop Lyrics reads the original TTML with word and syllable timestamps, instrumental dots are native and progressive, and there is a new settings section for all of it.</p></div>
 <div class="mini reveal"><h3>Improved</h3><p>Community word-by-word actually highlights word by word on the desktop. Line-by-line got its honest highlighting back. Failed searches retry instead of sticking as "nothing found" forever.</p></div>
 <div class="mini reveal"><h3>Fixed</h3><p>Fake word highlighting on line-by-line lyrics, duplicate dots and countdown rows, stale overrides winning over better lyrics, lyrics from the previous track leaking into the next. All gone.</p></div>

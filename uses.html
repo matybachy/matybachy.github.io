@@ -92,6 +92,7 @@ li::marker{color:var(--accent)}
 .code-panel pre{margin:0;line-height:1.75}
 .code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.quad.wide-gap{gap:18px}.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.quad{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.quad,.duo-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .mini h3{font-size:1.22rem}
@@ -204,7 +205,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 <div class="mini reveal"><h3><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/modrinth/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">GDLauncher Carbon</h3><p class="meta">Modpack launcher</p><p>Runs the NeoForge 1.21.1 SMP with 500+ mods. Bytecode and JAR patching when mods disagree, Sodium and Placebo included.</p></div>
 <div class="mini reveal"><h3><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/modrinth/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Paper</h3><p class="meta">BedWars server</p><p>A Paper 1.21.1 BedWars server built from scratch, plus Cities: Skylines II with 200+ mods on the side.</p></div>
 </div></section>
-<section><h2>Development</h2><div class="grid" style="grid-template-columns:repeat(4,1fr)">
+<section><h2>Development</h2><div class="quad wide-gap">
 <div class="mini reveal"><h3><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/openjdk/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Java / NeoForge / Forge</h3><p class="meta">Mods</p><p>Mixins, reflection and rendering internals from 1.8.9 to 1.21.1. Vulkan and DLSS through VulkanMod Reforged.</p></div>
 <div class="mini reveal"><h3><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/rust/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">Rust</h3><p class="meta">Alternative clients</p><p>rustup, Cargo, NASM, LLVM and VS Build Tools. Alternative Discord clients like Serein and Gravecord, with my own tweaks.</p></div>
 <div class="mini reveal"><h3><img loading="lazy" decoding="async" src="https://cdn.simpleicons.org/javascript/f2f4f8" alt="" width="22" height="22" style="display:inline-block;vertical-align:-4px;margin-right:8px;border:none;border-radius:0">JavaScript / CSS</h3><p class="meta">Plugins and web</p><p>Cider plugins, userscripts and this site. Vanilla DOM, no framework where none is needed.</p></div>

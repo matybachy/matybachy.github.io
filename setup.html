@@ -92,6 +92,7 @@ li::marker{color:var(--accent)}
 .code-panel pre{margin:0;line-height:1.75}
 .code-panel .k{color:var(--accent2)} .code-panel .s{color:var(--green)} .code-panel .c{color:var(--faint)}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.quad{grid-template-columns:repeat(2,1fr)}}@media(max-width:640px){.quad,.duo-grid{grid-template-columns:1fr}}
 @media(max-width:900px){.grid{grid-template-columns:1fr}}
 .mini{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
 .mini h3{font-size:1.22rem}
@@ -209,7 +210,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </section>
 <section>
 <h2>Audio — Prague</h2>
-<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="duo-grid">
 <div class="mini reveal"><h3>Turntable</h3><p class="meta">Audio-Technica AT-LP3XBT · AT-VM95E</p><p>Tracking force and anti-skating at 2.0, running into the PC line-in. The AT-VMN95ML stylus upgrade was cancelled; wet cleaning and a shielded RCA cable fixed more than a new stylus would have.</p></div>
 <div class="mini reveal"><h3>Listening</h3><p class="meta">HyperX Cloud Alpha S · Genius SP-HF800A · AirPods 4</p><p>Headphones for detail, small speakers for the room. Sennheiser HD 560S and Edifier MR5 speakers are the planned upgrades. DTS:X Ultra for non-Atmos content, Dolby Atmos for Headphones for Atmos in Cider, no virtual 7.1.</p></div>
 <div class="mini reveal"><h3>Soundbar</h3><p class="meta">LG S90TY with rear speakers</p><p>The living-room system for film and Atmos music, synced with Cider over AirPlay/Chromecast experiments.</p></div>
@@ -218,7 +219,7 @@ html[data-theme="light"] nav{background:rgba(244,245,248,.82)}
 </section>
 <section>
 <h2>Audio — second setup</h2>
-<div class="grid" style="grid-template-columns:1fr 1fr">
+<div class="duo-grid">
 <div class="mini reveal"><h3>Turntable and amp</h3><p class="meta">JVC AL-E27 · AudioQuest MM3 · Sony LBT-D209</p><p>The reference chain for judging pressings, into Sony SS-A209 speakers. A mild EQ smile curve for listening, flat only when evaluating a master.</p></div>
 <div class="mini reveal"><h3>Alternative system</h3><p class="meta">Aiwa NSX-V900 · Sony MDR-ZX110AP</p><p>The backup system and headphones at the second place, where 29 of the records live.</p></div>
 </div>
